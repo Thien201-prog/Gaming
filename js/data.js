@@ -1,8 +1,8 @@
 const I18N = {
   vi: {
-    pageTitle: 'THIÊN — Nhật Ký Chơi Game',
+    pageTitle: 'THIÊN — Hành trình Đam mê',
     brandName: 'Thiên',
-    brandRole: 'Nhật Ký Game',
+    brandRole: 'Hành trình Đam mê',
     navArticles: 'Bài viết',
     navNotes: 'Ghi chú',
     navSpecs: 'Cấu hình',
@@ -17,8 +17,8 @@ const I18N = {
     heroLeft1: '/Phê bình game',
     heroLeft2: 'MOBA · RPG · PC',
     heroLeft3: 'Thế giới ảo',
-    heroTitle1: 'Nhật Ký',
-    heroTitle2: 'Chơi Game',
+    heroTitle1: 'Hành trình',
+    heroTitle2: 'Đam mê',
     heroRight1: '/Ấn bản 2026',
     heroRight2: 'Ghi chép cá nhân',
     heroRight3: 'từ TP. Hồ Chí Minh',
@@ -41,12 +41,12 @@ const I18N = {
     portraitCaptionLeft: 'Thiên · Tác giả',
     portraitCaptionRight: 'TP.HCM',
     portraitAlt: 'Chân dung Thiên',
-    aboutBioStart: 'Tôi là Thiên — một game thủ và người viết cá nhân yêu thích từ những trận giao tranh tốc độ cao trên di động đến các thế giới mở rộng lớn trên PC. ',
-    aboutBioItalic: 'Bốn chuyên mục cốt lõi, nhiều giờ cày cuốc,',
-    aboutBioEnd: ' và một niềm tin giản dị: một trò chơi chỉ thực sự đáng nhớ khi nó để lại cảm xúc sau khi màn hình đã tắt.',
+    aboutBioStart: '“Có những thế giới chỉ tồn tại sau màn hình, có những khoảnh khắc tưởng chừng bình thường. ',
+    aboutBioItalic: 'Nhưng rồi một ngày nhìn lại, ta mới nhận ra cảm xúc và những ký ức ấy đã trở thành những điều đẹp đẽ đến nhường nào.”',
+    aboutBioEnd: '— Nguyen Di Thien',
     stat1Label: 'Bài viết chính',
     stat2Label: 'Năm chơi game',
-    stat3Label: 'Nền tảng đang dùng',
+    stat3Label: 'Tựa game đã phá đảo',
     ctaMicro: '/Góp ý, gợi ý game & trò chuyện',
     ctaLine1: 'Bạn có tựa game',
     ctaLine2: 'đáng để viết?',
@@ -63,7 +63,7 @@ const I18N = {
     footerContactHeading: 'Liên hệ',
     footerNewsletter: 'Đăng ký bản tin tháng',
     footerLocation: 'TP. Hồ Chí Minh, Việt Nam',
-    footerCopyright: '© 2026 Thiên — Nhật Ký Chơi Game',
+    footerCopyright: '© 2026 Thiên — Hành trình Đam mê',
     footerTagline: 'Viết bởi Thiên · Đam mê game',
     metaGameLabel: 'Tựa game',
     metaPlatformLabel: 'Nền tảng',
@@ -127,9 +127,9 @@ const I18N = {
     specsProofAlt: 'Ảnh chụp thông số cấu hình từ Steam'
   },
   en: {
-    pageTitle: 'THIEN — Game Journal',
+    pageTitle: 'THIEN — Journey of Passion',
     brandName: 'Thien',
-    brandRole: 'Game Journal',
+    brandRole: 'Journey of Passion',
     navArticles: 'Essays',
     navNotes: 'Notes',
     navSpecs: 'Setup',
@@ -144,8 +144,8 @@ const I18N = {
     heroLeft1: '/Game criticism',
     heroLeft2: 'MOBA · RPG · PC',
     heroLeft3: 'Virtual Worlds',
-    heroTitle1: 'Gaming',
-    heroTitle2: 'Journal',
+    heroTitle1: 'Journey of',
+    heroTitle2: 'Passion',
     heroRight1: '/2026 Edition',
     heroRight2: 'Personal Archive',
     heroRight3: 'from Ho Chi Minh City',
@@ -168,12 +168,12 @@ const I18N = {
     portraitCaptionLeft: 'Thien · Author',
     portraitCaptionRight: 'HCMC',
     portraitAlt: 'Portrait of Thien',
-    aboutBioStart: 'I’m Thien — a player and personal writer drawn to everything from fast mobile teamfights to sprawling PC worlds. ',
-    aboutBioItalic: 'Four core chapters, countless hours played,',
-    aboutBioEnd: ' and one simple belief: a game only truly matters when it stays with you after the screen fades dark.',
+    aboutBioStart: '“Some worlds only exist behind a screen, and some moments seem ordinary at first. ',
+    aboutBioItalic: 'Yet one day, looking back, we realize how beautiful those feelings and memories truly became.”',
+    aboutBioEnd: '— Nguyen Di Thien',
     stat1Label: 'Core Essays',
     stat2Label: 'Years Gaming',
-    stat3Label: 'Active Platforms',
+    stat3Label: 'Games Completed',
     ctaMicro: '/Thoughts, game recommendations & notes',
     ctaLine1: 'Have a game',
     ctaLine2: 'worth writing about?',
@@ -190,7 +190,7 @@ const I18N = {
     footerContactHeading: 'Contact',
     footerNewsletter: 'Monthly newsletter',
     footerLocation: 'Ho Chi Minh City, Vietnam',
-    footerCopyright: '© 2026 Thien — Game Journal',
+    footerCopyright: '© 2026 Thien — Journey of Passion',
     footerTagline: 'Written by Thien · For the love of games',
     metaGameLabel: 'Title',
     metaPlatformLabel: 'Platform',
@@ -278,32 +278,91 @@ const ARTICLES = [
     year: '2016',
     score: '8.7',
     image: 'assets/article-01.jpg',
+    heroImage: 'assets/art1-hero.jpg',
+    heroFit: 'contain',
+    gallery: [
+      {
+        src: 'assets/art1-fig1.jpg',
+        captionVi: 'FIG. 1 — VẬY THÌ CHÚNG TA LÀ GÌ..?',
+        captionEn: 'FIG. 1 — SO WHAT ARE WE..?'
+      },
+      {
+        src: 'assets/art1-fig2.jpg',
+        captionVi: 'FIG. 2 — CHỌN AYA ĐỂ TÔI GÁNH',
+        captionEn: 'FIG. 2 — PICK AYA, I WILL CARRY'
+      },
+      {
+        src: 'assets/art1-fig3.jpg',
+        captionVi: 'FIG. 3 — HỦY HAY XÓA?',
+        captionEn: 'FIG. 3 — CANCEL OR DELETE?'
+      }
+    ],
     spanClass: 'md:col-span-7',
     aspectClass: 'aspect-[16/10]',
     likes: 128,
     vi: {
       title: 'Liên Quân Mobile',
-      subtitle: 'Nhịp độ 15 phút nghẹt thở, những pha lật kèo phút chót và lý do AoV luôn giữ chỗ trên điện thoại.',
+      subtitle: 'Từ những trận đấu giải trí ban đầu đến bậc Thách Đấu, VIP 10, hơn 1.000 trang phục — và những đêm thức khuya chẳng thể quên.',
       date: 'Tháng 12, 2026',
-      readTime: '6 phút đọc',
-      paragraphs: [
-        'Không phải lúc nào mình cũng có đủ một tiếng ngồi trước màn hình lớn. Đó là lý do Liên Quân Mobile trở thành lựa chọn quen thuộc nhất: chỉ cần 12 đến 18 phút cho một trận đấu đủ căng thẳng, rõ ràng và nhiều khoảnh khắc bùng nổ.',
-        'Điểm khiến mình gắn bó với Arena Of Valor không chỉ nằm ở dàn tướng dễ làm quen mà ở cảm giác phối hợp đồng đội ngay trong những pha tranh chấp mục tiêu lớn như Tà Thần Caesar hay Rồng Ánh Sáng.',
-        '<blockquote>“Một pha mở giao tranh đúng giây hoặc một lần cướp mục tiêu may mắn có thể biến cả trận đấu tưởng thua thành kỷ niệm khó quên.”</blockquote>',
-        'Dù meta thay đổi qua từng mùa giải, nhịp độ gọn gàng và khả năng chơi nhanh cùng bạn bè mọi lúc mọi nơi vẫn giữ Liên Quân Mobile ở vị trí đầu tiên trên chiếc điện thoại của mình.'
-      ]
+      readTime: '4 phút đọc',
+      leadHtml: 'Không biết từ bao giờ, Liên Quân Mobile đã trở thành một phần quen thuộc trong cuộc sống của tôi. Từ những trận đấu giải trí ban đầu, tôi đã từng bước leo lên bậc <strong class="font-medium text-ink">Thách Đấu</strong>, đạt <strong class="font-medium text-ink">VIP 10</strong> và sở hữu hơn <strong class="font-medium text-ink">1.000 trang phục</strong>. Nghe qua có vẻ là một bộ sưu tập đáng tự hào, nhưng đằng sau đó là không ít giờ cày cuốc, những lần nạp tiền không cần suy nghĩ quá nhiều và vô số đêm tự nhủ: <em class="italic text-ink/95">“Thêm một trận nữa rồi ngủ”</em>.',
+      highlights: [
+        { value: 'Thách Đấu', label: 'Bậc rank cao nhất' },
+        { value: 'VIP 10', label: 'Cấp độ tài khoản' },
+        { value: '1.000+', label: 'Trang phục sở hữu' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Những chiến tích và kỷ niệm',
+          paragraphs: [
+            'Tôi đã từng thức đến tận khuya chỉ để cố gắng thêm vài sao, từng cay cú sau những trận thua tưởng chừng không thể thua hơn. Cũng từng sĩ diện, tự tin bảo một bạn nữ chọn Aya để tôi gánh, nhưng đời không như là mơ. Có những trận tôi đã cố hết sức, lao vào giao tranh, tìm mọi cách cứu vãn tình hình, nhưng đồng đội thì cứ lần lượt nằm xuống. Đến cuối cùng, dù có cố gắng đến đâu, tôi vẫn chỉ biết bất lực nhìn màn hình thất bại hiện lên. Hóa ra có những trận đấu không phải cứ muốn gánh là gánh được :)))',
+            'Nhưng Liên Quân đâu chỉ có thắng và thua. Tôi từng cãi nhau với bạn bè vì một pha giao tranh lỗi, trách móc nhau sau những trận đấu căng thẳng, thậm chí có những lúc giận dỗi đến mức chẳng muốn nhìn mặt nhau. Có những người từng cùng tôi leo rank mỗi tối, rồi dần trở thành những người chỉ còn xuất hiện trong danh sách bạn bè.'
+          ]
+        },
+        {
+          no: '02',
+          heading: 'Điều còn đọng lại',
+          paragraphs: [
+            'Sau tất cả, Thách Đấu có thể mất khi mùa giải kết thúc, meta có thể thay đổi, những bộ trang phục mới rồi cũng sẽ xuất hiện. Nhưng những trận đấu cùng bạn bè, những lần cười phá lên vì một pha xử lý ngớ ngẩn, hay cả những lần giận nhau vì một trận thua vẫn là những kỷ niệm rất riêng.',
+            'Với tôi, Liên Quân Mobile chưa bao giờ chỉ là một trò chơi để leo rank hay sưu tầm trang phục. Đó còn là nơi tôi đã dành rất nhiều thời gian, gặp gỡ nhiều người và trải qua đủ mọi cung bậc cảm xúc.'
+          ]
+        }
+      ],
+      quote: '“Có thể sau này tôi không còn chơi Liên Quân nhiều như trước, nhưng chắc chắn sẽ chẳng thể quên những đêm thức khuya, những trận đấu hết mình và những người từng cùng tôi đi qua từng mùa rank.”',
+      paragraphs: []
     },
     en: {
       title: 'Arena Of Valor',
-      subtitle: 'Fast 15-minute clashes, clutch comebacks, and why AoV always keeps a permanent slot on my phone.',
+      subtitle: 'From casual matches to Conqueror rank, VIP 10, over 1,000 skins — and late nights I will never forget.',
       date: 'December 2026',
-      readTime: '6 min read',
-      paragraphs: [
-        'There is rarely a spare hour to sit at a full desktop desk every evening. That is where Arena Of Valor shines: twelve to eighteen crisp minutes deliver a complete arc of tension, strategy, and decisive teamfights.',
-        'What keeps me coming back is not only the approachable hero roster, but the electricity of coordinated pushes around major objectives like Dark Slayer and Abyssal Dragon.',
-        '<blockquote>“One well-timed engage or a desperate objective steal can flip an almost-lost match into the best memory of the week.”</blockquote>',
-        'Seasons and metas keep shifting, yet the tight pacing and effortless matches with friends ensure Arena Of Valor stays right on my home screen.'
-      ]
+      readTime: '4 min read',
+      leadHtml: 'Somewhere along the way, Arena Of Valor quietly became part of everyday life. From casual matches at the start, I worked my way up to <strong class="font-medium text-ink">Conqueror</strong>, reached <strong class="font-medium text-ink">VIP 10</strong>, and collected over <strong class="font-medium text-ink">1,000 skins</strong>. On paper it sounds like a proud collection, yet behind it sit countless hours of grinding, impulse top-ups, and endless nights whispering: <em class="italic text-ink/95">“Just one more match before sleep.”</em>',
+      highlights: [
+        { value: 'Conqueror', label: 'Peak Rank' },
+        { value: 'VIP 10', label: 'Account Tier' },
+        { value: '1,000+', label: 'Skins Collected' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Milestones & Memories',
+          paragraphs: [
+            'I stayed up far too late chasing just a few more stars, stewing over matches that seemed impossible to lose. I even had my moments of pride, confidently asking a girl to pick Aya so I could carry — only for reality to hit hard. Some games I gave everything, diving into fights and trying every angle to turn things around, while teammates fell one by one until all I could do was watch the Defeat screen appear. Turns out, wanting to carry is not always enough :)))',
+            'Still, Arena Of Valor was never only about wins and losses. I argued with friends over botched teamfights, traded blame after tense games, and sometimes sulked so hard we stopped talking for days. Friends who once queued beside me every evening slowly faded into quiet names on a friend list.'
+          ]
+        },
+        {
+          no: '02',
+          heading: 'What Remains',
+          paragraphs: [
+            'In the end, Conqueror resets when a season ends, metas keep shifting, and newer skins always arrive. Yet matches played beside friends, bursts of laughter over clumsy plays, and even the petty arguments after tough losses remain memories uniquely my own.',
+            'To me, Arena Of Valor was never just about climbing ranks or collecting skins. It was a place where I spent countless hours, met unforgettable people, and felt every high and low along the way.'
+          ]
+        }
+      ],
+      quote: '“One day I may not play Arena Of Valor as often as before, yet I will surely never forget the late nights, the all-out matches, and the people who walked beside me through every ranked season.”',
+      paragraphs: []
     }
   },
   {

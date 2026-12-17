@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THIÊN — Nhật Ký Chơi Game</title>
+  <title>THIÊN — Hành trình Đam mê</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -46,7 +47,7 @@
         <a href="#top" class="flex items-center gap-2 text-[13px] tracking-wide whitespace-nowrap shrink-0">
           <span class="font-medium text-ink" data-i18n="brandName">Thiên</span>
           <span class="text-dim">/</span>
-          <span class="text-muted font-normal" data-i18n="brandRole">Nhật Ký Game</span>
+          <span class="text-muted font-normal" data-i18n="brandRole">Hành trình Đam mê</span>
         </a>
 
         <nav class="hidden lg:flex items-center gap-8 text-[12px] tracking-[0.04em] text-muted">
@@ -136,9 +137,9 @@
           </div>
 
           <div class="order-1 md:order-2">
-            <h1 id="heroTypeHeading" class="font-display font-light text-[58px] sm:text-[78px] md:text-[98px] lg:text-[118px] leading-[0.88] text-ink select-none min-h-[1.85em]" aria-label="Nhật Ký Chơi Game">
-              <span id="heroTypeLine1" class="block">Nhật Ký</span>
-              <span id="heroTypeLine2" class="block italic font-normal mt-1 md:mt-2">Chơi Game</span>
+            <h1 id="heroTypeHeading" class="font-display font-light text-[58px] sm:text-[78px] md:text-[98px] lg:text-[118px] leading-[0.88] text-ink select-none min-h-[1.85em]" aria-label="Hành trình Đam mê">
+              <span id="heroTypeLine1" class="block">Hành trình</span>
+              <span id="heroTypeLine2" class="block italic font-normal mt-1 md:mt-2">Đam mê</span>
             </h1>
           </div>
 
@@ -210,12 +211,17 @@
         <div class="grid grid-cols-1 md:grid-cols-12">
           <!-- Portrait Frame -->
           <div class="md:col-span-4 border-b md:border-b-0 md:border-r hairline p-6 md:p-10 flex flex-col justify-between">
-            <div class="bg-[#181817] border hairline aspect-[4/5] overflow-hidden">
+            <div class="portrait-reveal-frame relative bg-[#181817] border hairline aspect-[4/5] overflow-hidden cursor-pointer">
+              <img
+                src="assets/portrait-hover.jpg"
+                alt="Chân dung Thiên"
+                class="portrait-back absolute inset-0 w-full h-full object-cover object-top block"
+              />
               <img
                 id="aboutPortraitImg"
                 src="assets/portrait.jpg"
                 alt="Chân dung Thiên"
-                class="w-full h-full object-cover object-top"
+                class="portrait-front relative z-10 w-full h-full object-cover object-top block"
               />
             </div>
             <div class="mt-4 flex items-center justify-between text-[10px] tracking-[0.14em] uppercase text-muted">
@@ -227,11 +233,13 @@
           <!-- Editorial Bio + Stats -->
           <div class="md:col-span-8 flex flex-col justify-between">
             <div class="p-6 md:p-12 lg:p-16 border-b hairline">
-              <p class="font-display font-light text-[28px] sm:text-[34px] lg:text-[42px] leading-[1.24] text-ink max-w-[740px]">
-                <span data-i18n="aboutBioStart">Tôi là Thiên — một game thủ và người viết cá nhân yêu thích từ những trận giao tranh tốc độ cao trên di động đến các thế giới mở rộng lớn trên PC. </span>
-                <span class="italic text-ink/95" data-i18n="aboutBioItalic">Bốn chuyên mục cốt lõi, nhiều giờ cày cuốc,</span>
-                <span data-i18n="aboutBioEnd"> và một niềm tin giản dị: một trò chơi chỉ thực sự đáng nhớ khi nó để lại cảm xúc sau khi màn hình đã tắt.</span>
-              </p>
+              <figure class="max-w-[760px]">
+                <blockquote class="font-display italic font-light text-[26px] sm:text-[32px] lg:text-[38px] leading-[1.32] text-ink">
+                  <span data-i18n="aboutBioStart">“Có những thế giới chỉ tồn tại sau màn hình, có những khoảnh khắc tưởng chừng bình thường. </span>
+                  <span data-i18n="aboutBioItalic">Nhưng rồi một ngày nhìn lại, ta mới nhận ra cảm xúc và những ký ức ấy đã trở thành những điều đẹp đẽ đến nhường nào.”</span>
+                </blockquote>
+                <figcaption class="mt-6 md:mt-8 text-right font-display italic text-[18px] sm:text-[21px] tracking-[0.04em] text-muted" data-i18n="aboutBioEnd">— Nguyen Di Thien</figcaption>
+              </figure>
             </div>
 
             <div class="grid grid-cols-3 divide-x hairline">
@@ -244,8 +252,8 @@
                 <div class="mt-3 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-muted" data-i18n="stat2Label">Năm chơi game</div>
               </div>
               <div class="p-6 md:p-10 lg:p-12">
-                <div class="font-display font-light text-[44px] sm:text-[58px] lg:text-[72px] leading-none text-ink tabular-nums">03</div>
-                <div class="mt-3 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-muted" data-i18n="stat3Label">Nền tảng đang dùng</div>
+                <div class="font-display font-light text-[44px] sm:text-[58px] lg:text-[72px] leading-none text-ink tabular-nums">100+</div>
+                <div class="mt-3 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-muted" data-i18n="stat3Label">Tựa game đã phá đảo</div>
               </div>
             </div>
           </div>
@@ -528,7 +536,7 @@
       </div>
 
       <div class="px-5 md:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] tracking-[0.12em] uppercase text-dim">
-        <span data-i18n="footerCopyright">© 2026 Thiên — Nhật Ký Chơi Game</span>
+        <span data-i18n="footerCopyright">© 2026 Thiên — Hành trình Đam mê</span>
         <span data-i18n="footerTagline">Viết bởi Thiên · Đam mê game</span>
       </div>
     </footer>

@@ -142,6 +142,7 @@ function renderArticles() {
     const isSaved = bookmarks.includes(art.id);
     const loc = art[currentLang];
     const catLabel = CATEGORY_MAP[art.categoryKey][currentLang];
+    const fitClass = art.fitMode === 'contain' ? 'object-contain object-center' : 'object-cover object-top';
 
     return `
       <article
@@ -152,7 +153,7 @@ function renderArticles() {
           <img
             src="${art.image}"
             alt="${loc.title}"
-            class="w-full h-full object-cover object-top block"
+            class="w-full h-full ${fitClass} block"
           />
         </div>
 
@@ -233,9 +234,17 @@ function renderArticlePage(id, scrollTop = true) {
   document.getElementById('artHeroNo').textContent = `NO. ${art.index}`;
   runSingleTypewriter(document.getElementById('artPageTitle'), loc.title, artTitleTimer, 48);
 
-  // Hero cover image
+  // Hero cover image (matches native ratio when heroFit='contain' so zero black bars)
   const heroImg = document.getElementById('artHeroImg');
-  heroImg.src = art.image;
+  const heroFrame = heroImg.parentElement;
+  if (art.heroFit === 'contain' || art.fitMode === 'contain') {
+    heroFrame.className = 'article-hero-frame overflow-hidden bg-surface w-full';
+    heroImg.className = 'article-hero-img w-full h-auto block';
+  } else {
+    heroFrame.className = 'article-hero-frame overflow-hidden bg-surface aspect-[16/9] max-h-[680px] w-full';
+    heroImg.className = 'article-hero-img w-full h-full object-cover object-top block';
+  }
+  heroImg.src = art.heroImage || art.image;
   heroImg.alt = loc.title;
 
   // 4-column specs strip
@@ -244,22 +253,70 @@ function renderArticlePage(id, scrollTop = true) {
   document.getElementById('artMetaYear').textContent = art.year;
   document.getElementById('artMetaScore').textContent = `${art.score} / 10`;
 
-  // Split brief & essay prose
-  document.getElementById('artBriefText').textContent = loc.subtitle;
-  document.getElementById('artReadTime').textContent = `${loc.date} · ${loc.readTime}`;
-  const cleanParas = loc.paragraphs.filter(p => !p.trim().startsWith('<blockquote'));
-  const quoteRaw = loc.paragraphs.find(p => p.trim().startsWith('<blockquote')) || '';
-  const quoteClean = quoteRaw.replace(/<\/?blockquote>/g, '');
-
-  document.getElementById('artLeadPara').textContent = cleanParas[0] || '';
-  document.getElementById('artBodyPara1').textContent = cleanParas[1] || '';
-  document.getElementById('artBodyPara2').textContent = cleanParas[2] || '';
-  const quoteWrap = document.getElementById('artQuoteWrap');
-  if (quoteClean) {
-    quoteWrap.classList.remove('hidden');
-    document.getElementById('artQuoteText').textContent = quoteClean;
+  // Split brief & essay prose (supports rich structured sections + highlights)
+  const briefEl = document.getElementById('artBriefText');
+  if (loc.highlights && loc.highlights.length) {
+    briefEl.innerHTML = `
+      <p class="text-[13px] leading-[1.75] text-muted">${loc.subtitle}</p>
+      <div class="mt-6 pt-5 border-t hairline space-y-4">
+        ${loc.highlights.map(h => `
+          <div class="flex items-baseline justify-between gap-4 border-b hairline pb-2.5 last:border-b-0 last:pb-0">
+            <span class="font-display text-[19px] leading-none text-ink tabular-nums">${h.value}</span>
+            <span class="text-[9px] tracking-[0.14em] uppercase text-dim text-right">${h.label}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
   } else {
-    quoteWrap.classList.add('hidden');
+    briefEl.textContent = loc.subtitle;
+  }
+  document.getElementById('artReadTime').textContent = `${loc.date} · ${loc.readTime}`;
+
+  const leadEl = document.getElementById('artLeadPara');
+  const essayContainer = leadEl.nextElementSibling;
+  if (loc.sections && loc.sections.length) {
+    leadEl.innerHTML = loc.leadHtml || '';
+    leadEl.className = 'font-display font-light text-[19px] sm:text-[22px] leading-[1.55] text-ink/95 pb-7 mb-7 border-b hairline';
+    essayContainer.className = 'space-y-9 max-w-[64ch]';
+    essayContainer.innerHTML = loc.sections.map((sec) => `
+      <div>
+        <div class="flex items-baseline gap-2.5 mb-3">
+          <span class="text-[9px] tracking-[0.16em] text-dim tabular-nums">${sec.no}</span>
+          <h3 class="font-display italic font-normal text-[21px] sm:text-[24px] leading-[1.25] text-ink">${sec.heading}</h3>
+        </div>
+        <div class="space-y-3.5">
+          ${sec.paragraphs.map(p => `<p class="text-[13.5px] sm:text-[14px] leading-[1.85] text-ink/80">${p}</p>`).join('')}
+        </div>
+      </div>
+    `).join('') + (loc.quote ? `
+      <div class="pt-2">
+        <div class="border-l hairline-strong pl-5 py-1.5">
+          <blockquote class="font-display italic text-[19px] sm:text-[22px] leading-[1.5] text-ink/95">${loc.quote}</blockquote>
+        </div>
+      </div>
+    ` : '');
+  } else {
+    leadEl.className = 'font-display font-light text-[26px] sm:text-[32px] leading-[1.3] text-ink mb-10';
+    essayContainer.className = 'space-y-8 max-w-2xl';
+    const cleanParas = loc.paragraphs.filter(p => !p.trim().startsWith('<blockquote'));
+    const quoteRaw = loc.paragraphs.find(p => p.trim().startsWith('<blockquote')) || '';
+    const quoteClean = quoteRaw.replace(/<\/?blockquote>/g, '');
+    leadEl.textContent = cleanParas[0] || '';
+    essayContainer.innerHTML = `
+      <div>
+        <h3 class="font-display italic text-[22px] text-ink mb-2.5" data-i18n="artSection1Label">${t('artSection1Label')}</h3>
+        <p id="artBodyPara1" class="text-[14px] leading-[1.85] text-ink/80">${cleanParas[1] || ''}</p>
+      </div>
+      ${quoteClean ? `
+        <div id="artQuoteWrap" class="border-l hairline-strong pl-5 py-1">
+          <blockquote id="artQuoteText" class="font-display italic text-[24px] sm:text-[28px] leading-[1.35] text-ink/95">${quoteClean}</blockquote>
+        </div>
+      ` : ''}
+      <div>
+        <h3 class="font-display italic text-[22px] text-ink mb-2.5" data-i18n="artSection2Label">${t('artSection2Label')}</h3>
+        <p id="artBodyPara2" class="text-[14px] leading-[1.85] text-ink/80">${cleanParas[2] || ''}</p>
+      </div>
+    `;
   }
 
   // 3-Column figure gallery (Hero + 3 Figs = 4 images ready to customize)
@@ -268,25 +325,34 @@ function renderArticlePage(id, scrollTop = true) {
     { src: art.image, caption: `FIG. 2 — ${art.platform.toUpperCase()}` },
     { src: art.image, caption: `FIG. 3 — ${art.year}` }
   ];
-  document.getElementById('artGalleryGrid').innerHTML = galleryItems.map((item) => `
-    <figure class="fig-card group">
-      <div class="overflow-hidden bg-surface aspect-square mb-3 border hairline">
-        <img src="${item.src}" alt="${item.caption}" class="w-full h-full object-cover object-top block" />
-      </div>
-      <figcaption class="text-[9px] tracking-[0.14em] uppercase text-dim tabular-nums">${item.caption}</figcaption>
-    </figure>
-  `).join('');
+  const figFit = art.gallery
+    ? 'object-cover object-center'
+    : (art.fitMode === 'contain' ? 'object-contain object-center' : 'object-cover object-top');
+  document.getElementById('artGalleryGrid').innerHTML = galleryItems.map((item) => {
+    const cap = currentLang === 'en' ? (item.captionEn || item.caption) : (item.captionVi || item.caption);
+    return `
+      <figure class="fig-card group">
+        <div class="overflow-hidden bg-surface aspect-square mb-3 border hairline">
+          <img src="${item.src}" alt="${cap}" class="w-full h-full ${figFit} block" />
+        </div>
+        <figcaption class="text-[9px] tracking-[0.14em] uppercase text-dim tabular-nums">${cap}</figcaption>
+      </figure>
+    `;
+  }).join('');
 
   // Next Essay Split Banner
   document.getElementById('nextEssayMeta').textContent = `${nextArt.index} · ${nextCatLabel} · ${nextArt.year}`;
   document.getElementById('nextEssayTitle').textContent = nextLoc.title;
   document.getElementById('nextEssaySub').textContent = nextLoc.subtitle;
   const nextImg = document.getElementById('nextEssayImg');
+  const nextFit = nextArt.fitMode === 'contain' ? 'object-contain object-center' : 'object-cover object-top';
+  nextImg.className = `w-full h-full ${nextFit} block`;
   nextImg.src = nextArt.image;
   nextImg.alt = nextLoc.title;
   document.getElementById('nextEssayCard').onclick = () => openArticle(nextArt.id);
 
   syncModalButtons();
+  requestAnimationFrame(() => observeTouchFocus());
 
   // Re-trigger CTA typewriter smoothly when viewing a new article page
   ctaTypedOnce = false;
@@ -634,7 +700,38 @@ const revealObserver = ('IntersectionObserver' in window)
     }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' })
   : null;
 
+
+// Touch / mobile scroll-focus: blooms B&W -> color + italic serif as items enter center viewport
+const isTouchDevice =
+  typeof window !== 'undefined' &&
+  window.matchMedia &&
+  window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+const touchFocusObserver = isTouchDevice && 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-focus');
+        } else {
+          entry.target.classList.remove('in-focus');
+        }
+      });
+    }, {
+      rootMargin: '-22% 0px -22% 0px',
+      threshold: 0.25
+    })
+  : null;
+
+function observeTouchFocus() {
+  if (!touchFocusObserver) return;
+  const targets = document.querySelectorAll(
+    '.article-card, .bw-hover, .portrait-reveal-frame, .fig-card, .article-hero-frame, .next-article-card'
+  );
+  targets.forEach(el => touchFocusObserver.observe(el));
+}
+
 function observeReveals() {
+  observeTouchFocus();
   const els = document.querySelectorAll('.reveal:not(.is-visible)');
   if (!revealObserver) {
     els.forEach(el => el.classList.add('is-visible'));
