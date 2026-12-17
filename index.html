@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THIÊN — Nhật Ký Chơi Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#0A0A09',
+            surface: '#111110',
+            elevated: '#161614',
+            line: 'rgba(237, 235, 230, 0.13)',
+            lineStrong: 'rgba(237, 235, 230, 0.28)',
+            ink: '#EDEBE6',
+            muted: '#8F8C84',
+            dim: '#5E5C56',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-canvas text-ink selection:bg-ink selection:text-canvas">
+
+  <!-- Outer Architectural Frame -->
+  <div class="mx-auto max-w-[1380px] min-h-screen border-x hairline flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b hairline">
+      <div class="px-5 md:px-10 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2 text-[13px] tracking-wide whitespace-nowrap shrink-0">
+          <span class="font-medium text-ink" data-i18n="brandName">Thiên</span>
+          <span class="text-dim">/</span>
+          <span class="text-muted font-normal" data-i18n="brandRole">Nhật Ký Game</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-[12px] tracking-[0.04em] text-muted">
+          <a href="#bai-viet" class="hover:text-ink transition-colors" data-i18n="navArticles">Bài viết</a>
+          <a href="#cau-hinh" class="hover:text-ink transition-colors" data-i18n="navSpecs">Cấu hình</a>
+          <a href="#gioi-thieu" class="hover:text-ink transition-colors" data-i18n="navAbout">Giới thiệu</a>
+          <a href="#lien-he" class="hover:text-ink transition-colors" data-i18n="navContact">Liên hệ</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- Prominent VI / EN Language Switcher -->
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" data-lang-btn="vi" class="lang-btn active">VI</button>
+            <button type="button" data-lang-btn="en" class="lang-btn">EN</button>
+          </div>
+
+          <button
+            id="openSearchBtn"
+            type="button"
+            aria-label="Tìm bài viết"
+            class="h-8 w-8 rounded-full border hairline flex items-center justify-center text-muted hover:text-ink hover:border-lineStrong transition-colors"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <button
+            id="openBookmarksBtn"
+            type="button"
+            aria-label="Danh sách bài đã lưu"
+            class="h-8 px-3 rounded-full border hairline flex items-center gap-1.5 text-[11px] text-muted hover:text-ink hover:border-lineStrong transition-colors"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="bookmarkCountBadge" class="tabular-nums">0</span>
+          </button>
+
+          <button
+            id="openSubscribeBtn"
+            type="button"
+            class="hidden sm:inline-flex items-center gap-1.5 pill-btn px-4 h-8 text-[11px] tracking-[0.04em] text-ink"
+          >
+            <span data-i18n="subscribeBtn">Đăng ký đọc</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Mở menu"
+            class="lg:hidden h-8 w-8 rounded-full border hairline flex items-center justify-center text-ink"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="4" y1="8" x2="20" y2="8"></line>
+              <line x1="4" y1="16" x2="20" y2="16"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden border-t hairline bg-canvas px-5 py-4 space-y-3 text-[13px]">
+        <a href="#bai-viet" class="block text-muted hover:text-ink py-1" data-i18n="mobileArticles">Bài viết chọn lọc</a>
+        <a href="#cau-hinh" class="block text-muted hover:text-ink py-1" data-i18n="specsTitle">Góc máy &amp; Cấu hình</a>
+        <a href="#gioi-thieu" class="block text-muted hover:text-ink py-1" data-i18n="mobileAbout">Về tôi</a>
+        <a href="#lien-he" class="block text-muted hover:text-ink py-1" data-i18n="mobileContact">Liên hệ</a>
+        <button id="mobileSubscribeBtn" type="button" class="pill-btn px-4 py-2 text-[12px] text-ink w-full text-center mt-2" data-i18n="mobileSubscribeBtn">
+          Đăng ký nhận bài mới ↗
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1">
+
+      <div id="homeView">
+      <!-- Hero Section -->
+      <section class="relative border-b hairline px-5 md:px-10 py-24 md:py-36 lg:py-44 flex items-center justify-center overflow-hidden">
+        <div class="w-full max-w-[1100px] grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-8 md:gap-10 text-center">
+          <div class="order-2 md:order-1 md:text-right text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted">
+            <div data-i18n="heroLeft1">/Phê bình game</div>
+            <div data-i18n="heroLeft2">MOBA · RPG · PC</div>
+            <div data-i18n="heroLeft3">Thế giới ảo</div>
+          </div>
+
+          <div class="order-1 md:order-2">
+            <h1 id="heroTypeHeading" class="font-display font-light text-[58px] sm:text-[78px] md:text-[98px] lg:text-[118px] leading-[0.88] text-ink select-none min-h-[1.85em]" aria-label="Nhật Ký Chơi Game">
+              <span id="heroTypeLine1" class="block">Nhật Ký</span>
+              <span id="heroTypeLine2" class="block italic font-normal mt-1 md:mt-2">Chơi Game</span>
+            </h1>
+          </div>
+
+          <div class="order-3 md:text-left text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted">
+            <div data-i18n="heroRight1">/Ấn bản 2026</div>
+            <div data-i18n="heroRight2">Ghi chép cá nhân</div>
+            <div class="italic lowercase font-display text-[13px] tracking-normal text-dim" data-i18n="heroRight3">từ TP. Hồ Chí Minh</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Bar + Filters -->
+      <section id="bai-viet" class="border-b hairline">
+        <div class="px-5 md:px-10 h-14 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3 text-[12px]">
+            <span class="text-ink font-medium tracking-[0.02em]" data-i18n="sectionSelected">Bài viết chọn lọc</span>
+            <span class="text-dim hidden sm:inline">·</span>
+            <span id="visibleCountLabel" class="text-muted text-[11px] hidden sm:inline tabular-nums">4 bài viết</span>
+          </div>
+
+          <div class="flex items-center gap-5 md:gap-7 overflow-x-auto overflow-y-hidden no-scrollbar">
+            <button type="button" data-filter="all" class="filter-tab active text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterAll">Tất cả</button>
+            <button type="button" data-filter="Đánh giá" class="filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterReview">Đánh giá</button>
+            <button type="button" data-filter="Phân tích" class="filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterAnalysis">Phân tích</button>
+            <button type="button" data-filter="Khám phá" class="filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterEssay">Khám phá</button>
+            <button type="button" data-filter="Nền tảng" class="filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterIndie">Nền tảng</button>
+            <span class="hidden lg:inline text-[11px] text-dim tabular-nums pl-3 border-l hairline whitespace-nowrap shrink-0">2021 — 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Search Strip -->
+      <div id="searchBarStrip" class="hidden border-b hairline bg-surface px-5 md:px-10 py-3">
+        <div class="flex items-center gap-3 max-w-2xl">
+          <svg class="text-muted shrink-0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Tìm theo tên game hoặc từ khóa (vd: Liên Quân, LOL, Genshin, Steam)..."
+            class="flex-1 bg-transparent text-[13px] text-ink placeholder:text-dim focus:outline-none"
+          />
+          <button id="clearSearchBtn" type="button" class="text-[11px] text-muted hover:text-ink px-2 py-1" data-i18n="searchClear">
+            Xóa
+          </button>
+        </div>
+      </div>
+
+      <!-- Asymmetric 4-Card Editorial Grid -->
+      <section class="border-b hairline">
+        <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-12"></div>
+        <div id="emptyState" class="hidden py-24 px-6 text-center">
+          <p class="font-display italic text-3xl text-ink mb-2" data-i18n="emptyTitle">Không tìm thấy bài viết phù hợp</p>
+          <p class="text-[13px] text-muted mb-6" data-i18n="emptyDesc">Hãy thử từ khóa khác hoặc quay lại danh sách đầy đủ.</p>
+          <button id="resetFiltersBtn" type="button" class="pill-btn px-5 py-2 text-[12px] text-ink" data-i18n="emptyReset">Xem tất cả bài viết</button>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="gioi-thieu" class="border-b hairline reveal">
+        <div class="px-5 md:px-10 h-14 border-b hairline flex items-center justify-between">
+          <span class="text-[12px] font-medium tracking-[0.02em] text-ink" data-i18n="aboutTitle">Về tôi</span>
+          <span class="text-[11px] text-muted" data-i18n="aboutRole">Người viết &amp; Game thủ</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <!-- Portrait Frame -->
+          <div class="md:col-span-4 border-b md:border-b-0 md:border-r hairline p-6 md:p-10 flex flex-col justify-between">
+            <div class="bg-[#181817] border hairline aspect-[4/5] overflow-hidden">
+              <img
+                id="aboutPortraitImg"
+                src="assets/portrait.jpg"
+                alt="Chân dung Thiên"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="mt-4 flex items-center justify-between text-[10px] tracking-[0.14em] uppercase text-muted">
+              <span data-i18n="portraitCaptionLeft">Thiên · Tác giả</span>
+              <span data-i18n="portraitCaptionRight">TP.HCM</span>
+            </div>
+          </div>
+
+          <!-- Editorial Bio + Stats -->
+          <div class="md:col-span-8 flex flex-col justify-between">
+            <div class="p-6 md:p-12 lg:p-16 border-b hairline">
+              <p class="font-display font-light text-[28px] sm:text-[34px] lg:text-[42px] leading-[1.24] text-ink max-w-[740px]">
+                <span data-i18n="aboutBioStart">Tôi là Thiên — một game thủ và người viết cá nhân yêu thích từ những trận giao tranh tốc độ cao trên di động đến các thế giới mở rộng lớn trên PC. </span>
+                <span class="italic text-ink/95" data-i18n="aboutBioItalic">Bốn chuyên mục cốt lõi, nhiều giờ cày cuốc,</span>
+                <span data-i18n="aboutBioEnd"> và một niềm tin giản dị: một trò chơi chỉ thực sự đáng nhớ khi nó để lại cảm xúc sau khi màn hình đã tắt.</span>
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 divide-x hairline">
+              <div class="p-6 md:p-10 lg:p-12">
+                <div class="font-display font-light text-[44px] sm:text-[58px] lg:text-[72px] leading-none text-ink tabular-nums">04</div>
+                <div class="mt-3 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-muted" data-i18n="stat1Label">Bài viết chính</div>
+              </div>
+              <div class="p-6 md:p-10 lg:p-12">
+                <div class="font-display font-light text-[44px] sm:text-[58px] lg:text-[72px] leading-none text-ink tabular-nums">06</div>
+                <div class="mt-3 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-muted" data-i18n="stat2Label">Năm chơi game</div>
+              </div>
+              <div class="p-6 md:p-10 lg:p-12">
+                <div class="font-display font-light text-[44px] sm:text-[58px] lg:text-[72px] leading-none text-ink tabular-nums">03</div>
+                <div class="mt-3 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-muted" data-i18n="stat3Label">Nền tảng đang dùng</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Setup & PC Specs Section -->
+      <section id="cau-hinh" class="border-b hairline reveal">
+        <div class="px-5 md:px-10 h-14 border-b hairline flex items-center justify-between">
+          <span class="text-[12px] font-medium tracking-[0.02em] text-ink" data-i18n="specsTitle">Góc máy &amp; Cấu hình</span>
+          <span class="text-[11px] text-muted" data-i18n="specsSubtitle">PC &amp; Không gian chơi game thực tế</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <!-- Desk Setup Photo -->
+          <div class="md:col-span-6 border-b md:border-b-0 md:border-r hairline p-6 md:p-10 flex flex-col justify-between">
+            <div class="bg-surface border hairline overflow-hidden aspect-[6/5]">
+              <img
+                id="pcSetupImg"
+                src="assets/pc-setup.jpg"
+                alt="Góc máy PC của Thiên"
+                class="w-full h-full object-cover bw-hover"
+              />
+            </div>
+            <div class="mt-4 flex items-center justify-between text-[10px] tracking-[0.14em] uppercase text-muted">
+              <span data-i18n="specsCaptionLeft">Bàn làm việc &amp; Chơi game</span>
+              <span data-i18n="specsCaptionRight">TP.HCM</span>
+            </div>
+          </div>
+
+          <!-- Editorial Spec Sheet -->
+          <div class="md:col-span-6 flex flex-col justify-between">
+            <div class="divide-y hairline flex-1">
+              <div class="px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span class="text-[10px] tracking-[0.14em] uppercase text-dim shrink-0" data-i18n="specsCpuLabel">Vi xử lý (CPU)</span>
+                <span class="font-display text-[23px] sm:text-[26px] text-ink sm:text-right leading-snug">12th Gen Intel(R) Core(TM) i7-12700K</span>
+              </div>
+              <div class="px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span class="text-[10px] tracking-[0.14em] uppercase text-dim shrink-0" data-i18n="specsGpuLabel">Card đồ họa (GPU)</span>
+                <span class="font-display text-[23px] sm:text-[26px] text-ink sm:text-right leading-snug">NVIDIA GeForce RTX 3060 Ti</span>
+              </div>
+              <div class="px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span class="text-[10px] tracking-[0.14em] uppercase text-dim shrink-0" data-i18n="specsRamLabel">Bộ nhớ (RAM)</span>
+                <span class="font-display text-[22px] sm:text-[25px] text-ink sm:text-right leading-snug">Corsair Dominator Titanium 64GB</span>
+              </div>
+              <div class="px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span class="text-[10px] tracking-[0.14em] uppercase text-dim shrink-0" data-i18n="specsStorageLabel">Ổ cứng (SSD)</span>
+                <span class="font-display text-[22px] sm:text-[25px] text-ink sm:text-right leading-snug">Samsung 9100 PRO 2TB</span>
+              </div>
+              <div class="px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span class="text-[10px] tracking-[0.14em] uppercase text-dim shrink-0" data-i18n="specsMouseLabel">Chuột</span>
+                <span class="font-display text-[22px] sm:text-[25px] text-ink sm:text-right leading-snug">Logitech G PRO X3 SUPERSTRIKE</span>
+              </div>
+              <div class="px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span class="text-[10px] tracking-[0.14em] uppercase text-dim shrink-0" data-i18n="specsKeyboardLabel">Bàn phím</span>
+                <span class="font-display text-[22px] sm:text-[25px] text-ink sm:text-right leading-snug">Logitech G PRO X2 RAPID</span>
+              </div>
+              <div class="px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span class="text-[10px] tracking-[0.14em] uppercase text-dim shrink-0" data-i18n="specsHeadsetLabel">Tai nghe</span>
+                <span class="font-display text-[22px] sm:text-[25px] text-ink sm:text-right leading-snug">Logitech G PRO X3 LIGHTSPEED</span>
+              </div>
+              <div class="px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span class="text-[10px] tracking-[0.14em] uppercase text-dim shrink-0" data-i18n="specsMousepadLabel">Lót chuột</span>
+                <span class="font-display text-[22px] sm:text-[25px] text-ink sm:text-right leading-snug">Logitech G PRO X CONTROL</span>
+              </div>
+              <div class="px-6 md:px-10 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span class="text-[10px] tracking-[0.14em] uppercase text-dim shrink-0" data-i18n="specsMicLabel">Microphone</span>
+                <span class="font-display text-[22px] sm:text-[25px] text-ink sm:text-right leading-snug">Logitech G Yeti GX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      </div>
+
+      <!-- Full-Page Article View (Replaces Popup Modal) -->
+      <div id="articlePageView" class="hidden">
+        <!-- Top Article Utility Strip -->
+        <div class="px-5 md:px-10 h-12 border-b hairline flex items-center justify-between gap-4 text-[11px]">
+          <button id="artBackBtn" type="button" class="text-muted hover:text-ink transition-colors tracking-[0.04em]" data-i18n="artBackHome">
+            ← Tất cả bài viết
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="artLikeBtn" type="button" class="h-7 px-3 rounded-full border hairline text-[11px] text-muted hover:text-ink hover:border-lineStrong flex items-center gap-1.5 transition-colors">
+              <svg id="artLikeIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span id="artLikeCount" class="tabular-nums">0</span>
+            </button>
+
+            <button id="artBookmarkBtn" type="button" class="h-7 px-3 rounded-full border hairline text-[11px] text-muted hover:text-ink hover:border-lineStrong flex items-center gap-1.5 transition-colors">
+              <svg id="artBookmarkIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span id="artBookmarkText">Lưu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Article Hero Title Bar (Matches reference) -->
+        <section class="border-b hairline px-5 md:px-10 py-14 md:py-20">
+          <div class="w-full max-w-[1120px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-8 text-center">
+            <div class="order-2 md:order-1 md:text-right text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted">
+              <div id="artHeroCat">/Đánh giá</div>
+              <div id="artHeroPlatform">iOS · Android</div>
+            </div>
+
+            <div class="order-1 md:order-2">
+              <h1 id="artPageTitle" class="font-display font-light text-[44px] sm:text-[62px] md:text-[78px] leading-[0.95] text-ink min-h-[1em]"></h1>
+            </div>
+
+            <div class="order-3 md:text-left text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted tabular-nums">
+              <div id="artHeroYear">/2016</div>
+              <div id="artHeroNo">NO. 01</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Full-Width Hero Cover Image -->
+        <section class="border-b hairline p-5 md:p-10">
+          <div class="article-hero-frame overflow-hidden bg-surface aspect-[16/9] max-h-[680px] w-full">
+            <img id="artHeroImg" src="" alt="" class="article-hero-img w-full h-full object-cover object-top block" />
+          </div>
+        </section>
+
+        <!-- 4-Column Architectural Metadata Strip -->
+        <section class="border-b hairline grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x hairline">
+          <div class="p-5 md:p-7">
+            <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-1.5" data-i18n="metaGameLabel">Tựa game</div>
+            <div id="artMetaGame" class="font-display text-[22px] text-ink leading-tight"></div>
+          </div>
+          <div class="p-5 md:p-7">
+            <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-1.5" data-i18n="metaPlatformLabel">Nền tảng</div>
+            <div id="artMetaPlatform" class="font-display text-[22px] text-ink leading-tight"></div>
+          </div>
+          <div class="p-5 md:p-7">
+            <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-1.5" data-i18n="metaYearLabel">Năm phát hành</div>
+            <div id="artMetaYear" class="font-display text-[22px] text-ink tabular-nums leading-tight"></div>
+          </div>
+          <div class="p-5 md:p-7">
+            <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-1.5" data-i18n="metaScoreLabel">Đánh giá</div>
+            <div id="artMetaScore" class="font-display text-[26px] text-ink tabular-nums leading-none"></div>
+          </div>
+        </section>
+
+        <!-- Split Brief & Editorial Essay -->
+        <section class="border-b hairline grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-4 border-b md:border-b-0 md:border-r hairline p-6 md:p-10">
+            <div class="text-[11px] font-display italic text-ink/90 text-[18px] mb-3" data-i18n="artBriefLabel">Tóm tắt</div>
+            <p id="artBriefText" class="text-[13px] leading-[1.75] text-muted"></p>
+            <div id="artReadTime" class="mt-6 pt-4 border-t hairline text-[10px] tracking-[0.14em] uppercase text-dim"></div>
+          </div>
+
+          <div class="md:col-span-8 p-6 md:p-12 lg:p-14">
+            <p id="artLeadPara" class="font-display font-light text-[26px] sm:text-[32px] leading-[1.3] text-ink mb-10"></p>
+
+            <div class="space-y-8 max-w-2xl">
+              <div>
+                <h3 class="font-display italic text-[22px] text-ink mb-2.5" data-i18n="artSection1Label">Điểm nhấn</h3>
+                <p id="artBodyPara1" class="text-[14px] leading-[1.85] text-ink/80"></p>
+              </div>
+              <div id="artQuoteWrap" class="border-l hairline-strong pl-5 py-1">
+                <blockquote id="artQuoteText" class="font-display italic text-[24px] sm:text-[28px] leading-[1.35] text-ink/95"></blockquote>
+              </div>
+              <div>
+                <h3 class="font-display italic text-[22px] text-ink mb-2.5" data-i18n="artSection2Label">Cảm nhận</h3>
+                <p id="artBodyPara2" class="text-[14px] leading-[1.85] text-ink/80"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3-Column Figure Gallery (Hero + 3 Figs = 4 Images Slot Ready) -->
+        <section class="border-b hairline p-5 md:p-10">
+          <div id="artGalleryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6"></div>
+        </section>
+
+        <!-- Next Essay Split Banner (Matches Oda Ceramics split section) -->
+        <section class="border-b hairline">
+          <div class="px-5 md:px-10 h-12 border-b hairline flex items-center justify-between text-[10px] tracking-[0.14em] uppercase text-muted">
+            <span data-i18n="artNextLabel">Bài tiếp theo</span>
+            <button id="artAllEssaysBtn" type="button" class="hover:text-ink transition-colors" data-i18n="artAllEssays">Tất cả bài viết</button>
+          </div>
+
+          <button id="nextEssayCard" type="button" class="next-article-card w-full text-left grid grid-cols-1 md:grid-cols-12 group">
+            <div class="md:col-span-5 p-6 md:p-12 flex flex-col justify-between border-b md:border-b-0 md:border-r hairline">
+              <div>
+                <div id="nextEssayMeta" class="text-[10px] tracking-[0.14em] uppercase text-dim mb-5 tabular-nums"></div>
+                <h3 id="nextEssayTitle" class="next-title font-display font-light text-[38px] sm:text-[48px] leading-[0.98] text-ink mb-5"></h3>
+                <p id="nextEssaySub" class="text-[13px] leading-[1.7] text-muted max-w-sm"></p>
+              </div>
+              <div class="mt-8 pt-4 inline-flex items-center gap-2 text-[12px] text-ink border-b hairline-strong pb-1 w-fit">
+                <span data-i18n="artReadBtn">Đọc bài</span>
+                <span class="next-arrow">→</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 p-5 md:p-8 flex items-center">
+              <div class="overflow-hidden bg-surface w-full aspect-[16/10]">
+                <img id="nextEssayImg" src="" alt="" class="w-full h-full object-cover object-top block" />
+              </div>
+            </div>
+          </button>
+        </section>
+      </div>
+
+      <!-- Closing Editorial CTA -->
+      <section id="lien-he" class="border-b hairline px-5 md:px-10 py-24 md:py-36 text-center">
+        <div class="text-[10px] tracking-[0.16em] uppercase text-muted mb-6" data-i18n="ctaMicro">
+          /Góp ý, gợi ý game &amp; trò chuyện
+        </div>
+        <h2 id="ctaTypeHeading" class="font-display font-light text-[48px] sm:text-[64px] md:text-[82px] leading-[0.94] text-ink max-w-3xl mx-auto min-h-[1.95em]" aria-label="CTA">
+          <span id="ctaTypeLine1" class="block"></span>
+          <span id="ctaTypeLine2" class="block italic font-normal mt-1"></span>
+        </h2>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <button id="openSuggestBtn" type="button" class="pill-btn inline-flex items-center gap-2 px-7 py-3 text-[12px] tracking-[0.04em] text-ink">
+            <span data-i18n="ctaBtn">Gửi gợi ý game</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4-Column Architectural Footer -->
+    <footer class="text-[12px]">
+      <div class="reveal grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x hairline border-b hairline">
+        <div class="p-6 md:p-10">
+          <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-4" data-i18n="footerBlogHeading">Blog</div>
+          <p class="text-muted leading-relaxed max-w-[240px]" data-i18n="footerBlogDesc">
+            Góc viết cá nhân của Thiên dành cho những tựa game gắn bó mỗi ngày trên di động và PC.
+          </p>
+        </div>
+
+        <div class="p-6 md:p-10">
+          <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-4" data-i18n="footerIndexHeading">Mục lục</div>
+          <ul class="space-y-2.5 text-muted">
+            <li><a href="#bai-viet" class="hover:text-ink transition-colors" data-i18n="mobileArticles">Bài viết chọn lọc</a></li>
+            <li></li>
+            <li><a href="#gioi-thieu" class="hover:text-ink transition-colors" data-i18n="navAbout">Giới thiệu</a></li>
+            <li><a href="#lien-he" class="hover:text-ink transition-colors" data-i18n="ctaBtn">Gửi gợi ý game</a></li>
+          </ul>
+        </div>
+
+        <div class="p-6 md:p-10">
+          <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-4" data-i18n="footerMoreHeading">Góc khác</div>
+          <ul class="space-y-2.5 text-muted">
+            <li><button type="button" data-quick-filter="Nền tảng" class="hover:text-ink transition-colors" data-i18n="footerShelfIndie">Nền tảng Steam</button></li>
+            <li><button type="button" data-quick-filter="Phân tích" class="hover:text-ink transition-colors" data-i18n="footerShelfAnalysis">Phân tích MOBA</button></li>
+            <li><button type="button" data-quick-filter="Khám phá" class="hover:text-ink transition-colors" data-i18n="footerShelfEssay">Thế giới mở</button></li>
+            <li><button type="button" id="footerBookmarksBtn" class="hover:text-ink transition-colors" data-i18n="footerShelfSaved">Bài viết đã lưu</button></li>
+            <li><button type="button" id="footerSubscribeBtn" class="hover:text-ink transition-colors" data-i18n="footerNewsletter">Đăng ký bản tin tháng</button></li>
+          </ul>
+        </div>
+
+        <div class="p-6 md:p-10">
+          <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-4" data-i18n="footerContactHeading">Liên hệ</div>
+          <ul class="space-y-2.5 text-muted">
+            <li><button type="button" id="footerCopyEmailBtn" class="hover:text-ink transition-colors">contact@thienalone.id.vn</button></li>
+            <li><button type="button" id="footerCopyPhoneBtn" class="hover:text-ink transition-colors tabular-nums">Zalo: 0335789474</button></li>
+            <li class="text-dim" data-i18n="footerLocation">TP. Hồ Chí Minh, Việt Nam</li>
+            <li class="pt-2 flex items-center gap-2.5">
+              <a href="https://www.facebook.com/thien1413/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="h-7 w-7 rounded-full bg-canvas text-ink border hairline flex items-center justify-center transition-colors hover:border-lineStrong hover:bg-ink hover:text-canvas">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8.1h2.7l.4-3.1h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.6V3.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6v3.1h2.7V21h3.2z"/></svg>
+              </a>
+              <a href="https://www.tiktok.com/@neithalone" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="h-7 w-7 rounded-full bg-canvas text-ink border hairline flex items-center justify-center transition-colors hover:border-lineStrong hover:bg-ink hover:text-canvas">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </a>
+              <a href="https://www.youtube.com/@kasagi_neith" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="h-7 w-7 rounded-full bg-canvas text-ink border hairline flex items-center justify-center transition-colors hover:border-lineStrong hover:bg-ink hover:text-canvas">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.24 3.6L9.6 15.6z"/></svg>
+              </a>
+              <a href="https://discord.com/users/540207469482475530" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord" class="h-7 w-7 rounded-full bg-canvas text-ink border hairline flex items-center justify-center transition-colors hover:border-lineStrong hover:bg-ink hover:text-canvas">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="px-5 md:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] tracking-[0.12em] uppercase text-dim">
+        <span data-i18n="footerCopyright">© 2026 Thiên — Nhật Ký Chơi Game</span>
+        <span data-i18n="footerTagline">Viết bởi Thiên · Đam mê game</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Bookmarks Drawer -->
+  <div id="bookmarksModal" class="hidden fixed inset-0 z-50 modal-backdrop flex justify-end">
+    <div class="w-full max-w-md bg-canvas border-l hairline h-full flex flex-col">
+      <div class="px-6 h-16 border-b hairline flex items-center justify-between shrink-0">
+        <div class="text-[12px] tracking-[0.06em] uppercase text-ink" data-i18n="bookmarksTitle">Bài viết đã lưu</div>
+        <button id="closeBookmarksBtn" type="button" class="h-8 w-8 rounded-full border hairline text-muted hover:text-ink flex items-center justify-center">✕</button>
+      </div>
+      <div id="bookmarksList" class="p-6 space-y-4 overflow-y-auto custom-scroll flex-1"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Suggest Game / Subscribe Modal -->
+  <div id="formModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-canvas border hairline p-7 md:p-9">
+      <div class="flex items-center justify-between mb-6">
+        <span id="formModalLabel" class="text-[10px] tracking-[0.14em] uppercase text-muted"></span>
+        <button id="closeFormModalBtn" type="button" class="h-8 w-8 rounded-full border hairline text-muted hover:text-ink flex items-center justify-center">✕</button>
+      </div>
+      <h3 id="formModalTitle" class="font-display font-light text-4xl text-ink mb-2"></h3>
+      <p id="formModalDesc" class="text-[13px] text-muted leading-relaxed mb-6"></p>
+
+      <form id="modalForm" class="space-y-4">
+        <div id="fieldNameWrap">
+          <label class="block text-[10px] tracking-[0.12em] uppercase text-muted mb-1.5" data-i18n="fieldNameLabel">Tên của bạn</label>
+          <input id="formName" type="text" data-i18n-placeholder="fieldNamePlaceholder" placeholder="Ví dụ: An Nguyễn" class="w-full bg-surface border hairline px-3.5 py-2.5 text-[13px] text-ink placeholder:text-dim focus:outline-none focus:border-lineStrong" />
+        </div>
+        <div>
+          <label class="block text-[10px] tracking-[0.12em] uppercase text-muted mb-1.5" data-i18n="fieldEmailLabel">Email</label>
+          <input id="formEmail" type="email" required placeholder="ban@email.com" class="w-full bg-surface border hairline px-3.5 py-2.5 text-[13px] text-ink placeholder:text-dim focus:outline-none focus:border-lineStrong" />
+        </div>
+        <div id="fieldMessageWrap">
+          <label class="block text-[10px] tracking-[0.12em] uppercase text-muted mb-1.5" data-i18n="fieldMsgLabel">Tựa game muốn gợi ý &amp; lý do</label>
+          <textarea id="formMessage" rows="3" data-i18n-placeholder="fieldMsgPlaceholder" placeholder="Tên game, nền tảng và điều khiến bạn nhớ nhất..." class="w-full bg-surface border hairline px-3.5 py-2.5 text-[13px] text-ink placeholder:text-dim focus:outline-none focus:border-lineStrong resize-none"></textarea>
+        </div>
+        <button id="formSubmitBtn" type="submit" class="w-full pill-btn py-2.5 text-[12px] tracking-[0.04em] text-ink mt-2">
+          Gửi đi →
+        </button>
+      </form>
+    </div>
+  </div>
+  </div>
+
+  <!-- Floating Language Switcher (Follows Reader) -->
+  <div class="lang-float" role="group" aria-label="Floating language switcher">
+    <button type="button" data-lang-btn="vi" class="lang-btn active">VI</button>
+    <button type="button" data-lang-btn="en" class="lang-btn">EN</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toastText" class="bg-ink text-canvas px-5 py-2.5 rounded-full text-[12px] font-medium tracking-[0.02em] shadow-2xl whitespace-nowrap"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
