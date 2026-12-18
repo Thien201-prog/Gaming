@@ -744,3 +744,157 @@ html, body {
 .portrait-reveal-frame.is-flipped .portrait-back {
   transform: scale(1);
 }
+
+/* ==================== MOBILE EDITORIAL POLISH (<= 768px ONLY) ==================== */
+@media (max-width: 768px) {
+  /* Remove double outer side border on narrow phones for edge-to-edge editorial flow */
+  body > div.mx-auto.max-w-\[1380px\] {
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  /* Tighter, cleaner top bar on mobile */
+  header > div:first-child {
+    height: 56px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Hero: balanced vertical rhythm so title + metadata breathe comfortably */
+  #homeView > section:first-child {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  /* Fluid aspect-ratio cards instead of rigid cropped 220px strips */
+  .article-card {
+    padding: 0.9rem 0.9rem 1.15rem !important;
+  }
+
+  .article-card > div:first-child {
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .article-card > div:first-child img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .article-card h3 {
+    font-size: 21px !important;
+    line-height: 1.22 !important;
+    white-space: normal !important;
+  }
+
+  /* Games, Story & Donate subpage heroes — cohesive mobile scale */
+  #gamesPageView > section:first-of-type,
+  #storyPageView > section:first-of-type,
+  #donatePageView > section:first-of-type {
+    padding: 3.25rem 1rem !important;
+  }
+
+  #gamesPageHeading,
+  #storyPageHeading,
+  #donatePageHeading {
+    font-size: clamp(2.6rem, 12vw, 3.8rem) !important;
+    line-height: 0.95 !important;
+  }
+
+  /* Games grid & Story rows stack cleanly with balanced padding */
+  #gamesGrid,
+  #gamesPageView .grid-cols-1.md\:grid-cols-2,
+  #storyPageView article,
+  #storyDetailView > section:nth-of-type(2),
+  #storyDetailView > section:nth-of-type(3),
+  #donatePageView > section:nth-of-type(2) {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  #gamesGrid > article,
+  #storyPageView article > div,
+  #storyDetailView > section:nth-of-type(2) > aside,
+  #storyDetailView > section:nth-of-type(2) > div,
+  #donatePageView > section:nth-of-type(2) > div {
+    border-right: none !important;
+    grid-column: span 1 / span 1 !important;
+  }
+
+  #storyPageView article > div:last-child {
+    padding: 1.15rem 1rem 1.4rem !important;
+    gap: 0.9rem !important;
+  }
+
+  /* Story Detail: compact horizontal 3-column metadata strip instead of tall vertical stack */
+  #storyDetailView > section:first-of-type {
+    padding: 2.5rem 1rem 2rem !important;
+  }
+
+  #storyDetTitle {
+    font-size: clamp(2.1rem, 9.5vw, 2.9rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  #storyDetailView > section:nth-of-type(2) > aside > div {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+    padding: 1rem !important;
+    position: static !important;
+  }
+
+  #storyDetailView > section:nth-of-type(2) > div {
+    padding: 1.5rem 1rem 2rem !important;
+  }
+
+  #storyDetBody {
+    font-size: 14.5px !important;
+    line-height: 1.78 !important;
+  }
+
+  /* About stats: balanced fluid numerals so 100+ fits symmetrically next to 04 and 06 */
+  #gioi-thieu .grid-cols-3 > div {
+    padding: 1rem 0.45rem !important;
+  }
+
+  #gioi-thieu .grid-cols-3 .tabular-nums {
+    font-size: clamp(1.65rem, 7.2vw, 2.2rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  /* Article detail typography tuned for comfortable phone reading */
+  #artLeadPara {
+    font-size: 18px !important;
+    line-height: 1.65 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  #artQuoteText {
+    font-size: 17.5px !important;
+    line-height: 1.6 !important;
+  }
+
+  #articlePageView .article-hero-frame img {
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  /* Donate page QR & contact cards breathe neatly on phone */
+  #donatePageView > section:nth-of-type(2) > div {
+    padding: 1.5rem 1rem !important;
+  }
+
+  #donatePageView > section:nth-of-type(2) > div:last-child > div {
+    padding: 1.5rem 0 !important;
+  }
+
+  #donatePageView > section:nth-of-type(2) > div:last-child > div:first-child {
+    padding-top: 0 !important;
+  }
+
+  #donatePageView > section:nth-of-type(2) > div:last-child > div:last-child {
+    padding-bottom: 0 !important;
+  }
+}
