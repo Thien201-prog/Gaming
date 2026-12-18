@@ -3,14 +3,43 @@ const I18N = {
     pageTitle: 'THIÊN — Hành trình Đam mê',
     brandName: 'Thiên',
     brandRole: 'Hành trình Đam mê',
-    navArticles: 'Bài viết',
+    navArticles: 'Games',
     navNotes: 'Ghi chú',
-    navSpecs: 'Cấu hình',
-    navAbout: 'Giới thiệu',
+    navSpecs: 'Donate',
+    mobileDonate: 'Donate',
+    donateBackHome: '← Trang chủ',
+    donateStripTag: '/Ủng hộ cá nhân',
+    donateHeroLeft1: '/Ủng hộ',
+    donateHeroLeft2: 'Hành trình Đam mê',
+    donateHeroTitle1: 'Support',
+    donateHeroTitle2: 'Donate',
+    donateHeroRight1: '/Tùy tâm',
+    donateHeroRight2: 'TP. Hồ Chí Minh',
+    donateQrLabel: 'Vietcombank · VietQR',
+    donateQrTitle: 'Chưa gắn mã QR',
+    donateQrHint: 'Gửi ảnh mã QR ngân hàng hoặc MoMo của bạn để mình ghép trực tiếp vào khung này.',
+    donateQrFootLeft: 'Chủ tài khoản',
+    donateQrFootRight: 'NGUYEN DI THIEN',
+    donateThanksEyebrow: '/Lời cảm ơn',
+    donateThanksTitle: 'Cảm ơn bạn đã ghé qua góc nhỏ của Thiên.',
+    donateThanksP1: 'Mỗi lượt đọc, lời động viên hay một ly cà phê nhỏ từ bạn đều là nguồn động lực để tôi tiếp tục lưu giữ những bài viết, góc nhìn và ký ức qua từng tựa game tôi yêu thích.',
+    donateThanksP2: 'Hoàn toàn tùy tâm và không bắt buộc.',
+    donateNoteEyebrow: '/Một dòng nhắn nhỏ',
+    donateQuote: '“Đọc được một dòng thấy giống mình, nhớ lại một trận game cũ hay một buổi tối nào đó — vậy là đủ rồi.”',
+    donateQuoteAuthor: '— Nguyen Di Thien',
+    donateMood1Title: 'Không quảng cáo',
+    donateMood1Desc: 'Chỉ có chữ, ảnh và ký ức.',
+    donateMood2Title: 'Chậm và thật',
+    donateMood2Desc: 'Viết lúc có cảm hứng.',
+    donateMood3Title: 'Tùy duyên',
+    donateMood3Desc: 'Không áp lực, ghé đọc là vui.',
+    donateContactEyebrow: '/Kết nối trực tiếp',
+    donateDiscordCta: 'Nhắn tin',
+    navAbout: 'Câu chuyện',
     navContact: 'Liên hệ',
-    mobileArticles: 'Bài viết chọn lọc',
+    mobileArticles: 'Games',
     mobileNotes: 'Ghi chú nhanh',
-    mobileAbout: 'Về tôi',
+    mobileAbout: 'Câu chuyện',
     mobileContact: 'Liên hệ',
     subscribeBtn: 'Đăng ký đọc',
     mobileSubscribeBtn: 'Đăng ký nhận bài mới ↗',
@@ -74,6 +103,57 @@ const I18N = {
     artSection1Label: 'Điểm nhấn',
     artSection2Label: 'Cảm nhận',
     artNextLabel: 'Bài tiếp theo',
+    gamesHeroLeft1: '/MOBA, RPG & PC',
+    gamesHeroLeft2: 'Thư viện cá nhân',
+    gamesHeroTitle1: 'All',
+    gamesHeroTitle2: 'Games',
+    gamesHeroRight1: '/2021 — 2026',
+    gamesCountSuffix: 'GAMES',
+    gamesBackHome: '← Trang chủ',
+    gamesGenresHeading: 'Thể loại',
+    gamesListHeading: 'Danh mục game',
+    gamesGenre1: 'MOBA & Đối kháng',
+    gamesGenre2: 'Nhập vai Thế giới mở',
+    gamesGenre3: 'PC & Thư viện Steam',
+    gamesGenre4: 'Đánh giá & Kỷ niệm',
+    storyHeroLeft2: 'TP. Hồ Chí Minh',
+    storyHeroTitle1: 'Câu',
+    storyHeroTitle2: 'chuyện',
+    storyHeroRight2: '03 CÂU CHUYỆN',
+    storySubTag: 'Tác giả · Hành trình Đam mê',
+    storyPortraitHint: 'Chạm ảnh để đổi chân dung',
+    storyRow1Meta: 'Hồ sơ · 18 Tháng 12, 2026',
+    storyRow1Title: 'Về Nguyen Di Thien',
+    storyRow1Desc: '“Có những thế giới chỉ tồn tại sau màn hình, có những khoảnh khắc tưởng chừng bình thường. Nhưng rồi một ngày nhìn lại, ta mới nhận ra cảm xúc và những ký ức ấy đã trở thành những điều đẹp đẽ đến nhường nào.”',
+    storyRow2Meta: 'Liên Quân Mobile · 18 Tháng 12, 2026 · 4 phút đọc',
+    storyRow2Title: 'Từ trận đấu giải trí đến Thách Đấu & 1.000+ trang phục',
+    storyRow2Desc: 'Những đêm thức khuya leo rank, câu chuyện Aya dở khóc dở cười, những lần cãi nhau với bạn bè và điều còn đọng lại sau từng mùa giải.',
+    storyRow3Meta: 'Góc máy · 18 Tháng 12, 2026 · 2 phút đọc',
+    storyRow3Title: 'Bàn làm việc & những đêm chơi game dài',
+    storyRow3Desc: 'Góc quen thuộc đồng hành qua hơn 100 tựa game đã phá đảo — i7-12700K, RTX 3060 Ti cùng trọn bộ gear Logitech G PRO.',
+    storyReadMore: 'Đọc câu chuyện',
+    storyViewSetup: 'Xem cấu hình',
+    storyMetaTopicLbl: 'Chủ đề',
+    storyMetaReadLbl: 'Thời gian đọc',
+    storyMetaDateLbl: 'Ngày đăng',
+    storyNextLbl: 'Câu chuyện khác',
+    storyAllLbl: 'Tất cả câu chuyện',
+    storyAllCountPrefix: 'Xem kho lưu trữ —',
+    storyAllCountSuffix: 'câu chuyện',
+    storyQuoteLabel: 'Đôi dòng về bản thân',
+    storyFig1Title: 'Góc máy & Đêm khuya',
+    storyFig1Tag: 'Setup',
+    storyFig2Title: 'ThienAlone · Dấu ấn',
+    storyMilestonesHeading: 'Cột mốc',
+    storyMs1: 'Bậc rank Thách Đấu (Liên Quân)',
+    storyMs2: 'VIP 10 · 1.000+ Trang phục',
+    storyMs3: '100+ Tựa game đã phá đảo',
+    storyMs4: 'Blog cá nhân Hành trình Đam mê',
+    storyProfileHeading: 'Hồ sơ',
+    storyProfNameLbl: 'Tên',
+    storyProfLocLbl: 'Nơi sống',
+    storyProfPlatLbl: 'Nền tảng',
+    storyProfContactLbl: 'Liên hệ',
     artAllEssays: 'Tất cả bài viết',
     artReadBtn: 'Đọc bài',
     prevLabel: '← Bài trước',
@@ -130,14 +210,43 @@ const I18N = {
     pageTitle: 'THIEN — Journey of Passion',
     brandName: 'Thien',
     brandRole: 'Journey of Passion',
-    navArticles: 'Essays',
+    navArticles: 'Games',
     navNotes: 'Notes',
-    navSpecs: 'Setup',
-    navAbout: 'About',
+    navSpecs: 'Donate',
+    mobileDonate: 'Donate',
+    donateBackHome: '← Home',
+    donateStripTag: '/Personal support',
+    donateHeroLeft1: '/Support',
+    donateHeroLeft2: 'Journey of Passion',
+    donateHeroTitle1: 'Support',
+    donateHeroTitle2: 'Donate',
+    donateHeroRight1: '/Optional',
+    donateHeroRight2: 'Ho Chi Minh City',
+    donateQrLabel: 'Vietcombank · VietQR',
+    donateQrTitle: 'QR not added yet',
+    donateQrHint: 'Share your bank or MoMo QR image and I will place it directly inside this frame.',
+    donateQrFootLeft: 'Account holder',
+    donateQrFootRight: 'NGUYEN DI THIEN',
+    donateThanksEyebrow: '/Thank you',
+    donateThanksTitle: 'Thank you for stopping by Thien’s little corner.',
+    donateThanksP1: 'Every read, kind word, or small coffee helps keep this journal alive as I continue documenting essays, perspectives, and memories from the games I love.',
+    donateThanksP2: 'Completely optional and never expected.',
+    donateNoteEyebrow: '/A quiet note',
+    donateQuote: '“If a single line feels familiar, or brings back an old match and a late night you had almost forgotten — that is more than enough.”',
+    donateQuoteAuthor: '— Nguyen Di Thien',
+    donateMood1Title: 'Ad-free corner',
+    donateMood1Desc: 'Just words, stills, and memories.',
+    donateMood2Title: 'Slow and honest',
+    donateMood2Desc: 'Written when inspiration arrives.',
+    donateMood3Title: 'No pressure',
+    donateMood3Desc: 'Stopping by to read is enough.',
+    donateContactEyebrow: '/Direct contact',
+    donateDiscordCta: 'Message',
+    navAbout: 'Story',
     navContact: 'Contact',
-    mobileArticles: 'Selected Essays',
+    mobileArticles: 'Games',
     mobileNotes: 'Quick Notes',
-    mobileAbout: 'About Me',
+    mobileAbout: 'Story',
     mobileContact: 'Contact',
     subscribeBtn: 'Subscribe',
     mobileSubscribeBtn: 'Subscribe to monthly essays ↗',
@@ -201,6 +310,57 @@ const I18N = {
     artSection1Label: 'The highlight',
     artSection2Label: 'The takeaway',
     artNextLabel: 'Next essay',
+    gamesHeroLeft1: '/MOBA, RPG & PC',
+    gamesHeroLeft2: 'Personal Archive',
+    gamesHeroTitle1: 'All',
+    gamesHeroTitle2: 'Games',
+    gamesHeroRight1: '/2021 — 2026',
+    gamesCountSuffix: 'GAMES',
+    gamesBackHome: '← Home',
+    gamesGenresHeading: 'Genres',
+    gamesListHeading: 'Selected Games',
+    gamesGenre1: 'MOBA & Competitive',
+    gamesGenre2: 'Open-World RPG',
+    gamesGenre3: 'PC & Steam Library',
+    gamesGenre4: 'Reviews & Memories',
+    storyHeroLeft2: 'Ho Chi Minh City',
+    storyHeroTitle1: 'My',
+    storyHeroTitle2: 'Story',
+    storyHeroRight2: 'Chapter 01',
+    storySubTag: 'Author · Journey of Passion',
+    storyPortraitHint: 'Tap photo to switch',
+    storyRow1Meta: 'Profile · December 18, 2026',
+    storyRow1Title: 'About Nguyen Di Thien',
+    storyRow1Desc: '“Some worlds only exist behind a screen, and some moments seem ordinary at first. Yet one day, looking back, we realize how beautiful those feelings and memories truly became.”',
+    storyRow2Meta: 'Arena Of Valor · December 18, 2026 · 4 min read',
+    storyRow2Title: 'From Casual Matches to Conqueror & 1,000+ Skins',
+    storyRow2Desc: 'Late-night ranked grinds, the unforgettable Aya story, heated arguments with friends, and what remains after every season.',
+    storyRow3Meta: 'Desk · December 18, 2026 · 2 min read',
+    storyRow3Title: 'The Desk Behind Late-Night Sessions',
+    storyRow3Desc: 'The corner that carried over 100 completed games — i7-12700K, RTX 3060 Ti, and a full Logitech G PRO setup.',
+    storyReadMore: 'Read story',
+    storyViewSetup: 'View specs',
+    storyMetaTopicLbl: 'Topic',
+    storyMetaReadLbl: 'Reading time',
+    storyMetaDateLbl: 'Published',
+    storyNextLbl: 'Older story',
+    storyAllLbl: 'All stories',
+    storyAllCountPrefix: 'Browse the archive —',
+    storyAllCountSuffix: 'entries',
+    storyQuoteLabel: 'About Myself',
+    storyFig1Title: 'Desk & Late Nights',
+    storyFig1Tag: 'Setup',
+    storyFig2Title: 'ThienAlone · Milestone',
+    storyMilestonesHeading: 'Milestones',
+    storyMs1: 'Conqueror Peak Rank (AoV)',
+    storyMs2: 'VIP 10 · 1,000+ Skins',
+    storyMs3: '100+ Games Completed',
+    storyMs4: 'Personal Blog — Journey of Passion',
+    storyProfileHeading: 'Profile',
+    storyProfNameLbl: 'Name',
+    storyProfLocLbl: 'Location',
+    storyProfPlatLbl: 'Platforms',
+    storyProfContactLbl: 'Contact',
     artAllEssays: 'All essays',
     artReadBtn: 'Read essay',
     prevLabel: '← Previous',
@@ -268,6 +428,140 @@ const STATUS_MAP = {
   'Chơi lại': { vi: 'Chơi lại', en: 'Replaying' }
 };
 
+
+const STORIES = [
+  {
+    id: 'story-1',
+    no: '01',
+    vi: {
+      topic: 'Hồ sơ',
+      readTime: '2 phút đọc',
+      date: '18 Tháng 12, 2026',
+      title: 'Về Nguyen Di Thien',
+      blocks: [
+        { type: 'p', text: 'Mình là Thiên (Nguyen Di Thien) — một người chơi game sống tại TP. Hồ Chí Minh, thích ghi lại những cảm xúc và cột mốc đáng nhớ qua từng tựa game mình đi qua.' },
+        { type: 'p', text: 'Blog Hành trình Đam mê được lập ra không phải để chấm điểm khắt khe hay chạy theo tin tức nóng, mà để lưu lại những đêm ngồi trước màn hình, những trận đấu hết mình và những kỷ niệm chẳng muốn quên.' },
+        { type: 'h', text: 'Điều mình giữ lại' },
+        { type: 'p', text: 'Qua hơn 6 năm gắn bó và hơn 100 tựa game đã phá đảo, mỗi thể loại lại mang đến một dư vị rất riêng:' },
+        { type: 'ul', items: [
+          'MOBA — nơi nhịp tim tăng nhanh trong từng pha giao tranh phút chót.',
+          'Nhập vai thế giới mở — nơi bạn có thể chậm lại và đắm mình vào âm nhạc, cảnh sắc.',
+          'Steam & PC — thư viện cất giữ hàng trăm cuộc phiêu lưu từ indie tới bom tấn.'
+        ]},
+        { type: 'quote', text: '“Có những thế giới chỉ tồn tại sau màn hình, có những khoảnh khắc tưởng chừng bình thường. Nhưng rồi một ngày nhìn lại, ta mới nhận ra cảm xúc và những ký ức ấy đã trở thành những điều đẹp đẽ đến nhường nào.”' }
+      ]
+    },
+    en: {
+      topic: 'Profile',
+      readTime: '2 min read',
+      date: 'December 18, 2026',
+      title: 'About Nguyen Di Thien',
+      blocks: [
+        { type: 'p', text: 'I’m Thien (Nguyen Di Thien) — a player based in Ho Chi Minh City who loves capturing the feelings and milestones behind the games that stayed with me.' },
+        { type: 'p', text: 'Journey of Passion was not built for harsh review scores or breaking news, but as a quiet archive of late nights behind the monitor, all-out matches, and memories worth keeping.' },
+        { type: 'h', text: 'What stays with me' },
+        { type: 'p', text: 'Across six years and more than 100 completed games, every genre leaves its own distinct mark:' },
+        { type: 'ul', items: [
+          'MOBA — where every last-second teamfight sends your pulse racing.',
+          'Open-world RPG — where you can slow down and breathe in music and scenery.',
+          'Steam & PC — a library holding adventures from quiet indies to sprawling worlds.'
+        ]},
+        { type: 'quote', text: '“Some worlds only exist behind a screen, and some moments seem ordinary at first. Yet one day, looking back, we realize how beautiful those feelings and memories truly became.”' }
+      ]
+    }
+  },
+  {
+    id: 'story-2',
+    no: '02',
+    vi: {
+      topic: 'Liên Quân Mobile',
+      readTime: '4 phút đọc',
+      date: '18 Tháng 12, 2026',
+      title: 'Từ trận đấu giải trí đến Thách Đấu & 1.000+ trang phục',
+      blocks: [
+        { type: 'p', text: 'Không biết từ bao giờ, Liên Quân Mobile đã trở thành một phần quen thuộc trong cuộc sống của tôi. Từ những trận đấu giải trí ban đầu, tôi đã từng bước leo lên bậc Thách Đấu, đạt VIP 10 và sở hữu hơn 1.000 trang phục.' },
+        { type: 'p', text: 'Nghe qua có vẻ là một bộ sưu tập đáng tự hào, nhưng đằng sau đó là không ít giờ cày cuốc, những lần nạp tiền không cần suy nghĩ quá nhiều và vô số đêm tự nhủ: “Thêm một trận nữa rồi ngủ”.' },
+        { type: 'h', text: 'Những chiến tích và kỷ niệm' },
+        { type: 'p', text: 'Tôi đã từng thức đến tận khuya chỉ để cố gắng thêm vài sao, từng cay cú sau những trận thua tưởng chừng không thể thua hơn. Cũng từng sĩ diện, tự tin bảo một bạn nữ chọn Aya để tôi gánh, nhưng đời không như là mơ. Có những trận tôi đã cố hết sức, lao vào giao tranh, tìm mọi cách cứu vãn tình hình, nhưng đồng đội thì cứ lần lượt nằm xuống. Hóa ra có những trận đấu không phải cứ muốn gánh là gánh được :)))' },
+        { type: 'p', text: 'Nhưng Liên Quân đâu chỉ có thắng và thua. Tôi từng cãi nhau với bạn bè vì một pha giao tranh lỗi, trách móc nhau sau những trận đấu căng thẳng, thậm chí có những lúc giận dỗi đến mức chẳng muốn nhìn mặt nhau. Có những người từng cùng tôi leo rank mỗi tối, rồi dần trở thành những người chỉ còn xuất hiện trong danh sách bạn bè.' },
+        { type: 'h', text: 'Điều còn đọng lại' },
+        { type: 'p', text: 'Sau tất cả, Thách Đấu có thể mất khi mùa giải kết thúc, meta có thể thay đổi, những bộ trang phục mới rồi cũng sẽ xuất hiện. Nhưng những trận đấu cùng bạn bè, những lần cười phá lên vì một pha xử lý ngớ ngẩn vẫn là những kỷ niệm rất riêng.' },
+        { type: 'quote', text: '“Có thể sau này tôi không còn chơi Liên Quân nhiều như trước, nhưng chắc chắn sẽ chẳng thể quên những đêm thức khuya, những trận đấu hết mình và những người từng cùng tôi đi qua từng mùa rank.”' }
+      ]
+    },
+    en: {
+      topic: 'Arena Of Valor',
+      readTime: '4 min read',
+      date: 'December 18, 2026',
+      title: 'From Casual Matches to Conqueror & 1,000+ Skins',
+      blocks: [
+        { type: 'p', text: 'Somewhere along the way, Arena Of Valor quietly became part of everyday life. From casual matches at the start, I worked my way up to Conqueror, reached VIP 10, and collected over 1,000 skins.' },
+        { type: 'p', text: 'On paper it sounds like a proud collection, yet behind it sit countless hours of grinding, impulse top-ups, and endless nights whispering: “Just one more match before sleep.”' },
+        { type: 'h', text: 'Milestones and memories' },
+        { type: 'p', text: 'I stayed up far too late chasing just a few more stars and stewing over impossible losses. I even confidently asked a girl to pick Aya so I could carry — only for reality to hit hard. Turns out, wanting to carry is not always enough :)))' },
+        { type: 'p', text: 'Still, it was never only about wins and losses. Friends who once queued beside me every evening slowly faded into quiet names on a friend list.' },
+        { type: 'h', text: 'What remains' },
+        { type: 'p', text: 'Conqueror resets each season, metas keep shifting, and newer skins always arrive. Yet matches played beside friends and laughter over clumsy plays remain memories uniquely my own.' },
+        { type: 'quote', text: '“One day I may not play Arena Of Valor as often as before, yet I will surely never forget the late nights, the all-out matches, and the people who walked beside me through every ranked season.”' }
+      ]
+    }
+  },
+  {
+    id: 'story-3',
+    no: '03',
+    vi: {
+      topic: 'Góc máy',
+      readTime: '2 phút đọc',
+      date: '18 Tháng 12, 2026',
+      title: 'Bàn làm việc & những đêm chơi game dài',
+      blocks: [
+        { type: 'p', text: 'Mọi câu chuyện trong blog này đều bắt đầu từ cùng một góc bàn quen thuộc — nơi vừa làm việc, vừa viết lách, vừa cày cuốc qua những tựa game từ nhẹ nhàng tới nặng đô.' },
+        { type: 'h', text: 'Cấu hình chính đang dùng' },
+        { type: 'ul', items: [
+          'CPU — 12th Gen Intel(R) Core(TM) i7-12700K',
+          'GPU — NVIDIA GeForce RTX 3060 Ti',
+          'RAM — Corsair Dominator Titanium 64GB',
+          'SSD — Samsung 9100 PRO 2TB'
+        ]},
+        { type: 'h', text: 'Gaming Gear' },
+        { type: 'ul', items: [
+          'Chuột — Logitech G PRO X3 SUPERSTRIKE',
+          'Bàn phím — Logitech G PRO X2 RAPID',
+          'Tai nghe — Logitech G PRO X3 LIGHTSPEED',
+          'Lót chuột — Logitech G PRO X CONTROL',
+          'Microphone — Logitech G Yeti GX'
+        ]},
+        { type: 'quote', text: '“Một góc máy gọn gàng không làm bạn chơi hay hơn ngay lập tức, nhưng luôn khiến mỗi lần ngồi xuống đều thấy dễ chịu.”' }
+      ]
+    },
+    en: {
+      topic: 'PC Setup',
+      readTime: '2 min read',
+      date: 'December 18, 2026',
+      title: 'The Desk Behind Late-Night Sessions',
+      blocks: [
+        { type: 'p', text: 'Every story on this blog begins at the same quiet desk — built for work, writing, and long nights across games both small and sprawling.' },
+        { type: 'h', text: 'Core PC Hardware' },
+        { type: 'ul', items: [
+          'CPU — 12th Gen Intel(R) Core(TM) i7-12700K',
+          'GPU — NVIDIA GeForce RTX 3060 Ti',
+          'RAM — Corsair Dominator Titanium 64GB',
+          'SSD — Samsung 9100 PRO 2TB'
+        ]},
+        { type: 'h', text: 'Gaming Gear' },
+        { type: 'ul', items: [
+          'Mouse — Logitech G PRO X3 SUPERSTRIKE',
+          'Keyboard — Logitech G PRO X2 RAPID',
+          'Headset — Logitech G PRO X3 LIGHTSPEED',
+          'Mousepad — Logitech G PRO X CONTROL',
+          'Microphone — Logitech G Yeti GX'
+        ]},
+        { type: 'quote', text: '“A calm, clean desk will not make you play better overnight, yet it makes every evening you sit down feel right.”' }
+      ]
+    }
+  }
+];
+
 const ARTICLES = [
   {
     id: 'art-1',
@@ -303,7 +597,7 @@ const ARTICLES = [
     vi: {
       title: 'Liên Quân Mobile',
       subtitle: 'Từ những trận đấu giải trí ban đầu đến bậc Thách Đấu, VIP 10, hơn 1.000 trang phục — và những đêm thức khuya chẳng thể quên.',
-      date: 'Tháng 12, 2026',
+      date: '18 Tháng 12, 2026',
       readTime: '4 phút đọc',
       leadHtml: 'Không biết từ bao giờ, Liên Quân Mobile đã trở thành một phần quen thuộc trong cuộc sống của tôi. Từ những trận đấu giải trí ban đầu, tôi đã từng bước leo lên bậc <strong class="font-medium text-ink">Thách Đấu</strong>, đạt <strong class="font-medium text-ink">VIP 10</strong> và sở hữu hơn <strong class="font-medium text-ink">1.000 trang phục</strong>. Nghe qua có vẻ là một bộ sưu tập đáng tự hào, nhưng đằng sau đó là không ít giờ cày cuốc, những lần nạp tiền không cần suy nghĩ quá nhiều và vô số đêm tự nhủ: <em class="italic text-ink/95">“Thêm một trận nữa rồi ngủ”</em>.',
       highlights: [
@@ -335,7 +629,7 @@ const ARTICLES = [
     en: {
       title: 'Arena Of Valor',
       subtitle: 'From casual matches to Conqueror rank, VIP 10, over 1,000 skins — and late nights I will never forget.',
-      date: 'December 2026',
+      date: 'December 18, 2026',
       readTime: '4 min read',
       leadHtml: 'Somewhere along the way, Arena Of Valor quietly became part of everyday life. From casual matches at the start, I worked my way up to <strong class="font-medium text-ink">Conqueror</strong>, reached <strong class="font-medium text-ink">VIP 10</strong>, and collected over <strong class="font-medium text-ink">1,000 skins</strong>. On paper it sounds like a proud collection, yet behind it sit countless hours of grinding, impulse top-ups, and endless nights whispering: <em class="italic text-ink/95">“Just one more match before sleep.”</em>',
       highlights: [
@@ -379,27 +673,83 @@ const ARTICLES = [
     likes: 164,
     vi: {
       title: 'Liên Minh Huyền Thoại',
-      subtitle: 'Sức hút vượt thời gian của Summoner’s Rift — nơi kỹ năng cá nhân, kiểm soát bản đồ và chiến thuật gặp nhau.',
-      date: 'Tháng 11, 2026',
-      readTime: '8 phút đọc',
-      paragraphs: [
-        'Mỗi trận đấu trong Liên Minh Huyền Thoại giống như một ván cờ thời gian thực kéo dài nửa tiếng. Từ những đợt lính đầu tiên ở phút thứ 2 cho tới pha giao tranh quyết định tại hang Baron, từng bước di chuyển nhỏ đều mang trọng lượng rõ ràng.',
-        'Điều làm League of Legends khó bị thay thế chính là chiều sâu học hỏi gần như vô tận: hiểu tầm nhìn, đọc hướng đi rừng của đối thủ, kiểm soát đợt lính và chọn thời điểm đẩy lẻ.',
-        '<blockquote>“Bạn có thể chơi hàng nghìn trận trên cùng một bản đồ mà vẫn chưa bao giờ gặp hai ván đấu giống hệt nhau.”</blockquote>',
-        'Với mình, Liên Minh Huyền Thoại không đơn thuần là trò chơi leo hạng — nó còn là ký ức những đêm ngồi gọi voice cùng bạn bè, bàn chiến thuật và cười ngất sau từng pha xử lý khó tin.'
-      ]
+      subtitle: 'Từ những buổi trốn học ra quán net, bậc Đại Cao Thủ, hơn 1.000 trang phục — đến một phần thanh xuân không thể dễ dàng buông bỏ.',
+      date: '18 Tháng 12, 2026',
+      readTime: '5 phút đọc',
+      leadHtml: 'Liên Minh Huyền Thoại đến với tôi từ khi còn rất nhỏ, khoảng năm lớp 3. Khi ấy, tôi chưa hiểu nhiều về chiến thuật, meta hay những khái niệm phức tạp trong game. Tôi chỉ biết rằng có một thế giới đầy màu sắc mà mình luôn muốn quay trở lại mỗi ngày. Lên cấp 2, niềm đam mê ấy dường như vượt khỏi tầm kiểm soát. Tôi từng trốn học, tìm đủ mọi cách để ra quán net chơi game, đến mức gia đình phải gửi tôi ra Đà Nẵng học nội trú với hy vọng thay đổi được tình hình. Nhưng có vẻ như Liên Minh đã trở thành một phần quá quen thuộc, bởi dù ở đâu, tôi vẫn không thể từ bỏ nó.',
+      highlights: [
+        { value: 'Lớp 3', label: 'Thời điểm bắt đầu' },
+        { value: 'Đại Cao Thủ', label: 'Bậc rank cao nhất' },
+        { value: '1.000+', label: 'Trang phục sở hữu' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Một thời tuổi trẻ',
+          paragraphs: [
+            'Từ những ngày trốn học ở quán net cho đến thời cấp 3, rồi những năm tháng đại học với chiếc PC của riêng mình, Liên Minh Huyền Thoại vẫn luôn hiện diện trong cuộc sống của tôi. Đã có những khoảng thời gian tôi cảm thấy chán nản, không còn hào hứng với việc leo rank hay dành hàng giờ trước màn hình như trước. Nhưng kỳ lạ là mỗi khi quay lại, trò chơi vẫn mang đến một cảm giác thân thuộc khó diễn tả.',
+            'Tôi đã từng đạt bậc <strong class="font-medium text-ink">Đại Cao Thủ</strong>, sở hữu hơn <strong class="font-medium text-ink">1.000 trang phục</strong> và dành không biết bao nhiêu thời gian cho trò chơi này. Dù hiện tại không còn chơi Liên Minh thường xuyên như trước và chuyển sang TFT nhiều hơn, tôi vẫn chưa thực sự rời xa thế giới ấy.'
+          ]
+        },
+        {
+          no: '02',
+          heading: 'Có những thứ không dễ dàng buông bỏ',
+          paragraphs: [
+            'Đã không ít lần tôi tự hỏi liệu có nên bán tài khoản hay không. Đặc biệt là trong những năm đại học, khi cuộc sống có nhiều khó khăn và đôi lúc tôi thực sự cần cân nhắc giá trị của những thứ mình đang sở hữu. Một tài khoản với hàng nghìn trang phục, thành tích và lịch sử trận đấu có thể quy đổi thành tiền, nhưng những gì tôi đã trải qua cùng nó thì không thể dễ dàng định giá.',
+            'Cuối cùng, tôi vẫn chọn giữ lại. Không hẳn vì tiếc những trang phục đã sưu tầm, cũng không phải vì muốn tiếp tục chạy theo những bậc xếp hạng, mà bởi tài khoản ấy chứa đựng quá nhiều kỷ niệm. Nó gắn liền với một phần tuổi thơ, những năm tháng trưởng thành và cả những khoảng thời gian mà có lẽ sau này tôi sẽ chẳng bao giờ tìm lại được.'
+          ]
+        },
+        {
+          no: '03',
+          heading: 'Điều còn lại sau mỗi trận đấu',
+          paragraphs: [
+            'Với tôi, Liên Minh Huyền Thoại không đơn thuần là một trò chơi để giải trí hay cạnh tranh thứ hạng. Đó là tuổi thơ, là ký ức, là một phần thanh xuân và biết đâu, vẫn sẽ là một phần trong tương lai.',
+            'Có thể tôi sẽ không còn dành hàng giờ mỗi ngày để chơi game, có thể những mùa giải mới sẽ đến rồi đi, nhưng tôi chưa từng muốn phủ nhận quãng thời gian mình đã gắn bó với nó.'
+          ]
+        }
+      ],
+      quote: '“Có những trò chơi ta có thể ngừng chơi, nhưng những kỷ niệm mà chúng mang lại thì chẳng bao giờ thực sự kết thúc. Với tôi, Liên Minh Huyền Thoại không chỉ là một trò chơi của tuổi thơ, mà còn là một phần hành trình trưởng thành mà tôi chưa từng muốn đánh mất.”',
+      paragraphs: []
     },
     en: {
       title: 'League Of Legends',
-      subtitle: 'The timeless pull of Summoner’s Rift — where mechanics, vision control, and team strategy collide.',
-      date: 'November 2026',
-      readTime: '8 min read',
-      paragraphs: [
-        'Every match of League of Legends unfolds like a real-time chess game compressed into half an hour. From the opening minion waves to the decisive Baron standoff, even small rotations carry real weight.',
-        'What makes League irreplaceable is its bottomless depth: reading jungle paths, freezing waves, placing vision before objectives, and recognizing the exact window to split-push.',
-        '<blockquote>“You can play a thousand games on the exact same map and never see two matches tell the same story.”</blockquote>',
-        'To me, League is more than ranked ladders — it is late-night voice chat with friends, debating drafts, and laughing loudly over unforgettable outplays.'
-      ]
+      subtitle: 'From skipping class for PC cafés to Grandmaster, 1,000+ skins — and a chapter of youth I could never easily let go of.',
+      date: 'December 18, 2026',
+      readTime: '5 min read',
+      leadHtml: 'League of Legends entered my life when I was very young, around the third grade. Back then, I knew little about strategy, meta, or the deeper mechanics of the game. All I knew was that there was a colorful world I wanted to return to every single day. By middle school, that passion slipped out of control. I skipped classes and found every excuse to sneak into internet cafés, to the point where my family sent me to a boarding school in Da Nang hoping things would change. Yet League had already become too familiar a part of me — no matter where I went, I simply could not give it up.',
+      highlights: [
+        { value: 'Grade 3', label: 'When it began' },
+        { value: 'Grandmaster', label: 'Peak rank' },
+        { value: '1,000+', label: 'Skins owned' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'A season of youth',
+          paragraphs: [
+            'From skipping school to sit at internet cafés, through high school, and into university with a PC of my own, League of Legends stayed quietly present throughout my life. There were stretches when I grew tired of it — no longer eager to climb ranked or spend hours in front of the monitor like before. Strangely, every time I logged back in, the game still carried a warmth that was hard to put into words.',
+            'I once reached <strong class="font-medium text-ink">Grandmaster</strong>, collected more than <strong class="font-medium text-ink">1,000 skins</strong>, and poured countless hours into it. Even though I play less Summoner’s Rift now and spend more time in TFT, I have never truly walked away from that world.'
+          ]
+        },
+        {
+          no: '02',
+          heading: 'Some things are not easy to let go',
+          paragraphs: [
+            'More than once, I asked myself whether I should sell the account — especially during my university years, when life was harder and I genuinely had to weigh the value of everything I owned. An account with over a thousand skins, achievements, and match history can be converted into money, yet what I lived through alongside it cannot be easily priced.',
+            'In the end, I chose to keep it. Not really because I would miss the skins I collected, and not because I wanted to keep chasing higher ranks, but because that account holds far too many memories. It is tied to a piece of my childhood, the years I spent growing up, and moments I may never find again.'
+          ]
+        },
+        {
+          no: '03',
+          heading: 'What remains after every match',
+          paragraphs: [
+            'To me, League of Legends has never been just a game for passing time or chasing a ladder. It is childhood, memory, a part of my youth — and perhaps, still a part of what lies ahead.',
+            'Maybe I will no longer spend hours playing every day, and new seasons will continue to come and go, but I have never wanted to deny the years I spent with it.'
+          ]
+        }
+      ],
+      quote: '“There are games we may eventually stop playing, yet the memories they leave behind never truly end. To me, League of Legends is not only a game from childhood, but a part of growing up that I have never wanted to lose.”',
+      paragraphs: []
     }
   },
   {

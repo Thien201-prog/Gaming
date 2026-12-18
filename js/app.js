@@ -41,6 +41,16 @@ const searchInput = document.getElementById('searchInput');
 
 const homeView = document.getElementById('homeView');
 const articlePageView = document.getElementById('articlePageView');
+const gamesPageView = document.getElementById('gamesPageView');
+const storyPageView = document.getElementById('storyPageView');
+const storyDetailView = document.getElementById('storyDetailView');
+const donatePageView = document.getElementById('donatePageView');
+const donateTitleTimer = { id: null };
+let activeStoryId = null;
+const storyTitleTimer = { id: null };
+let activeGamesFilter = 'all';
+let returnToGames = false;
+const gamesTitleTimer = { id: null };
 const artTitleTimer = { id: null };
 
 const bookmarksModal = document.getElementById('bookmarksModal');
@@ -107,6 +117,19 @@ function setLanguage(lang, notify = true) {
 
 function updateBookmarkBadge() {
   bookmarkCountBadge.textContent = String(bookmarks.length);
+  const floatCount = document.getElementById('floatBookmarkCount');
+  if (floatCount) floatCount.textContent = String(bookmarks.length);
+  syncFloatSaveBtn();
+}
+
+function syncFloatSaveBtn() {
+  const btn = document.getElementById('floatSaveBtn');
+  const icon = document.getElementById('floatSaveIcon');
+  if (!btn || !icon) return;
+  const inArticle = Boolean(activeArticleId && articlePageView && !articlePageView.classList.contains('hidden'));
+  const isSaved = inArticle && bookmarks.includes(activeArticleId);
+  btn.classList.toggle('is-saved', isSaved);
+  icon.setAttribute('fill', isSaved ? 'currentColor' : 'none');
 }
 
 function getFilteredArticles() {
@@ -361,7 +384,309 @@ function renderArticlePage(id, scrollTop = true) {
   if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function renderGamesPage() {
+  const grid = document.getElementById('gamesPageGrid');
+  const ledger = document.getElementById('gamesLedgerList');
+  const countEl = document.getElementById('gamesCountMeta');
+  if (!grid || !ledger) return;
+
+  const list = activeGamesFilter === 'all'
+    ? ARTICLES
+    : ARTICLES.filter(a => a.categoryKey === activeGamesFilter);
+
+  if (countEl) {
+    const padded = String(list.length).padStart(2, '0');
+    countEl.textContent = `${padded} ${t('gamesCountSuffix')}`;
+  }
+
+  // Scalable asymmetric pairing: Row 1 (7+5), Row 2 (5+7), repeats for unlimited games
+  grid.innerHTML = list.map((art, i) => {
+    const pairIdx = Math.floor(i / 2);
+    const posInPair = i % 2;
+    let spanClass = 'md:col-span-6';
+    if (list.length % 2 === 0 || i < list.length - 1) {
+      if (pairIdx % 2 === 0) {
+        spanClass = posInPair === 0 ? 'md:col-span-7' : 'md:col-span-5';
+      } else {
+        spanClass = posInPair === 0 ? 'md:col-span-5' : 'md:col-span-7';
+      }
+    } else {
+      spanClass = 'md:col-span-12';
+    }
+    const loc = art[currentLang];
+    const catLabel = CATEGORY_MAP[art.categoryKey][currentLang];
+    const fitClass = art.fitMode === 'contain' ? 'object-contain object-center' : 'object-cover object-top';
+    return `
+      <article
+        data-game-id="${art.id}"
+        class="article-card ${spanClass} p-4 md:p-5 border-b hairline md:odd:border-r flex flex-col group bg-canvas hover:bg-surface/50 transition-colors"
+      >
+        <div class="overflow-hidden bg-surface w-full h-[250px] sm:h-[300px] md:h-[340px] lg:h-[400px]">
+          <img src="${art.image}" alt="${loc.title}" class="w-full h-full ${fitClass} block" />
+        </div>
+        <div class="flex items-baseline justify-between gap-4 mt-3">
+          <div class="min-w-0 flex items-baseline gap-2.5">
+            <span class="text-[10px] tracking-[0.12em] text-dim tabular-nums shrink-0">${art.index}</span>
+            <h3 class="font-display font-normal text-[23px] sm:text-[26px] leading-[1.15] text-ink truncate sm:whitespace-normal">${loc.title}</h3>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-muted shrink-0 pb-0.5">
+            <span class="hidden sm:inline">${catLabel}</span>
+            <span class="card-arrow text-ink">→</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-game-id]').forEach(card => {
+    card.addEventListener('click', () => {
+      returnToGames = true;
+      openArticle(card.getAttribute('data-game-id'));
+    });
+  });
+
+  // Ledger lists all games cleanly (easy to scan when 20+ games exist)
+  ledger.innerHTML = ARTICLES.map(art => {
+    const loc = art[currentLang];
+    return `
+      <button type="button" data-ledger-id="${art.id}" class="w-full py-3.5 flex items-center justify-between text-left text-ink/90 hover:text-ink group transition-colors">
+        <span class="group-hover:italic font-sans">${loc.title}</span>
+        <span class="text-[10px] tracking-[0.12em] text-dim tabular-nums">${art.year}</span>
+      </button>
+    `;
+  }).join('');
+
+  ledger.querySelectorAll('[data-ledger-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      returnToGames = true;
+      openArticle(btn.getAttribute('data-ledger-id'));
+    });
+  });
+
+  requestAnimationFrame(() => observeTouchFocus());
+}
+
+function renderStoryDetail(id, scrollTop = true) {
+  const idx = STORIES.findIndex(s => s.id === id);
+  const story = STORIES[idx >= 0 ? idx : 0];
+  const nextStory = STORIES[(idx + 1) % STORIES.length];
+  activeArticleId = null;
+  if (typeof syncFloatSaveBtn === 'function') syncFloatSaveBtn();
+  activeStoryId = story.id;
+  const loc = story[currentLang];
+  const nextLoc = nextStory[currentLang];
+
+  if (homeView) homeView.classList.add('hidden');
+  if (gamesPageView) gamesPageView.classList.add('hidden');
+  if (articlePageView) articlePageView.classList.add('hidden');
+  if (storyPageView) storyPageView.classList.add('hidden');
+  if (donatePageView) donatePageView.classList.add('hidden');
+  if (storyDetailView) {
+    storyDetailView.classList.remove('hidden');
+    storyDetailView.classList.remove('page-enter');
+    void storyDetailView.offsetWidth;
+    storyDetailView.classList.add('page-enter');
+  }
+
+  document.getElementById('storyDetEyebrow').textContent = `NOTE ${story.no} — ${loc.topic.toUpperCase()} · ${loc.readTime.toUpperCase()}`;
+  document.getElementById('storyDetTitle').textContent = loc.title;
+  document.getElementById('storyDetTopic').textContent = loc.topic;
+  document.getElementById('storyDetRead').textContent = loc.readTime;
+  document.getElementById('storyDetDate').textContent = loc.date;
+
+  const bodyEl = document.getElementById('storyDetBody');
+  bodyEl.innerHTML = loc.blocks.map(b => {
+    if (b.type === 'h') {
+      return `<h2 class="font-display font-normal text-[28px] sm:text-[32px] leading-[1.2] text-ink pt-6">${b.text}</h2>`;
+    }
+    if (b.type === 'ul') {
+      return `<ul class="space-y-2.5 pl-5 list-disc marker:text-dim text-[15px] leading-[1.8] text-ink/85">${b.items.map(it => `<li>${it}</li>`).join('')}</ul>`;
+    }
+    if (b.type === 'quote') {
+      return `<div class="border-l hairline-strong pl-5 py-1.5 my-7"><blockquote class="font-display italic text-[22px] sm:text-[25px] leading-[1.48] text-ink/95">${b.text}</blockquote></div>`;
+    }
+    return `<p class="text-[15px] sm:text-[15.5px] leading-[1.82] text-ink/88">${b.text}</p>`;
+  }).join('');
+
+  document.getElementById('storyDetNextTitle').textContent = nextLoc.title;
+  document.getElementById('storyDetNextBtn').onclick = () => openStoryDetail(nextStory.id);
+  const count = String(STORIES.length).padStart(2, '0');
+  document.getElementById('storyDetAllText').textContent = `${t('storyAllCountPrefix')} ${count} ${t('storyAllCountSuffix')}`;
+  document.getElementById('storyDetAllBtn').onclick = () => openStoryPage();
+
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openStoryDetail(id) {
+  try {
+    history.pushState({ storyId: id }, '', `#/story/${id}`);
+  } catch {
+    // Ignore history restrictions in sandbox
+  }
+  renderStoryDetail(id, true);
+}
+
+function openStoryPage() {
+  if (storyDetailView) storyDetailView.classList.add('hidden');
+  activeStoryId = null;
+  if (homeView) homeView.classList.add('hidden');
+  if (gamesPageView) gamesPageView.classList.add('hidden');
+  if (articlePageView) articlePageView.classList.add('hidden');
+  if (donatePageView) donatePageView.classList.add('hidden');
+  activeArticleId = null;
+  if (typeof syncFloatSaveBtn === 'function') syncFloatSaveBtn();
+  if (storyPageView) {
+    storyPageView.classList.remove('hidden');
+    storyPageView.classList.remove('page-enter');
+    void storyPageView.offsetWidth;
+    storyPageView.classList.add('page-enter');
+  }
+  try {
+    history.pushState({ view: 'story' }, '', '#/story');
+  } catch {
+    // Ignore history restrictions in sandbox
+  }
+  const h = document.getElementById('storyPageHeading');
+  if (h && typeof runTypewriter === 'function') {
+    runTypewriter(
+      h,
+      document.getElementById('storyTypeLine1'),
+      document.getElementById('storyTypeLine2'),
+      'storyHeroTitle1',
+      'storyHeroTitle2',
+      storyTitleTimer,
+      54
+    );
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  requestAnimationFrame(() => observeTouchFocus());
+}
+
+function closeStoryPage() {
+  if (!storyPageView || storyPageView.classList.contains('hidden')) return;
+  storyPageView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+  homeView.classList.remove('page-enter');
+  void homeView.offsetWidth;
+  homeView.classList.add('page-enter');
+  try {
+    history.pushState({}, '', '#top');
+  } catch {
+    // Ignore
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  requestAnimationFrame(() => observeReveals());
+}
+
+function openGamesPage() {
+  if (storyDetailView) storyDetailView.classList.add('hidden');
+  activeStoryId = null;
+  if (storyPageView) storyPageView.classList.add('hidden');
+  if (homeView) homeView.classList.add('hidden');
+  if (articlePageView) articlePageView.classList.add('hidden');
+  if (donatePageView) donatePageView.classList.add('hidden');
+  activeArticleId = null;
+  if (typeof syncFloatSaveBtn === 'function') syncFloatSaveBtn();
+  if (gamesPageView) {
+    gamesPageView.classList.remove('hidden');
+    gamesPageView.classList.remove('page-enter');
+    void gamesPageView.offsetWidth;
+    gamesPageView.classList.add('page-enter');
+  }
+  try {
+    history.pushState({ view: 'games' }, '', '#/games');
+  } catch {
+    // Ignore history restrictions in sandbox
+  }
+  renderGamesPage();
+  const h = document.getElementById('gamesPageHeading');
+  if (h && typeof runTypewriter === 'function') {
+    runTypewriter(
+      h,
+      document.getElementById('gamesTypeLine1'),
+      document.getElementById('gamesTypeLine2'),
+      'gamesHeroTitle1',
+      'gamesHeroTitle2',
+      gamesTitleTimer,
+      54
+    );
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeGamesPage() {
+  if (!gamesPageView || gamesPageView.classList.contains('hidden')) return;
+  gamesPageView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+  homeView.classList.remove('page-enter');
+  void homeView.offsetWidth;
+  homeView.classList.add('page-enter');
+  try {
+    history.pushState({}, '', '#top');
+  } catch {
+    // Ignore
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  requestAnimationFrame(() => observeReveals());
+}
+
+function openDonatePage() {
+  if (storyDetailView) storyDetailView.classList.add('hidden');
+  activeStoryId = null;
+  if (storyPageView) storyPageView.classList.add('hidden');
+  if (gamesPageView) gamesPageView.classList.add('hidden');
+  if (homeView) homeView.classList.add('hidden');
+  if (articlePageView) articlePageView.classList.add('hidden');
+  activeArticleId = null;
+  if (typeof syncFloatSaveBtn === 'function') syncFloatSaveBtn();
+  if (donatePageView) {
+    donatePageView.classList.remove('hidden');
+    donatePageView.classList.remove('page-enter');
+    void donatePageView.offsetWidth;
+    donatePageView.classList.add('page-enter');
+  }
+  try {
+    history.pushState({ view: 'donate' }, '', '#/donate');
+  } catch {
+    // Ignore history restrictions in sandbox
+  }
+  const h = document.getElementById('donatePageHeading');
+  if (h && typeof runTypewriter === 'function') {
+    runTypewriter(
+      h,
+      document.getElementById('donateTypeLine1'),
+      document.getElementById('donateTypeLine2'),
+      'donateHeroTitle1',
+      'donateHeroTitle2',
+      donateTitleTimer,
+      54
+    );
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeDonatePage() {
+  if (!donatePageView || donatePageView.classList.contains('hidden')) return;
+  donatePageView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+  homeView.classList.remove('page-enter');
+  void homeView.offsetWidth;
+  homeView.classList.add('page-enter');
+  try {
+    history.pushState({}, '', '#top');
+  } catch {
+    // Ignore
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  requestAnimationFrame(() => observeReveals());
+}
+
 function openArticle(id) {
+  if (storyDetailView) storyDetailView.classList.add('hidden');
+  activeStoryId = null;
+  if (storyPageView) storyPageView.classList.add('hidden');
+  if (gamesPageView) gamesPageView.classList.add('hidden');
+  if (donatePageView) donatePageView.classList.add('hidden');
   try {
     history.pushState({ articleId: id }, '', `#/bai-viet/${id}`);
   } catch {
@@ -373,11 +698,18 @@ function openArticle(id) {
 function closeArticlePage(scrollTarget) {
   if (articlePageView.classList.contains('hidden')) return;
   articlePageView.classList.add('hidden');
+  if (returnToGames && !scrollTarget) {
+    returnToGames = false;
+    openGamesPage();
+    return;
+  }
+  returnToGames = false;
   homeView.classList.remove('hidden');
   homeView.classList.remove('page-enter');
   void homeView.offsetWidth;
   homeView.classList.add('page-enter');
   activeArticleId = null;
+  if (typeof syncFloatSaveBtn === 'function') syncFloatSaveBtn();
   try {
     history.pushState({}, '', '#top');
   } catch {
@@ -412,6 +744,7 @@ function syncModalButtons() {
   document.getElementById('artBookmarkText').textContent = isSaved ? t('savedBtn') : t('saveBtn');
   bmBtn.classList.toggle('text-ink', isSaved);
   bmBtn.classList.toggle('border-lineStrong', isSaved);
+  syncFloatSaveBtn();
 }
 
 
@@ -659,7 +992,6 @@ document.getElementById('closeFormModalBtn').addEventListener('click', closeForm
 formModal.addEventListener('click', (e) => { if (e.target === formModal) closeFormModal(); });
 
 document.getElementById('footerCopyEmailBtn').addEventListener('click', () => copyEmail('contact@thienalone.id.vn'));
-document.getElementById('footerCopyPhoneBtn').addEventListener('click', () => copyEmail('0335789474'));
 
 modalForm.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -707,28 +1039,80 @@ const isTouchDevice =
   window.matchMedia &&
   window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
-const touchFocusObserver = isTouchDevice && 'IntersectionObserver' in window
-  ? new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-focus');
-        } else {
-          entry.target.classList.remove('in-focus');
-        }
-      });
-    }, {
-      rootMargin: '-22% 0px -22% 0px',
-      threshold: 0.25
-    })
-  : null;
+// Single-spotlight scroll focus on mobile: strictly ONE card lights up in color at a time
+let touchFocusRaf = null;
+function applySingleSpotlight(selector, focalRatio = 0.48) {
+  const nodes = Array.from(document.querySelectorAll(selector));
+  if (!nodes.length) return;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const focalY = vh * focalRatio;
+  let best = null;
+  let bestDist = Infinity;
+
+  nodes.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    // Skip hidden/off-screen elements
+    if (rect.width === 0 || rect.height === 0 || rect.bottom < 80 || rect.top > vh - 80) {
+      el.classList.remove('in-focus');
+      return;
+    }
+    const center = rect.top + rect.height / 2;
+    const dist = Math.abs(center - focalY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = el;
+    }
+  });
+
+  nodes.forEach(el => {
+    if (el === best && bestDist < vh * 0.42) {
+      el.classList.add('in-focus');
+    } else {
+      el.classList.remove('in-focus');
+    }
+  });
+}
+
+function updateSingleTouchFocus() {
+  if (!isTouchDevice) return;
+  const homeVisible = homeView && !homeView.classList.contains('hidden');
+  if (storyPageView && !storyPageView.classList.contains('hidden')) {
+    applySingleSpotlight('#storyPageView .article-card', 0.48);
+  } else if (gamesPageView && !gamesPageView.classList.contains('hidden')) {
+    applySingleSpotlight('#gamesPageGrid .article-card', 0.48);
+  } else if (homeVisible) {
+    applySingleSpotlight('.article-card', 0.48);
+    applySingleSpotlight('.bw-hover', 0.5);
+  } else {
+    applySingleSpotlight('.article-hero-frame, .fig-card, .next-article-card', 0.48);
+  }
+}
 
 function observeTouchFocus() {
-  if (!touchFocusObserver) return;
-  const targets = document.querySelectorAll(
-    '.article-card, .bw-hover, .portrait-reveal-frame, .fig-card, .article-hero-frame, .next-article-card'
-  );
-  targets.forEach(el => touchFocusObserver.observe(el));
+  if (!isTouchDevice) return;
+  if (touchFocusRaf) cancelAnimationFrame(touchFocusRaf);
+  touchFocusRaf = requestAnimationFrame(updateSingleTouchFocus);
 }
+
+if (isTouchDevice) {
+  window.addEventListener('scroll', observeTouchFocus, { passive: true });
+  window.addEventListener('resize', observeTouchFocus, { passive: true });
+}
+
+// Tap / click to toggle dual-layer About portrait (monochrome <-> cinematic studio photo)
+document.querySelectorAll('.portrait-reveal-frame').forEach(frame => {
+  frame.setAttribute('role', 'button');
+  frame.setAttribute('tabindex', '0');
+  frame.setAttribute('aria-label', 'Chạm để đổi ảnh chân dung');
+  const togglePortrait = () => frame.classList.toggle('is-flipped');
+  frame.addEventListener('click', togglePortrait);
+  frame.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      togglePortrait();
+    }
+  });
+});
 
 function observeReveals() {
   observeTouchFocus();
@@ -823,6 +1207,121 @@ if (ctaHeading && 'IntersectionObserver' in window) {
 } else if (ctaHeading) {
   ctaTypedOnce = true;
   runCtaTypewriter();
+}
+
+// Wire Games archive navigation & filters
+document.querySelectorAll('[data-open-games]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    const mm = document.getElementById('mobileMenu');
+    if (mm) mm.classList.add('hidden');
+    openGamesPage();
+  });
+});
+
+// Wire Donate page navigation
+document.querySelectorAll('[data-open-donate]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    const mm = document.getElementById('mobileMenu');
+    if (mm) mm.classList.add('hidden');
+    openDonatePage();
+  });
+});
+const donateBackBtn = document.getElementById('donateBackHomeBtn');
+if (donateBackBtn) donateBackBtn.addEventListener('click', closeDonatePage);
+const donateCopyEmailBtn = document.getElementById('donateCopyEmailBtn');
+if (donateCopyEmailBtn) donateCopyEmailBtn.addEventListener('click', () => copyEmail('contact@thienalone.id.vn'));
+
+// Wire Story page navigation
+document.querySelectorAll('[data-open-story]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    const mm = document.getElementById('mobileMenu');
+    if (mm) mm.classList.add('hidden');
+    openStoryPage();
+  });
+});
+const storyBackBtn = document.getElementById('storyBackHomeBtn');
+if (storyBackBtn) storyBackBtn.addEventListener('click', closeStoryPage);
+
+document.querySelectorAll('[data-open-story-detail]').forEach(card => {
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.portrait-reveal-frame')) return;
+    openStoryDetail(card.getAttribute('data-open-story-detail'));
+  });
+});
+
+const gamesBackBtn = document.getElementById('gamesBackHomeBtn');
+if (gamesBackBtn) gamesBackBtn.addEventListener('click', closeGamesPage);
+
+document.querySelectorAll('.games-filter-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    activeGamesFilter = tab.getAttribute('data-games-filter') || 'all';
+    document.querySelectorAll('.games-filter-tab').forEach(tb => {
+      tb.classList.toggle('active', tb === tab);
+    });
+    renderGamesPage();
+  });
+});
+
+// Close Games or Article page when clicking brand logo / home anchor links
+document.querySelectorAll('a[href="#top"], a[href="#cau-hinh"], a[href="#gioi-thieu"]').forEach(link => {
+  link.addEventListener('click', () => {
+    returnToGames = false;
+    if (gamesPageView && !gamesPageView.classList.contains('hidden')) {
+      gamesPageView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+    }
+    if (storyPageView && !storyPageView.classList.contains('hidden')) {
+      storyPageView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+    }
+    if (storyDetailView && !storyDetailView.classList.contains('hidden')) {
+      storyDetailView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+    }
+    if (donatePageView && !donatePageView.classList.contains('hidden')) {
+      donatePageView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+    }
+  });
+});
+
+// Keep Games page synced on language switch
+const origApplyStaticTranslations = applyStaticTranslations;
+applyStaticTranslations = function() {
+  origApplyStaticTranslations();
+  if (gamesPageView && !gamesPageView.classList.contains('hidden')) {
+    renderGamesPage();
+  }
+  if (storyDetailView && !storyDetailView.classList.contains('hidden') && activeStoryId) {
+    renderStoryDetail(activeStoryId, false);
+  }
+};
+
+// Floating bottom-right Save / Bookmarks button (left of VI | EN)
+const floatSaveBtn = document.getElementById('floatSaveBtn');
+if (floatSaveBtn) {
+  floatSaveBtn.addEventListener('click', () => {
+    const inArticle = Boolean(activeArticleId && articlePageView && !articlePageView.classList.contains('hidden'));
+    if (inArticle) {
+      const idx = bookmarks.indexOf(activeArticleId);
+      if (idx >= 0) {
+        bookmarks.splice(idx, 1);
+        showToast(t('toastRemovedBm'));
+      } else {
+        bookmarks.push(activeArticleId);
+        showToast(t('toastSaved'));
+      }
+      writeStore('thien_game_bookmarks', bookmarks);
+      updateBookmarkBadge();
+      syncModalButtons();
+      renderArticles();
+    } else {
+      openBookmarksModal();
+    }
+  });
 }
 
 // Initialize

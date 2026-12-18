@@ -24,4 +24,3 @@ game_journal_src/
 - **Thêm / sửa bài viết & bản dịch tiếng Anh**: Chỉnh trong `js/data.js` (`ARTICLES`, `QUICK_NOTES`, `I18N`).
 - **Thay ảnh**: Ghi đè tệp tương ứng trong `assets/` (ví dụ `assets/portrait.jpg`).
 - **Chỉnh màu nền / font chữ**: Mở `styles.css` và cấu hình `tailwind.config` ở đầu `index.html`.
- 

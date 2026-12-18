@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -27,7 +27,7 @@
             dim: '#5E5C56',
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Newsreader"', '"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
         },
@@ -51,9 +51,9 @@
         </a>
 
         <nav class="hidden lg:flex items-center gap-8 text-[12px] tracking-[0.04em] text-muted">
-          <a href="#bai-viet" class="hover:text-ink transition-colors" data-i18n="navArticles">Bài viết</a>
-          <a href="#cau-hinh" class="hover:text-ink transition-colors" data-i18n="navSpecs">Cấu hình</a>
-          <a href="#gioi-thieu" class="hover:text-ink transition-colors" data-i18n="navAbout">Giới thiệu</a>
+          <a href="#/games" class="hover:text-ink transition-colors" data-open-games data-i18n="navArticles">Games</a>
+          <a href="#/donate" class="hover:text-ink transition-colors" data-open-donate data-i18n="navSpecs">Donate</a>
+          <a href="#/story" class="hover:text-ink transition-colors" data-open-story data-i18n="navAbout">Câu chuyện</a>
           <a href="#lien-he" class="hover:text-ink transition-colors" data-i18n="navContact">Liên hệ</a>
         </nav>
 
@@ -113,9 +113,9 @@
 
       <!-- Mobile Menu Drawer -->
       <div id="mobileMenu" class="hidden lg:hidden border-t hairline bg-canvas px-5 py-4 space-y-3 text-[13px]">
-        <a href="#bai-viet" class="block text-muted hover:text-ink py-1" data-i18n="mobileArticles">Bài viết chọn lọc</a>
-        <a href="#cau-hinh" class="block text-muted hover:text-ink py-1" data-i18n="specsTitle">Góc máy &amp; Cấu hình</a>
-        <a href="#gioi-thieu" class="block text-muted hover:text-ink py-1" data-i18n="mobileAbout">Về tôi</a>
+        <a href="#/games" class="block text-muted hover:text-ink py-1" data-open-games data-i18n="mobileArticles">Games</a>
+        <a href="#/donate" class="block text-muted hover:text-ink py-1" data-open-donate data-i18n="mobileDonate">Donate</a>
+        <a href="#/story" class="block text-muted hover:text-ink py-1" data-open-story data-i18n="mobileAbout">Câu chuyện</a>
         <a href="#lien-he" class="block text-muted hover:text-ink py-1" data-i18n="mobileContact">Liên hệ</a>
         <button id="mobileSubscribeBtn" type="button" class="pill-btn px-4 py-2 text-[12px] text-ink w-full text-center mt-2" data-i18n="mobileSubscribeBtn">
           Đăng ký nhận bài mới ↗
@@ -331,6 +331,405 @@
       </div>
 
       <!-- Full-Page Article View (Replaces Popup Modal) -->
+
+      <!-- ==================== DEDICATED GAMES ARCHIVE PAGE (#/games) ==================== -->
+      <div id="gamesPageView" class="hidden">
+        <!-- Hero Title Bar (All Works style) -->
+        <section class="border-b hairline px-5 md:px-10 py-16 md:py-24 flex items-center justify-center">
+          <div class="w-full max-w-[1100px] grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-10 text-center">
+            <div class="order-2 md:order-1 md:text-right text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted">
+              <div data-i18n="gamesHeroLeft1">/MOBA, RPG & PC</div>
+              <div data-i18n="gamesHeroLeft2">Thư viện cá nhân</div>
+            </div>
+            <div class="order-1 md:order-2">
+              <h1 id="gamesPageHeading" class="font-display font-light text-[56px] sm:text-[74px] md:text-[96px] lg:text-[112px] leading-[0.9] text-ink select-none" aria-label="All Games">
+                <span id="gamesTypeLine1">All</span> <span id="gamesTypeLine2" class="italic font-normal">Games</span>
+              </h1>
+            </div>
+            <div class="order-3 md:text-left text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted tabular-nums">
+              <div data-i18n="gamesHeroRight1">/2021 — 2026</div>
+              <div id="gamesCountMeta">04 GAMES</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Filter Strip -->
+        <section class="border-b hairline">
+          <div class="px-5 md:px-10 h-14 flex items-center justify-between gap-4">
+            <button id="gamesBackHomeBtn" type="button" class="text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="gamesBackHome">
+              ← Trang chủ
+            </button>
+            <div class="flex items-center gap-5 md:gap-7 overflow-x-auto overflow-y-hidden no-scrollbar">
+              <button type="button" data-games-filter="all" class="filter-tab games-filter-tab active text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterAll">Tất cả</button>
+              <button type="button" data-games-filter="Đánh giá" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterReview">Đánh giá</button>
+              <button type="button" data-games-filter="Phân tích" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterAnalysis">Phân tích</button>
+              <button type="button" data-games-filter="Khám phá" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterEssay">Khám phá</button>
+              <button type="button" data-games-filter="Nền tảng" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterIndie">Nền tảng</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scalable Asymmetric Gallery Grid (alternates 7+5 / 5+7 for unlimited games) -->
+        <section class="border-b hairline">
+          <div id="gamesPageGrid" class="grid grid-cols-1 md:grid-cols-12"></div>
+        </section>
+
+        <!-- 2-Column Editorial Index Ledger (Genres & Full Games List) -->
+        <section class="border-b hairline grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-6 border-b md:border-b-0 md:border-r hairline p-6 md:p-10">
+            <div class="text-[9px] tracking-[0.16em] uppercase text-dim mb-5" data-i18n="gamesGenresHeading">Thể loại</div>
+            <div class="divide-y hairline text-[13px]">
+              <div class="py-3.5 flex items-center justify-between text-ink/90">
+                <span data-i18n="gamesGenre1">MOBA & Đối kháng</span>
+                <span class="text-[10px] tracking-[0.12em] text-dim tabular-nums">/01</span>
+              </div>
+              <div class="py-3.5 flex items-center justify-between text-ink/90">
+                <span data-i18n="gamesGenre2">Nhập vai Thế giới mở</span>
+                <span class="text-[10px] tracking-[0.12em] text-dim tabular-nums">/02</span>
+              </div>
+              <div class="py-3.5 flex items-center justify-between text-ink/90">
+                <span data-i18n="gamesGenre3">PC & Thư viện Steam</span>
+                <span class="text-[10px] tracking-[0.12em] text-dim tabular-nums">/03</span>
+              </div>
+              <div class="py-3.5 flex items-center justify-between text-ink/90">
+                <span data-i18n="gamesGenre4">Đánh giá & Kỷ niệm</span>
+                <span class="text-[10px] tracking-[0.12em] text-dim tabular-nums">/04</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 p-6 md:p-10">
+            <div class="text-[9px] tracking-[0.16em] uppercase text-dim mb-5" data-i18n="gamesListHeading">Danh mục game</div>
+            <div id="gamesLedgerList" class="divide-y hairline text-[13px]"></div>
+          </div>
+        </section>
+      </div>
+
+
+      <!-- ==================== DEDICATED STORY PAGE (#/story - Studio Notes layout) ==================== -->
+      <div id="storyPageView" class="hidden">
+        <!-- Hero Title Bar (Studio Notes style) -->
+        <section class="border-b hairline px-5 md:px-10 py-16 md:py-24 flex items-center justify-center">
+          <div class="w-full max-w-[1100px] grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-10 text-center">
+            <div class="order-2 md:order-1 md:text-right text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted">
+              <div>/Nguyen Di Thien</div>
+              <div data-i18n="storyHeroLeft2">TP. Hồ Chí Minh</div>
+            </div>
+            <div class="order-1 md:order-2">
+              <h1 id="storyPageHeading" class="font-display font-light text-[54px] sm:text-[72px] md:text-[92px] lg:text-[108px] leading-[0.9] text-ink select-none" aria-label="Câu chuyện">
+                <span id="storyTypeLine1">Câu</span> <span id="storyTypeLine2" class="italic font-normal">chuyện</span>
+              </h1>
+            </div>
+            <div class="order-3 md:text-left text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted tabular-nums">
+              <div>/2021 — 2026</div>
+              <div data-i18n="storyHeroRight2">03 CÂU CHUYỆN</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Back Strip -->
+        <section class="border-b hairline">
+          <div class="px-5 md:px-10 h-14 flex items-center justify-between gap-4">
+            <button id="storyBackHomeBtn" type="button" class="text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="gamesBackHome">
+              ← Trang chủ
+            </button>
+            <span class="text-[10px] tracking-[0.14em] uppercase text-dim" data-i18n="storySubTag">Tác giả · Hành trình Đam mê</span>
+          </div>
+        </section>
+
+        <!-- Stacked Horizontal Story Rows (exact Studio Notes layout) -->
+        <section class="border-b hairline divide-y hairline">
+          <!-- Row 01: Portrait & Personal Quote -->
+          <article class="story-row grid grid-cols-1 md:grid-cols-12 cursor-pointer group hover:bg-surface/40 transition-colors" data-open-story-detail="story-1">
+            <div class="md:col-span-6 p-5 md:p-8 border-b md:border-b-0 md:border-r hairline">
+              <div class="portrait-reveal-frame relative bg-[#181817] border hairline aspect-[16/10] w-full overflow-hidden cursor-pointer">
+                <img
+                  src="assets/portrait-hover.jpg"
+                  alt="Nguyen Di Thien"
+                  class="portrait-back absolute inset-0 w-full h-full object-cover object-[center_22%] block"
+                />
+                <img
+                  src="assets/portrait.jpg"
+                  alt="Nguyen Di Thien"
+                  class="portrait-front relative z-10 w-full h-full object-cover object-[center_18%] block"
+                />
+              </div>
+            </div>
+            <div class="md:col-span-6 p-6 md:p-10 lg:p-12 flex flex-col justify-between gap-8">
+              <div>
+                <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-3 tabular-nums" data-i18n="storyRow1Meta">Hồ sơ · 2021 — 2026</div>
+                <h2 class="font-display font-normal text-[28px] sm:text-[34px] leading-[1.16] text-ink" data-i18n="storyRow1Title">
+                  Về Nguyen Di Thien
+                </h2>
+                <p class="mt-4 text-[13px] leading-[1.8] text-muted max-w-[46ch]" data-i18n="storyRow1Desc">
+                  “Có những thế giới chỉ tồn tại sau màn hình, có những khoảnh khắc tưởng chừng bình thường. Nhưng rồi một ngày nhìn lại, ta mới nhận ra cảm xúc và những ký ức ấy đã trở thành những điều đẹp đẽ đến nhường nào.”
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-4 border-t hairline pt-4">
+                <span class="inline-flex items-center gap-2 text-[11px] tracking-[0.04em] text-ink border-b border-ink/40 pb-1 group-hover:border-ink transition-colors"><span data-i18n="storyReadMore">Đọc câu chuyện</span><span class="card-arrow">→</span></span>
+                <span class="text-[10px] tracking-[0.12em] uppercase text-dim tabular-nums">100+ GAMES</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 02: Liên Quân Mobile Story -->
+          <article class="story-row article-card grid grid-cols-1 md:grid-cols-12 cursor-pointer group hover:bg-surface/40 transition-colors" data-open-story-detail="story-2">
+            <div class="md:col-span-6 p-5 md:p-8 border-b md:border-b-0 md:border-r hairline">
+              <div class="overflow-hidden bg-surface border hairline aspect-[16/10] w-full">
+                <img src="assets/art1-hero.jpg" alt="ThienAlone" class="w-full h-full object-cover object-left block" />
+              </div>
+            </div>
+            <div class="md:col-span-6 p-6 md:p-10 lg:p-12 flex flex-col justify-between gap-8">
+              <div>
+                <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-3 tabular-nums" data-i18n="storyRow2Meta">Liên Quân Mobile · 4 phút đọc</div>
+                <h2 class="font-display font-normal text-[28px] sm:text-[34px] leading-[1.16] text-ink group-hover:italic transition-all" data-i18n="storyRow2Title">
+                  Từ trận đấu giải trí đến Thách Đấu & 1.000+ trang phục
+                </h2>
+                <p class="mt-4 text-[13px] leading-[1.8] text-muted max-w-[46ch]" data-i18n="storyRow2Desc">
+                  Những đêm thức khuya leo rank, câu chuyện Aya dở khóc dở cười, những lần cãi nhau với bạn bè và điều còn đọng lại sau từng mùa giải.
+                </p>
+              </div>
+              <div class="pt-2">
+                <span class="inline-flex items-center gap-2 text-[11px] tracking-[0.04em] text-ink border-b border-ink/40 pb-1 group-hover:border-ink transition-colors">
+                  <span data-i18n="storyReadMore">Đọc câu chuyện</span>
+                  <span class="card-arrow">→</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 03: PC Setup & Desk -->
+          <article class="story-row article-card grid grid-cols-1 md:grid-cols-12 cursor-pointer group hover:bg-surface/40 transition-colors" data-open-story-detail="story-3">
+            <div class="md:col-span-6 p-5 md:p-8 border-b md:border-b-0 md:border-r hairline">
+              <div class="overflow-hidden bg-surface border hairline aspect-[16/10] w-full">
+                <img src="assets/pc-setup.jpg" alt="Bàn làm việc & Chơi game" class="w-full h-full object-cover object-center block" />
+              </div>
+            </div>
+            <div class="md:col-span-6 p-6 md:p-10 lg:p-12 flex flex-col justify-between gap-8">
+              <div>
+                <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-3 tabular-nums" data-i18n="storyRow3Meta">Góc máy · PC Setup</div>
+                <h2 class="font-display font-normal text-[28px] sm:text-[34px] leading-[1.16] text-ink group-hover:italic transition-all" data-i18n="storyRow3Title">
+                  Bàn làm việc & những đêm chơi game dài
+                </h2>
+                <p class="mt-4 text-[13px] leading-[1.8] text-muted max-w-[46ch]" data-i18n="storyRow3Desc">
+                  Góc quen thuộc đồng hành qua hơn 100 tựa game đã phá đảo — i7-12700K, RTX 3060 Ti cùng trọn bộ gear Logitech G PRO.
+                </p>
+              </div>
+              <div class="pt-2">
+                <span class="inline-flex items-center gap-2 text-[11px] tracking-[0.04em] text-ink border-b border-ink/40 pb-1 group-hover:border-ink transition-colors">
+                  <span data-i18n="storyViewSetup">Xem cấu hình</span>
+                  <span class="card-arrow">→</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+
+      <!-- ==================== DEDICATED STORY DETAIL PAGE (#/story/:id) ==================== -->
+      <div id="storyDetailView" class="hidden">
+        <!-- Hero Title Block (left-aligned monumental serif) -->
+        <section class="border-b hairline px-5 md:px-10 py-14 md:py-20 lg:py-24">
+          <div id="storyDetEyebrow" class="text-[9px] tracking-[0.16em] uppercase text-dim mb-5 tabular-nums"></div>
+          <h1 id="storyDetTitle" class="font-display font-light text-[42px] sm:text-[58px] lg:text-[74px] leading-[1.02] text-ink max-w-[14ch]"></h1>
+        </section>
+
+        <!-- 2-Column Reading Split -->
+        <section class="border-b hairline grid grid-cols-1 md:grid-cols-12">
+          <!-- Left Metadata Rail (compact + sticky down to bottom divider) -->
+          <aside class="md:col-span-3 border-b md:border-b-0 md:border-r hairline">
+            <div class="p-5 md:px-7 md:py-9 space-y-5 md:sticky md:top-16">
+              <div>
+                <div class="text-[9.5px] tracking-[0.14em] uppercase text-dim mb-1" data-i18n="storyMetaTopicLbl">Chủ đề</div>
+                <div id="storyDetTopic" class="text-[12.5px] leading-[1.45] text-ink/85"></div>
+              </div>
+              <div>
+                <div class="text-[9.5px] tracking-[0.14em] uppercase text-dim mb-1" data-i18n="storyMetaReadLbl">Thời gian đọc</div>
+                <div id="storyDetRead" class="text-[12.5px] leading-[1.45] text-ink/85"></div>
+              </div>
+              <div>
+                <div class="text-[9.5px] tracking-[0.14em] uppercase text-dim mb-1" data-i18n="storyMetaDateLbl">Ngày đăng</div>
+                <div id="storyDetDate" class="text-[12.5px] leading-[1.45] text-ink/85 tabular-nums"></div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Long-Form Essay Column -->
+          <div class="md:col-span-9 p-6 md:p-12 lg:p-16">
+            <div id="storyDetBody" class="max-w-[64ch] space-y-6 text-[15px] sm:text-[15.5px] leading-[1.82] text-ink/90"></div>
+          </div>
+        </section>
+
+        <!-- Bottom 2-Column Navigation Strip -->
+        <section class="border-b hairline grid grid-cols-1 md:grid-cols-2">
+          <button id="storyDetNextBtn" type="button" class="border-b md:border-b-0 md:border-r hairline p-6 md:p-9 text-left hover:bg-surface/40 transition-colors group">
+            <div class="text-[9px] tracking-[0.16em] uppercase text-dim mb-2" data-i18n="storyNextLbl">Câu chuyện khác</div>
+            <div id="storyDetNextTitle" class="font-display text-[22px] sm:text-[26px] text-ink group-hover:italic transition-all"></div>
+          </button>
+          <button id="storyDetAllBtn" type="button" class="p-6 md:p-9 md:text-right hover:bg-surface/40 transition-colors group">
+            <div class="text-[9px] tracking-[0.16em] uppercase text-dim mb-2" data-i18n="storyAllLbl">Tất cả câu chuyện</div>
+            <div id="storyDetAllText" class="font-display text-[22px] sm:text-[26px] text-ink group-hover:italic transition-all"></div>
+          </button>
+        </section>
+      </div>
+
+      <!-- ==================== DEDICATED DONATE PAGE (#/donate) ==================== -->
+      <div id="donatePageView" class="hidden">
+        <!-- Top Utility Strip -->
+        <div class="px-5 md:px-10 h-12 border-b hairline flex items-center justify-between gap-4 text-[11px]">
+          <button id="donateBackHomeBtn" type="button" class="text-muted hover:text-ink transition-colors tracking-[0.04em]" data-i18n="donateBackHome">
+            ← Trang chủ
+          </button>
+          <span class="text-[10px] tracking-[0.14em] uppercase text-dim" data-i18n="donateStripTag">/Ủng hộ cá nhân</span>
+        </div>
+
+        <!-- Centered Editorial Hero Title Bar -->
+        <section class="border-b hairline px-5 md:px-10 py-16 md:py-24 lg:py-28 flex items-center justify-center">
+          <div class="w-full max-w-[1100px] grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-10 text-center">
+            <div class="order-2 md:order-1 md:text-right text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted">
+              <div data-i18n="donateHeroLeft1">/Ủng hộ</div>
+              <div data-i18n="donateHeroLeft2">Hành trình Đam mê</div>
+            </div>
+            <div class="order-1 md:order-2">
+              <h1 id="donatePageHeading" class="font-display font-light text-[54px] sm:text-[78px] md:text-[104px] leading-[0.92] text-ink min-h-[1em]">
+                <span id="donateTypeLine1" class="block">Support</span>
+                <span id="donateTypeLine2" class="block italic">Donate</span>
+              </h1>
+            </div>
+            <div class="order-3 md:text-left text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted">
+              <div data-i18n="donateHeroRight1">/Tùy tâm</div>
+              <div data-i18n="donateHeroRight2">TP. Hồ Chí Minh</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2-Column Donate Split -->
+        <section class="border-b hairline grid grid-cols-1 md:grid-cols-12">
+          <!-- Left: Real Vietcombank VietQR Frame -->
+          <div class="md:col-span-5 border-b md:border-b-0 md:border-r hairline p-6 md:p-10 lg:p-12 flex flex-col justify-between gap-7">
+            <div class="flex items-center justify-between text-[10px] tracking-[0.14em] uppercase text-dim">
+              <span data-i18n="donateQrLabel">Vietcombank · VietQR</span>
+              <span class="tabular-nums">01</span>
+            </div>
+
+            <div class="mx-auto w-full max-w-[320px] bg-transparent overflow-hidden">
+              <img
+                src="assets/donate-qr.jpg"
+                alt="Vietcombank VietQR — NGUYEN DI THIEN"
+                class="w-full h-auto block"
+              />
+            </div>
+
+            <div class="border-t hairline pt-4 flex items-center justify-between gap-3 text-[11px] text-dim">
+              <span data-i18n="donateQrFootLeft">Chủ tài khoản</span>
+              <span class="text-ink/85 tracking-[0.04em]">NGUYEN DI THIEN</span>
+            </div>
+          </div>
+
+          <!-- Right: Thank-you Note, Guide & Contact Links -->
+          <div class="md:col-span-7 flex flex-col">
+            <!-- Thank-You Block -->
+            <div class="p-6 md:p-10 lg:p-12 border-b hairline">
+              <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-4" data-i18n="donateThanksEyebrow">/Lời cảm ơn</div>
+              <h2 class="font-display font-light text-[28px] sm:text-[34px] leading-[1.15] text-ink mb-5" data-i18n="donateThanksTitle">
+                Cảm ơn bạn đã ghé qua góc nhỏ của Thiên.
+              </h2>
+              <p class="text-[14.5px] leading-[1.8] text-ink/85 max-w-[60ch] mb-4" data-i18n="donateThanksP1">
+                Mỗi lượt đọc, lời động viên hay một ly cà phê nhỏ từ bạn đều là nguồn động lực để tôi tiếp tục lưu giữ những bài viết, góc nhìn và ký ức qua từng tựa game tôi yêu thích.
+              </p>
+              <p class="text-[13.5px] leading-[1.75] text-muted max-w-[60ch]" data-i18n="donateThanksP2">
+                Hoàn toàn tùy tâm và không bắt buộc.
+              </p>
+            </div>
+
+            <!-- Editorial Quote & Quiet Ledger (no stiff instructions) -->
+            <div class="p-6 md:p-10 lg:p-12 border-b hairline flex-1 flex flex-col justify-between gap-10">
+              <div>
+                <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-5" data-i18n="donateNoteEyebrow">/Một dòng nhắn nhỏ</div>
+                <blockquote class="border-l border-ink/25 pl-5 md:pl-6 max-w-[54ch]">
+                  <p class="font-display italic font-light text-[22px] sm:text-[26px] leading-[1.42] text-ink/90" data-i18n="donateQuote">
+                    “Đọc được một dòng thấy giống mình, nhớ lại một trận game cũ hay một buổi tối nào đó — vậy là đủ rồi.”
+                  </p>
+                  <footer class="mt-4 text-[10px] tracking-[0.14em] uppercase text-dim" data-i18n="donateQuoteAuthor">
+                    — Nguyen Di Thien
+                  </footer>
+                </blockquote>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 border-t hairline pt-6 gap-5">
+                <div>
+                  <div class="text-[10px] tracking-[0.14em] text-dim tabular-nums mb-1.5">01</div>
+                  <div class="font-display text-[19px] leading-[1.2] text-ink/90 mb-1" data-i18n="donateMood1Title">Không quảng cáo</div>
+                  <div class="text-[12px] leading-[1.55] text-muted" data-i18n="donateMood1Desc">Chỉ có chữ, ảnh và ký ức.</div>
+                </div>
+                <div>
+                  <div class="text-[10px] tracking-[0.14em] text-dim tabular-nums mb-1.5">02</div>
+                  <div class="font-display text-[19px] leading-[1.2] text-ink/90 mb-1" data-i18n="donateMood2Title">Chậm và thật</div>
+                  <div class="text-[12px] leading-[1.55] text-muted" data-i18n="donateMood2Desc">Viết lúc có cảm hứng.</div>
+                </div>
+                <div>
+                  <div class="text-[10px] tracking-[0.14em] text-dim tabular-nums mb-1.5">03</div>
+                  <div class="font-display text-[19px] leading-[1.2] text-ink/90 mb-1" data-i18n="donateMood3Title">Tùy duyên</div>
+                  <div class="text-[12px] leading-[1.55] text-muted" data-i18n="donateMood3Desc">Không áp lực, ghé đọc là vui.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct Contact Channels -->
+            <div class="p-6 md:p-10 lg:p-12">
+              <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-5" data-i18n="donateContactEyebrow">/Kết nối trực tiếp</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <a
+                  href="https://discord.com/users/540207469482475530"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group border hairline hover:border-lineStrong bg-surface/30 hover:bg-surface/60 transition-colors p-4 flex flex-col justify-between gap-4"
+                >
+                  <div class="text-[10px] tracking-[0.14em] uppercase text-dim">Discord</div>
+                  <div class="flex items-center justify-between text-[13px] text-ink">
+                    <span data-i18n="donateDiscordCta">Nhắn tin</span>
+                    <span class="text-muted group-hover:text-ink transition-colors">↗</span>
+                  </div>
+                </a>
+
+                <button
+                  id="donateCopyEmailBtn"
+                  type="button"
+                  class="group border hairline hover:border-lineStrong bg-surface/30 hover:bg-surface/60 transition-colors p-4 flex flex-col justify-between gap-4 text-left"
+                >
+                  <div class="text-[10px] tracking-[0.14em] uppercase text-dim">Email</div>
+                  <div class="flex items-center justify-between gap-2 text-[12px] text-ink">
+                    <span class="truncate">contact@thienalone.id.vn</span>
+                    <span class="text-muted group-hover:text-ink transition-colors shrink-0">⧉</span>
+                  </div>
+                </button>
+
+                <a
+                  href="https://zalo.me/0335789474"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Zalo"
+                  class="group border hairline hover:border-lineStrong bg-surface/30 hover:bg-surface/60 transition-colors p-4 flex flex-col justify-between gap-4"
+                >
+                  <div class="inline-flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-dim">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    <text x="12" y="14.5" text-anchor="middle" font-size="7" font-family="Inter, sans-serif" font-weight="600" fill="currentColor" stroke="none">Z</text>
+                  </svg>
+                    <span>Zalo</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-[12.5px] text-ink tabular-nums">
+                    <span>0335789474</span>
+                    <span class="text-muted group-hover:text-ink transition-colors shrink-0">↗</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
       <div id="articlePageView" class="hidden">
         <!-- Top Article Utility Strip -->
         <div class="px-5 md:px-10 h-12 border-b hairline flex items-center justify-between gap-4 text-[11px]">
@@ -493,9 +892,9 @@
         <div class="p-6 md:p-10">
           <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-4" data-i18n="footerIndexHeading">Mục lục</div>
           <ul class="space-y-2.5 text-muted">
-            <li><a href="#bai-viet" class="hover:text-ink transition-colors" data-i18n="mobileArticles">Bài viết chọn lọc</a></li>
+            <li><a href="#/games" class="hover:text-ink transition-colors" data-open-games data-i18n="mobileArticles">Games</a></li>
             <li></li>
-            <li><a href="#gioi-thieu" class="hover:text-ink transition-colors" data-i18n="navAbout">Giới thiệu</a></li>
+            <li><a href="#/story" class="hover:text-ink transition-colors" data-open-story data-i18n="navAbout">Câu chuyện</a></li>
             <li><a href="#lien-he" class="hover:text-ink transition-colors" data-i18n="ctaBtn">Gửi gợi ý game</a></li>
           </ul>
         </div>
@@ -515,7 +914,15 @@
           <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-4" data-i18n="footerContactHeading">Liên hệ</div>
           <ul class="space-y-2.5 text-muted">
             <li><button type="button" id="footerCopyEmailBtn" class="hover:text-ink transition-colors">contact@thienalone.id.vn</button></li>
-            <li><button type="button" id="footerCopyPhoneBtn" class="hover:text-ink transition-colors tabular-nums">Zalo: 0335789474</button></li>
+            <li>
+              <a href="https://zalo.me/0335789474" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-ink transition-colors tabular-nums" aria-label="Zalo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    <text x="12" y="14.5" text-anchor="middle" font-size="7" font-family="Inter, sans-serif" font-weight="600" fill="currentColor" stroke="none">Z</text>
+                  </svg>
+                <span>0335789474</span>
+              </a>
+            </li>
             <li class="text-dim" data-i18n="footerLocation">TP. Hồ Chí Minh, Việt Nam</li>
             <li class="pt-2 flex items-center gap-2.5">
               <a href="https://www.facebook.com/thien1413/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="h-7 w-7 rounded-full bg-canvas text-ink border hairline flex items-center justify-center transition-colors hover:border-lineStrong hover:bg-ink hover:text-canvas">
@@ -585,10 +992,25 @@
   </div>
   </div>
 
-  <!-- Floating Language Switcher (Follows Reader) -->
-  <div class="lang-float" role="group" aria-label="Floating language switcher">
-    <button type="button" data-lang-btn="vi" class="lang-btn active">VI</button>
-    <button type="button" data-lang-btn="en" class="lang-btn">EN</button>
+  <!-- Floating Dock: Bookmark Button + Language Switcher (Follows Reader) -->
+  <div class="float-dock" role="region" aria-label="Quick actions">
+    <button
+      id="floatSaveBtn"
+      type="button"
+      class="float-save-btn"
+      aria-label="Lưu bài viết / Bài viết đã lưu"
+      title="Lưu bài viết / Bài viết đã lưu"
+    >
+      <svg id="floatSaveIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span id="floatBookmarkCount" class="tabular-nums">0</span>
+    </button>
+
+    <div class="lang-float" role="group" aria-label="Floating language switcher">
+      <button type="button" data-lang-btn="vi" class="lang-btn active">VI</button>
+      <button type="button" data-lang-btn="en" class="lang-btn">EN</button>
+    </div>
   </div>
 
   <!-- Toast Notification -->
