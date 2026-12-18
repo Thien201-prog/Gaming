@@ -143,11 +143,19 @@ function getFilteredArticles() {
       localized.subtitle.toLowerCase().includes(q) ||
       art.game.toLowerCase().includes(q) ||
       catLabel.toLowerCase().includes(q);
-    return matchCat && matchQ;
+    const matchHome = (activeFilter !== 'all' || q) ? true : !art.hideOnHome;
+    return matchHome && matchCat && matchQ;
   });
 }
 
+function updateAboutArticleCounter() {
+  const el = document.getElementById('aboutStatArticlesCount');
+  if (el && Array.isArray(ARTICLES)) {
+    el.textContent = String(ARTICLES.length).padStart(2, '0');
+  }
+}
 function renderArticles() {
+  updateAboutArticleCounter();
   const list = getFilteredArticles();
   visibleCountLabel.textContent = `${list.length} ${t('countSuffix')}`;
 
@@ -274,7 +282,7 @@ function renderArticlePage(id, scrollTop = true) {
   document.getElementById('artMetaGame').textContent = art.game;
   document.getElementById('artMetaPlatform').textContent = art.platform;
   document.getElementById('artMetaYear').textContent = art.year;
-  document.getElementById('artMetaScore').textContent = `${art.score} / 10`;
+  if (typeof syncArticleMusic === 'function') syncArticleMusic(art);
 
   // Split brief & essay prose (supports rich structured sections + highlights)
   const briefEl = document.getElementById('artBriefText');
@@ -518,6 +526,7 @@ function renderStoryDetail(id, scrollTop = true) {
 }
 
 function openStoryDetail(id) {
+  if (typeof stopArticleMusic === 'function') stopArticleMusic();
   try {
     history.pushState({ storyId: id }, '', `#/story/${id}`);
   } catch {
@@ -527,6 +536,7 @@ function openStoryDetail(id) {
 }
 
 function openStoryPage() {
+  if (typeof stopArticleMusic === 'function') stopArticleMusic();
   if (storyDetailView) storyDetailView.classList.add('hidden');
   activeStoryId = null;
   if (homeView) homeView.classList.add('hidden');
@@ -579,6 +589,7 @@ function closeStoryPage() {
 }
 
 function openGamesPage() {
+  if (typeof stopArticleMusic === 'function') stopArticleMusic();
   if (storyDetailView) storyDetailView.classList.add('hidden');
   activeStoryId = null;
   if (storyPageView) storyPageView.classList.add('hidden');
@@ -631,6 +642,7 @@ function closeGamesPage() {
 }
 
 function openDonatePage() {
+  if (typeof stopArticleMusic === 'function') stopArticleMusic();
   if (storyDetailView) storyDetailView.classList.add('hidden');
   activeStoryId = null;
   if (storyPageView) storyPageView.classList.add('hidden');
@@ -697,6 +709,7 @@ function openArticle(id) {
 
 function closeArticlePage(scrollTarget) {
   if (articlePageView.classList.contains('hidden')) return;
+  if (typeof stopArticleMusic === 'function') stopArticleMusic();
   articlePageView.classList.add('hidden');
   if (returnToGames && !scrollTarget) {
     returnToGames = false;
@@ -1298,6 +1311,26 @@ applyStaticTranslations = function() {
   if (storyDetailView && !storyDetailView.classList.contains('hidden') && activeStoryId) {
     renderStoryDetail(activeStoryId, false);
   }
+  if (storyPageView && !storyPageView.classList.contains('hidden')) {
+    const sl1 = document.getElementById('storyTypeLine1');
+    const sl2 = document.getElementById('storyTypeLine2');
+    const sh = document.getElementById('storyPageHeading');
+    if (sl1) sl1.textContent = t('storyHeroTitle1');
+    if (sl2) sl2.textContent = t('storyHeroTitle2');
+    if (sh) sh.setAttribute('aria-label', `${t('storyHeroTitle1')} ${t('storyHeroTitle2')}`);
+  }
+  if (gamesPageView && !gamesPageView.classList.contains('hidden')) {
+    const gl1 = document.getElementById('gamesTypeLine1');
+    const gl2 = document.getElementById('gamesTypeLine2');
+    if (gl1) gl1.textContent = t('gamesHeroTitle1');
+    if (gl2) gl2.textContent = t('gamesHeroTitle2');
+  }
+  if (donatePageView && !donatePageView.classList.contains('hidden')) {
+    const dl1 = document.getElementById('donateTypeLine1');
+    const dl2 = document.getElementById('donateTypeLine2');
+    if (dl1) dl1.textContent = t('donateHeroTitle1');
+    if (dl2) dl2.textContent = t('donateHeroTitle2');
+  }
 };
 
 // Floating bottom-right Save / Bookmarks button (left of VI | EN)
@@ -1332,3 +1365,275 @@ requestAnimationFrame(() => {
   observeReveals();
   runHeroTypewriter();
 });
+
+// Article soundtrack + floating sticky right-side mini player controller
+let activeMusicArtId = null;
+let isSeekingMusic = false;
+
+function formatMusicTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return '00:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function updateMusicTimeline() {
+  const audio = document.getElementById('artMusicAudio');
+  const seek = document.getElementById('musicSeekBar');
+  const curEl = document.getElementById('musicTimeCur');
+  const durEl = document.getElementById('musicTimeDur');
+  if (!audio || !seek) return;
+  const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+  const cur = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+  if (durEl) durEl.textContent = formatMusicTime(dur);
+  if (!isSeekingMusic) {
+    if (curEl) curEl.textContent = formatMusicTime(cur);
+    const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+    seek.value = pct;
+    seek.style.setProperty('--seek-pct', `${pct}%`);
+  }
+}
+
+function setMusicUiState(isPlaying) {
+  const btn = document.getElementById('artMusicBtn');
+  const iconPlay = document.getElementById('artMusicIconPlay');
+  const iconPause = document.getElementById('artMusicIconPause');
+  const lbl = document.getElementById('artMusicLabel');
+  const eq = document.getElementById('artMusicEq');
+  const fPlay = document.getElementById('floatMusicPlayIcon');
+  const fPause = document.getElementById('floatMusicPauseIcon');
+  const fEq = document.getElementById('floatMusicEq');
+  if (btn) {
+    btn.classList.toggle('is-playing', isPlaying);
+    btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+  }
+  if (iconPlay) iconPlay.classList.toggle('hidden', isPlaying);
+  if (iconPause) iconPause.classList.toggle('hidden', !isPlaying);
+  if (eq) eq.classList.toggle('hidden', !isPlaying);
+  if (lbl) lbl.textContent = isPlaying ? t('musicPauseBtn') : t('musicPlayBtn');
+  if (fPlay) fPlay.classList.toggle('hidden', isPlaying);
+  if (fPause) fPause.classList.toggle('hidden', !isPlaying);
+  if (fEq) fEq.style.opacity = isPlaying ? '1' : '0.35';
+}
+
+function showFloatingMusicBar(art) {
+  const bar = document.getElementById('floatingMusicBar');
+  const titleEl = document.getElementById('floatMusicTitle');
+  if (!bar) return;
+  if (art && titleEl) {
+    const loc = art[currentLang] || art.vi;
+    titleEl.textContent = loc ? loc.title : art.game;
+  }
+  bar.classList.remove('hidden');
+}
+
+function hideFloatingMusicBar() {
+  const bar = document.getElementById('floatingMusicBar');
+  if (bar) bar.classList.add('hidden');
+}
+
+function stopArticleMusic() {
+  const audio = document.getElementById('artMusicAudio');
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+  activeMusicArtId = null;
+  setMusicUiState(false);
+  updateMusicTimeline();
+  hideFloatingMusicBar();
+}
+
+function syncArticleMusic(art) {
+  const audio = document.getElementById('artMusicAudio');
+  if (activeMusicArtId !== (art && art.id)) {
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.removeAttribute('src');
+      if (art && art.musicUrl) {
+        audio.src = art.musicUrl;
+        audio.load();
+      }
+    }
+    activeMusicArtId = art ? art.id : null;
+    setMusicUiState(false);
+    updateMusicTimeline();
+    hideFloatingMusicBar();
+  }
+}
+
+function toggleActiveArticleMusic() {
+  const art = ARTICLES.find(a => a.id === activeArticleId);
+  const audio = document.getElementById('artMusicAudio');
+  if (!art || !art.musicUrl || !audio) {
+    showToast(t('musicMissingToast'));
+    return;
+  }
+  if (audio.paused) {
+    audio.play().then(() => {
+      setMusicUiState(true);
+      showFloatingMusicBar(art);
+      updateMusicTimeline();
+    }).catch(() => showToast(t('musicMissingToast')));
+  } else {
+    audio.pause();
+    setMusicUiState(false);
+  }
+}
+
+function seekBySeconds(delta) {
+  const audio = document.getElementById('artMusicAudio');
+  if (!audio || !Number.isFinite(audio.duration)) return;
+  audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + delta));
+  updateMusicTimeline();
+}
+
+const artMusicBtn = document.getElementById('artMusicBtn');
+if (artMusicBtn) artMusicBtn.addEventListener('click', toggleActiveArticleMusic);
+
+const musicFloatToggleBtn = document.getElementById('musicFloatToggleBtn');
+if (musicFloatToggleBtn) musicFloatToggleBtn.addEventListener('click', toggleActiveArticleMusic);
+
+const musicRewindBtn = document.getElementById('musicRewindBtn');
+if (musicRewindBtn) musicRewindBtn.addEventListener('click', () => seekBySeconds(-5));
+
+const musicForwardBtn = document.getElementById('musicForwardBtn');
+if (musicForwardBtn) musicForwardBtn.addEventListener('click', () => seekBySeconds(5));
+
+const musicCloseBtn = document.getElementById('musicCloseBtn');
+if (musicCloseBtn) musicCloseBtn.addEventListener('click', stopArticleMusic);
+
+const artMusicAudio = document.getElementById('artMusicAudio');
+if (artMusicAudio) {
+  artMusicAudio.addEventListener('loadedmetadata', updateMusicTimeline);
+  artMusicAudio.addEventListener('timeupdate', updateMusicTimeline);
+}
+
+const musicSeekBar = document.getElementById('musicSeekBar');
+if (musicSeekBar) {
+  musicSeekBar.addEventListener('input', () => {
+    isSeekingMusic = true;
+    const pct = parseFloat(musicSeekBar.value) || 0;
+    musicSeekBar.style.setProperty('--seek-pct', `${pct}%`);
+    const audio = document.getElementById('artMusicAudio');
+    const curEl = document.getElementById('musicTimeCur');
+    if (audio && Number.isFinite(audio.duration) && curEl) {
+      curEl.textContent = formatMusicTime((pct / 100) * audio.duration);
+    }
+  });
+  musicSeekBar.addEventListener('change', () => {
+    const audio = document.getElementById('artMusicAudio');
+    const pct = parseFloat(musicSeekBar.value) || 0;
+    if (audio && Number.isFinite(audio.duration)) {
+      audio.currentTime = (pct / 100) * audio.duration;
+    }
+    isSeekingMusic = false;
+    updateMusicTimeline();
+  });
+}
+
+// Minimize / Expand floating music controller
+const musicMinimizeBtn = document.getElementById('musicMinimizeBtn');
+function setMusicMinimized(min) {
+  const bar = document.getElementById('floatingMusicBar');
+  const minIcon = document.getElementById('musicMinIcon');
+  const expIcon = document.getElementById('musicExpIcon');
+  if (!bar) return;
+  bar.classList.toggle('is-minimized', min);
+  if (minIcon) minIcon.classList.toggle('hidden', min);
+  if (expIcon) expIcon.classList.toggle('hidden', !min);
+  if (musicMinimizeBtn) musicMinimizeBtn.setAttribute('title', min ? 'Mở rộng' : 'Thu nhỏ');
+}
+if (musicMinimizeBtn) {
+  musicMinimizeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const bar = document.getElementById('floatingMusicBar');
+    if (bar) setMusicMinimized(!bar.classList.contains('is-minimized'));
+  });
+}
+
+// Drag floating music bar anywhere on screen (mouse & touch via Pointer Events)
+(function enableMusicBarDrag() {
+  const bar = document.getElementById('floatingMusicBar');
+  const handle = document.getElementById('floatMusicDragHandle');
+  if (!bar || !handle) return;
+  let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+  handle.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    dragging = true;
+    const rect = bar.getBoundingClientRect();
+    bar.style.left = `${rect.left}px`;
+    bar.style.top = `${rect.top}px`;
+    bar.style.right = 'auto';
+    bar.style.bottom = 'auto';
+    bar.style.marginLeft = '0';
+    startX = e.clientX;
+    startY = e.clientY;
+    origLeft = rect.left;
+    origTop = rect.top;
+    try { handle.setPointerCapture(e.pointerId); } catch {}
+  });
+
+  handle.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    const maxLeft = Math.max(8, window.innerWidth - bar.offsetWidth - 8);
+    const maxTop = Math.max(8, window.innerHeight - bar.offsetHeight - 8);
+    const nextLeft = Math.min(maxLeft, Math.max(8, origLeft + dx));
+    const nextTop = Math.min(maxTop, Math.max(8, origTop + dy));
+    bar.style.left = `${nextLeft}px`;
+    bar.style.top = `${nextTop}px`;
+  });
+
+  const stopDrag = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    try { handle.releasePointerCapture(e.pointerId); } catch {}
+  };
+  handle.addEventListener('pointerup', stopDrag);
+  handle.addEventListener('pointercancel', stopDrag);
+})();
+
+// Top-left diagonal corner resize (shrink / expand width smoothly, anchored to right edge)
+(function enableMusicBarResize() {
+  const bar = document.getElementById('floatingMusicBar');
+  const grip = document.getElementById('musicResizeHandle');
+  if (!bar || !grip) return;
+  let resizing = false, startX = 0, startW = 0, rightEdge = 0, hasManualLeft = false;
+
+  grip.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    resizing = true;
+    const rect = bar.getBoundingClientRect();
+    startX = e.clientX;
+    startW = rect.width;
+    rightEdge = rect.right;
+    hasManualLeft = Boolean(bar.style.left && bar.style.left !== 'auto');
+    try { grip.setPointerCapture(e.pointerId); } catch {}
+  });
+
+  grip.addEventListener('pointermove', (e) => {
+    if (!resizing) return;
+    const dx = e.clientX - startX;
+    const maxW = Math.min(400, window.innerWidth - 20);
+    const nextW = Math.min(maxW, Math.max(190, startW - dx));
+    bar.style.width = `${nextW}px`;
+    bar.style.maxWidth = `${maxW}px`;
+    if (hasManualLeft) {
+      const nextLeft = Math.max(8, rightEdge - nextW);
+      bar.style.left = `${nextLeft}px`;
+    }
+  });
+
+  const stopResize = (e) => {
+    if (!resizing) return;
+    resizing = false;
+    try { grip.releasePointerCapture(e.pointerId); } catch {}
+  };
+  grip.addEventListener('pointerup', stopResize);
+  grip.addEventListener('pointercancel', stopResize);
+})();

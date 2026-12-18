@@ -1,6 +1,6 @@
 const I18N = {
   vi: {
-    pageTitle: 'THIÊN — Hành trình Đam mê',
+    pageTitle: 'Hành trình Đam mê',
     brandName: 'Thiên',
     brandRole: 'Hành trình Đam mê',
     navArticles: 'Games',
@@ -73,6 +73,7 @@ const I18N = {
     aboutBioStart: '“Có những thế giới chỉ tồn tại sau màn hình, có những khoảnh khắc tưởng chừng bình thường. ',
     aboutBioItalic: 'Nhưng rồi một ngày nhìn lại, ta mới nhận ra cảm xúc và những ký ức ấy đã trở thành những điều đẹp đẽ đến nhường nào.”',
     aboutBioEnd: '— Nguyen Di Thien',
+    aboutStoryBtn: 'Đọc câu chuyện',
     stat1Label: 'Bài viết chính',
     stat2Label: 'Năm chơi game',
     stat3Label: 'Tựa game đã phá đảo',
@@ -84,6 +85,7 @@ const I18N = {
     footerBlogHeading: 'Blog',
     footerBlogDesc: 'Góc viết cá nhân của Thiên dành cho những tựa game gắn bó mỗi ngày trên di động và PC.',
     footerIndexHeading: 'Mục lục',
+    footerJournal: 'Nhật ký',
     footerMoreHeading: 'Góc khác',
     footerShelfIndie: 'Nền tảng Steam',
     footerShelfAnalysis: 'Phân tích MOBA',
@@ -98,6 +100,10 @@ const I18N = {
     metaPlatformLabel: 'Nền tảng',
     metaYearLabel: 'Năm phát hành',
     metaScoreLabel: 'Đánh giá',
+    metaMusicLabel: 'Nhạc nền',
+    musicPlayBtn: 'Nghe nhạc',
+    musicPauseBtn: 'Tạm dừng',
+    musicMissingToast: 'Chưa gắn nhạc cho bài này — gửi file mp3 hoặc link nhạc để mình ghép vào nhé.',
     artBackHome: '← Tất cả bài viết',
     artBriefLabel: 'Tóm tắt',
     artSection1Label: 'Điểm nhấn',
@@ -207,7 +213,7 @@ const I18N = {
     specsProofAlt: 'Ảnh chụp thông số cấu hình từ Steam'
   },
   en: {
-    pageTitle: 'THIEN — Journey of Passion',
+    pageTitle: 'Journey of Passion',
     brandName: 'Thien',
     brandRole: 'Journey of Passion',
     navArticles: 'Games',
@@ -280,6 +286,7 @@ const I18N = {
     aboutBioStart: '“Some worlds only exist behind a screen, and some moments seem ordinary at first. ',
     aboutBioItalic: 'Yet one day, looking back, we realize how beautiful those feelings and memories truly became.”',
     aboutBioEnd: '— Nguyen Di Thien',
+    aboutStoryBtn: 'Read my story',
     stat1Label: 'Core Essays',
     stat2Label: 'Years Gaming',
     stat3Label: 'Games Completed',
@@ -291,6 +298,7 @@ const I18N = {
     footerBlogHeading: 'Journal',
     footerBlogDesc: 'Thien’s personal corner for the games played and remembered across mobile and PC.',
     footerIndexHeading: 'Index',
+    footerJournal: 'Journal',
     footerMoreHeading: 'Shelves',
     footerShelfIndie: 'Steam Platform',
     footerShelfAnalysis: 'MOBA Analysis',
@@ -572,6 +580,7 @@ const ARTICLES = [
     year: '2016',
     score: '8.7',
     image: 'assets/article-01.jpg',
+    musicUrl: 'assets/aov.mp3',
     heroImage: 'assets/art1-hero.jpg',
     heroFit: 'contain',
     gallery: [
@@ -601,8 +610,8 @@ const ARTICLES = [
       readTime: '4 phút đọc',
       leadHtml: 'Không biết từ bao giờ, Liên Quân Mobile đã trở thành một phần quen thuộc trong cuộc sống của tôi. Từ những trận đấu giải trí ban đầu, tôi đã từng bước leo lên bậc <strong class="font-medium text-ink">Thách Đấu</strong>, đạt <strong class="font-medium text-ink">VIP 10</strong> và sở hữu hơn <strong class="font-medium text-ink">1.000 trang phục</strong>. Nghe qua có vẻ là một bộ sưu tập đáng tự hào, nhưng đằng sau đó là không ít giờ cày cuốc, những lần nạp tiền không cần suy nghĩ quá nhiều và vô số đêm tự nhủ: <em class="italic text-ink/95">“Thêm một trận nữa rồi ngủ”</em>.',
       highlights: [
+        { value: 'Lớp 10', label: 'Thời điểm bắt đầu' },
         { value: 'Thách Đấu', label: 'Bậc rank cao nhất' },
-        { value: 'VIP 10', label: 'Cấp độ tài khoản' },
         { value: '1.000+', label: 'Trang phục sở hữu' }
       ],
       sections: [
@@ -633,9 +642,9 @@ const ARTICLES = [
       readTime: '4 min read',
       leadHtml: 'Somewhere along the way, Arena Of Valor quietly became part of everyday life. From casual matches at the start, I worked my way up to <strong class="font-medium text-ink">Conqueror</strong>, reached <strong class="font-medium text-ink">VIP 10</strong>, and collected over <strong class="font-medium text-ink">1,000 skins</strong>. On paper it sounds like a proud collection, yet behind it sit countless hours of grinding, impulse top-ups, and endless nights whispering: <em class="italic text-ink/95">“Just one more match before sleep.”</em>',
       highlights: [
-        { value: 'Conqueror', label: 'Peak Rank' },
-        { value: 'VIP 10', label: 'Account Tier' },
-        { value: '1,000+', label: 'Skins Collected' }
+        { value: 'Grade 10', label: 'When it began' },
+        { value: 'Conqueror', label: 'Peak rank' },
+        { value: '1,000+', label: 'Skins owned' }
       ],
       sections: [
         {
@@ -668,6 +677,7 @@ const ARTICLES = [
     year: '2009',
     score: '9.4',
     image: 'assets/article-02.jpg',
+    musicUrl: 'assets/lol.mp3',
     spanClass: 'md:col-span-5',
     aspectClass: 'aspect-[4/3]',
     likes: 164,
@@ -761,37 +771,148 @@ const ARTICLES = [
     year: '2020',
     score: '9.1',
     image: 'assets/article-03.jpg',
+    musicUrl: 'assets/genshin.mp3',
     spanClass: 'md:col-span-5',
     aspectClass: 'aspect-[4/3]',
     likes: 119,
     vi: {
       title: 'Genshin Impact',
-      subtitle: 'Lang thang khắp Teyvat, lắng nghe nhạc nền dàn giao hưởng và tận hưởng niềm vui khám phá không vội vã.',
-      date: 'Tháng 10, 2026',
-      readTime: '7 phút đọc',
-      paragraphs: [
-        'Giữa những trận xếp hạng căng thẳng, Genshin Impact giống như một chuyến du lịch chậm. Bạn có thể leo lên một đỉnh núi cao ở Liyue chỉ để ngắm sương sớm trôi ngang, hoặc thả mình bay qua những cánh rừng rực nắng ở Sumeru.',
-        'Cơ chế phản ứng nguyên tố kết hợp đội hình bốn nhân vật khiến mỗi trận chiến đều có nhịp điệu mượt mà và sáng tạo riêng, dù bạn thích tối ưu sát thương hay chỉ đơn giản chọn nhân vật mình yêu mến.',
-        '<blockquote>“Có những buổi tối tôi mở Genshin Impact không phải để chạy nhiệm vụ, mà chỉ để đứng yên nghe một bản nhạc nền thật dịu.”</blockquote>',
-        'Phần âm nhạc được hòa âm chỉn chu cùng phong cảnh thay đổi rõ nét theo từng vùng đất chính là lý do Teyvat luôn mang lại cảm giác yên bình khó tìm thấy ở nơi khác.'
-      ]
+      subtitle: 'Một đêm mưa 18°C ở Đà Nẵng, chiếc xe điện dọc bờ biển và bản nhạc Snow Buried Tale vẫn vang vọng mãi về sau.',
+      date: '19 Tháng 12, 2026',
+      readTime: '5 phút đọc',
+      leadHtml: 'Giữa những ngày leo rank đầy căng thẳng, Genshin Impact đến với tôi theo một cách khá tình cờ. Hôm ấy là một ngày tồi tệ khi tôi liên tiếp gặp những trận thua trong cả Liên Minh Huyền Thoại lẫn PUBG Mobile. Có lẽ đã quá mệt mỏi với môi trường cạnh tranh, tôi nhận lời rủ rê của một người bạn, đơn giản chỉ muốn tìm một trò chơi khác để tạm thời trốn khỏi thực tại nghiệt ngã ấy.',
+      highlights: [
+        { value: 'Lớp 12', label: 'Thời điểm bắt đầu' },
+        { value: 'AR 60', label: 'Hạng Mạo Hiểm' },
+        { value: '122', label: 'Nhân vật sở hữu' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Mùa đông năm ấy ở Teyvat',
+          paragraphs: [
+            'Thú thật, ban đầu tôi chẳng mấy hứng thú với Genshin. Tôi vẫn vừa chơi Liên Minh vừa mở thêm một tab Genshin để giết thời gian, cũng chẳng có mục tiêu hay kỳ vọng gì đặc biệt. Thế nhưng, không biết từ lúc nào, tôi lại bị cuốn vào thế giới ấy. Đây là lần đầu tiên tôi trải nghiệm một trò chơi có quy mô rộng lớn đến vậy, nơi tôi có thể tự do khám phá, đi qua những vùng đất xa lạ và đôi khi quên mất cả thời gian.',
+            'Có lẽ kỷ niệm đáng nhớ nhất của tôi với Genshin lại đến vào những ngày cuối năm lớp 12.',
+            'Như mọi khi, tôi lại trốn ra quán net. Nhưng lần này, thay vì bật Liên Minh như thường lệ, tôi lại dành phần lớn thời gian cho Genshin. Tôi vẫn nhớ rất rõ bản nhạc <strong class="font-medium text-ink">Snow Buried Tale</strong> vang lên giữa khung cảnh núi tuyết. Có điều gì đó ở giai điệu ấy khiến tôi không muốn rời khỏi trò chơi, nhất là khi bên ngoài cũng đang là những ngày mùa đông lạnh giá.',
+            'Hôm đó khoảng 11 giờ đêm, trời Đà Nẵng mưa rất to. Nội trú gọi điện liên tục đến mức gần như cháy máy, nhưng tôi chẳng buồn nghe. Tôi chỉ muốn ở lại thêm một chút, đắm chìm trong khung cảnh tuyết trắng và bản nhạc ấy, dù chỉ thêm một phút thôi.',
+            'Đến khi trời bớt mưa, cái lạnh khoảng 18 độ vẫn còn bao trùm khắp thành phố. Những hạt mưa li ti lất phất trong không khí, tôi bắt đầu chạy chiếc xe điện băng qua cầu rồi men theo con đường dọc biển để trở về nội trú. Nhưng kỳ lạ là dù đã tắt game, giai điệu <strong class="font-medium text-ink">Snow Buried Tale</strong> vẫn cứ vang lên trong đầu tôi. Cảm giác như tôi vẫn còn đang ở giữa vùng núi tuyết ấy, chưa thực sự quay trở lại với thế giới bên ngoài.',
+            'Có lẽ chính khoảnh khắc đó đã khiến Genshin trở nên đặc biệt với tôi. Không chỉ là một trò chơi để khám phá hay hoàn thành nhiệm vụ, mà còn là cảm giác háo hức mỗi khi được trốn ra net, nhất là những hôm trời mưa lạnh. Một cảm giác rất khó diễn tả, nhưng đến tận bây giờ tôi vẫn nhớ rõ.'
+          ]
+        },
+        {
+          no: '02',
+          heading: 'Một thế giới, một ký ức',
+          paragraphs: [
+            'Tôi không biết liệu Genshin có phải là trò chơi hay nhất mình từng chơi hay không. Nhưng chắc chắn, nó đã mang đến cho tôi một trong những ký ức đẹp nhất về những năm tháng cuối cấp.',
+            'Có những trò chơi khiến ta nhớ đến vì thành tích, những trận thắng hay số tiền đã bỏ ra. Còn với Genshin, thứ tôi nhớ nhất lại là một đêm mưa ở Đà Nẵng, chiếc xe điện chạy dọc bờ biển và bản nhạc từ một vùng núi tuyết vẫn vang vọng trong tâm trí.'
+          ]
+        }
+      ],
+      quote: '“Có những chuyến đi kết thúc khi ta tắt máy tính, nhưng cũng có những thế giới vẫn tiếp tục ở lại trong ký ức. Với tôi, Genshin Impact sẽ mãi gắn liền với mùa đông năm ấy và một bản nhạc mà mỗi lần nghe lại, tôi như được trở về tuổi 17.”',
+      paragraphs: []
     },
     en: {
       title: 'Genshin Impact',
-      subtitle: 'Wandering across Teyvat, listening to orchestral scores, and rediscovering unhurried exploration.',
-      date: 'October 2026',
-      readTime: '7 min read',
-      paragraphs: [
-        'Between intense ranked sessions, Genshin Impact feels like a quiet weekend trip. You can climb a peak in Liyue simply to watch morning mist drift below, or glide across sunlit canopies in Sumeru.',
-        'The elemental reaction system gives every four-character party a fluid, expressive rhythm — whether you enjoy fine-tuning builds or simply adventuring with favorites.',
-        '<blockquote>“Some evenings I launch Genshin Impact not to clear dailies, but simply to stand still and let the soundtrack breathe.”</blockquote>',
-        'Its carefully arranged regional music and shifting visual identity across nations make Teyvat one of the most calming worlds to revisit.'
-      ]
+      subtitle: 'An 18°C rainy night in Da Nang, an electric bike ride along the coast, and Snow Buried Tale echoing long after.',
+      date: 'December 19, 2026',
+      readTime: '5 min read',
+      leadHtml: 'Amid stressful ranked nights, Genshin Impact came into my life quite by chance. It was a rough day — back-to-back losses in both League of Legends and PUBG Mobile. Exhausted by constant competition, I said yes to a friend’s invitation, simply looking for somewhere else to escape reality for a little while.',
+      highlights: [
+        { value: 'Grade 12', label: 'When it began' },
+        { value: 'AR 60', label: 'Adventure Rank' },
+        { value: '122', label: 'Characters owned' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'That winter in Teyvat',
+          paragraphs: [
+            'Honestly, I was not very interested in Genshin at first. I kept it open in another tab beside League just to pass the time, with no real goals or expectations. Yet somehow, without noticing when it happened, I was pulled completely into that world. It was the first time I experienced a game of such scale — where I could wander freely, cross unfamiliar lands, and occasionally lose track of time altogether.',
+            'Perhaps my most unforgettable memory with Genshin arrived near the end of twelfth grade.',
+            'As usual, I snuck out to an internet café. This time, instead of launching League as I always did, I spent most of the night in Genshin. I still remember <strong class="font-medium text-ink">Snow Buried Tale</strong> playing across the snow-covered peaks. Something in that melody kept me from logging off, especially with real winter cold waiting just outside.',
+            'It was around 11 PM, and heavy rain was pouring over Da Nang. The boarding school called nonstop until my phone nearly burned through its battery, yet I did not want to answer. I just wanted to stay a little longer, lost in the white snow and that music — even if only for one more minute.',
+            'When the rain finally eased, an 18-degree chill still hung over the city. Fine mist drifted through the air as I rode my electric bike across the bridge and along the coastal road back to the dorms. Strangely, even after closing the game, <strong class="font-medium text-ink">Snow Buried Tale</strong> kept echoing in my head — as if I were still standing on that snowy mountain, not quite back in the real world yet.',
+            'Maybe that exact moment is what made Genshin special to me. Not just a game for exploring or finishing quests, but the quiet thrill of sneaking out to an internet café, especially on cold, rainy nights. It is hard to put into words, yet even now I remember it vividly.'
+          ]
+        },
+        {
+          no: '02',
+          heading: 'One world, one memory',
+          paragraphs: [
+            'I do not know if Genshin is the greatest game I have ever played. What I do know is that it gave me one of the fondest memories of my final year of high school.',
+            'Some games stay with us because of achievements, victories, or the money we spent. With Genshin, what I remember most is a rainy night in Da Nang, an electric bike riding along the sea, and a song from a snowy mountain still lingering in my mind.'
+          ]
+        }
+      ],
+      quote: '“Some journeys end the moment you turn off the computer, while other worlds keep living on in memory. To me, Genshin Impact will forever belong to that winter — and to a song that carries me right back to being seventeen.”',
+      paragraphs: []
+    }
+  },
+  {
+    id: 'art-wwm',
+    index: '04',
+    categoryKey: 'Khám phá',
+    game: 'Where Winds Meet',
+    platform: 'PC · PS5',
+    year: '2025',
+    score: '9.2',
+    image: 'assets/article-wwm.jpg',
+    spanClass: 'md:col-span-7',
+    aspectClass: 'aspect-[16/10]',
+    likes: 0,
+    vi: {
+      title: 'Where Winds Meet',
+      subtitle: 'Một thế giới võ hiệp rộng lớn, tự do và đầy chất điện ảnh — nơi hành trình giang hồ không bị bó hẹp bởi một lối chơi duy nhất.',
+      date: '18 Tháng 12, 2026',
+      readTime: '4 phút đọc',
+      leadHtml: 'Where Winds Meet mang đến một cảm giác giang hồ vừa hào sảng vừa tĩnh lặng — từ những cánh đồng lau đỏ rực dưới chân tượng cổ cho tới từng màn giao đấu đậm chất võ hiệp. Đây là tựa game tôi vẫn đang khám phá mỗi khi muốn tạm rời khỏi nhịp độ gấp gáp của những trận xếp hạng.',
+      highlights: [
+        { value: 'Ngũ Đại', label: 'Bối cảnh lịch sử' },
+        { value: 'Wuxia', label: 'Phong cách võ hiệp' },
+        { value: 'PC · PS5', label: 'Nền tảng phát hành' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Chất điện ảnh của giang hồ',
+          paragraphs: [
+            'Điều dễ cuốn hút nhất ở Where Winds Meet là bầu không khí và cách thế giới mở tự kể chuyện bằng khung cảnh, thời tiết và những chi tiết nhỏ dọc đường hành tẩu.',
+            'Tôi sẽ sớm cập nhật thêm những khoảnh khắc, góc nhìn và trải nghiệm cá nhân chi tiết hơn sau khi đi sâu hơn vào thế giới này.'
+          ]
+        }
+      ],
+      quote: '“Có những tựa game chưa cần phá đảo ngay — chỉ cần bước chân vào khung cảnh đầu tiên đã đủ muốn ở lại thật lâu.”',
+      paragraphs: []
+    },
+    en: {
+      title: 'Where Winds Meet',
+      subtitle: 'A sweeping, cinematic open-world wuxia journey — where wandering freely matters just as much as the fight.',
+      date: 'December 18, 2026',
+      readTime: '4 min read',
+      leadHtml: 'Where Winds Meet captures a side of martial-arts storytelling that feels both grand and unexpectedly quiet — from crimson fields beneath towering ancient statues to fluid, cinematic swordplay. It is a world I keep stepping into whenever I want a break from the pace of ranked matches.',
+      highlights: [
+        { value: 'Five Dynasties', label: 'Historical setting' },
+        { value: 'Wuxia', label: 'Art & combat style' },
+        { value: 'PC · PS5', label: 'Platforms' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'The cinematic pull of wuxia',
+          paragraphs: [
+            'What stands out most in Where Winds Meet is its atmosphere — an open world that tells stories through weather, architecture, and quiet roadside details.',
+            'I will keep adding more personal notes, screenshots, and reflections as I spend more time exploring its world.'
+          ]
+        }
+      ],
+      quote: '“Some games do not ask to be rushed — the very first horizon is enough to make you want to linger.”',
+      paragraphs: []
     }
   },
   {
     id: 'art-4',
-    index: '04',
+    index: '05',
+    hideOnHome: true,
     categoryKey: 'Nền tảng',
     game: 'Steam',
     platform: 'PC · Steam Deck',
@@ -806,24 +927,48 @@ const ARTICLES = [
       subtitle: 'Hơn cả một cửa hàng game PC: nơi lưu giữ thư viện tuổi trẻ, những tựa indie độc đáo và các mùa giảm giá.',
       date: 'Tháng 09, 2026',
       readTime: '6 phút đọc',
-      paragraphs: [
-        'Mỗi khi mở Steam lên, cảm giác giống như bước vào một thư viện cá nhân có ánh đèn ấm áp. Từ những bom tấn đồ họa đồ sộ cho tới các tựa game indie chỉ do vài người tự làm, tất cả đều nằm gọn trong một danh sách quen thuộc.',
-        'Điều mình thích nhất ở Steam là hệ thống đánh giá cộng đồng thẳng thắn, Steam Workshop cho phép sáng tạo không giới hạn và tính năng lưu trữ đám mây giúp chuyển đổi giữa PC với máy cầm tay liền mạch.',
-        '<blockquote>“Có thể thư viện Steam luôn có vài trò mua lúc giảm giá chưa kịp mở, nhưng chỉ riêng việc giữ chúng ở đó đã thấy rất vui rồi.”</blockquote>',
-        'Đây là nơi mình luôn ghé qua mỗi khi muốn tìm một trải nghiệm mới lạ ngoài các tựa game cạnh tranh hằng ngày.'
-      ]
+      leadHtml: 'Mỗi khi mở Steam lên, cảm giác giống như bước vào một thư viện cá nhân có ánh đèn ấm áp. Từ những bom tấn đồ họa đồ sộ cho tới các tựa game indie chỉ do vài người tự làm, tất cả đều nằm gọn trong một danh sách quen thuộc.',
+      highlights: [
+        { value: '2003', label: 'Năm ra mắt' },
+        { value: 'PC · Deck', label: 'Nền tảng hỗ trợ' },
+        { value: 'Workshop', label: 'Cộng đồng sáng tạo' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Thư viện cá nhân',
+          paragraphs: [
+            'Điều tôi thích nhất ở Steam là hệ thống đánh giá cộng đồng thẳng thắn, Steam Workshop cho phép sáng tạo không giới hạn và tính năng lưu trữ đám mây giúp chuyển đổi giữa PC với máy cầm tay liền mạch.',
+            'Đây là nơi tôi luôn ghé qua mỗi khi muốn tìm một trải nghiệm mới lạ ngoài các tựa game cạnh tranh hằng ngày.'
+          ]
+        }
+      ],
+      quote: '“Có thể thư viện Steam luôn có vài trò mua lúc giảm giá chưa kịp mở, nhưng chỉ riêng việc giữ chúng ở đó đã thấy rất vui rồi.”',
+      paragraphs: []
     },
     en: {
       title: 'Steam',
       subtitle: 'More than a PC storefront: a living archive of favorite worlds, inventive indies, and seasonal sales.',
       date: 'September 2026',
       readTime: '6 min read',
-      paragraphs: [
-        'Opening Steam feels like stepping into a well-lit personal library. From sprawling blockbusters to quiet indie gems built by tiny teams, every chapter sits neatly along one familiar shelf.',
-        'What keeps Steam unmatched is honest community reviews, boundless creativity through Steam Workshop, and effortless cloud saves bridging desktop PCs with handheld play.',
-        '<blockquote>“Even when a few sale pickups sit patiently unplayed, simply keeping that curated shelf nearby brings a quiet smile.”</blockquote>',
-        'Whenever I want to step outside daily competitive matches and discover something unexpected, Steam is always the first door I open.'
-      ]
+      leadHtml: 'Opening Steam feels like walking into a warm, familiar personal library. From sprawling blockbusters to quiet indie games crafted by small teams, everything sits cleanly side by side.',
+      highlights: [
+        { value: '2003', label: 'Year launched' },
+        { value: 'PC · Deck', label: 'Supported platforms' },
+        { value: 'Workshop', label: 'Creative community' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'A living archive',
+          paragraphs: [
+            'What keeps me loyal to Steam is honest community reviews, endless creativity through Steam Workshop, and seamless cloud saves across PC and handheld devices.',
+            'It remains the first place I visit whenever I want something fresh outside my daily competitive games.'
+          ]
+        }
+      ],
+      quote: '“There may always be a few sale picks waiting untouched in the library, yet simply keeping them there already brings joy.”',
+      paragraphs: []
     }
   }
 ];

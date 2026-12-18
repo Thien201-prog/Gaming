@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THIÊN — Hành trình Đam mê</title>
+  <title>Hành trình Đam mê</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -238,13 +238,19 @@
                   <span data-i18n="aboutBioStart">“Có những thế giới chỉ tồn tại sau màn hình, có những khoảnh khắc tưởng chừng bình thường. </span>
                   <span data-i18n="aboutBioItalic">Nhưng rồi một ngày nhìn lại, ta mới nhận ra cảm xúc và những ký ức ấy đã trở thành những điều đẹp đẽ đến nhường nào.”</span>
                 </blockquote>
-                <figcaption class="mt-6 md:mt-8 text-right font-display italic text-[18px] sm:text-[21px] tracking-[0.04em] text-muted" data-i18n="aboutBioEnd">— Nguyen Di Thien</figcaption>
+                <div class="mt-6 md:mt-8 flex flex-wrap items-center justify-between gap-4">
+                  <a href="#/story" data-open-story class="pill-btn inline-flex items-center gap-2 px-4 py-2 text-[11px] tracking-[0.06em] uppercase text-ink hover:border-lineStrong transition-colors">
+                    <span data-i18n="aboutStoryBtn">Đọc câu chuyện</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <figcaption class="font-display italic text-[18px] sm:text-[21px] tracking-[0.04em] text-muted" data-i18n="aboutBioEnd">— Nguyen Di Thien</figcaption>
+                </div>
               </figure>
             </div>
 
             <div class="grid grid-cols-3 divide-x hairline">
               <div class="p-6 md:p-10 lg:p-12">
-                <div class="font-display font-light text-[44px] sm:text-[58px] lg:text-[72px] leading-none text-ink tabular-nums">04</div>
+                <div id="aboutStatArticlesCount" class="font-display font-light text-[44px] sm:text-[58px] lg:text-[72px] leading-none text-ink tabular-nums">05</div>
                 <div class="mt-3 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-muted" data-i18n="stat1Label">Bài viết chính</div>
               </div>
               <div class="p-6 md:p-10 lg:p-12">
@@ -417,7 +423,7 @@
             </div>
             <div class="order-1 md:order-2">
               <h1 id="storyPageHeading" class="font-display font-light text-[54px] sm:text-[72px] md:text-[92px] lg:text-[108px] leading-[0.9] text-ink select-none" aria-label="Câu chuyện">
-                <span id="storyTypeLine1">Câu</span> <span id="storyTypeLine2" class="italic font-normal">chuyện</span>
+                <span id="storyTypeLine1" data-i18n="storyHeroTitle1">Câu</span> <span id="storyTypeLine2" class="italic font-normal" data-i18n="storyHeroTitle2">chuyện</span>
               </h1>
             </div>
             <div class="order-3 md:text-left text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted tabular-nums">
@@ -593,8 +599,8 @@
             </div>
             <div class="order-1 md:order-2">
               <h1 id="donatePageHeading" class="font-display font-light text-[54px] sm:text-[78px] md:text-[104px] leading-[0.92] text-ink min-h-[1em]">
-                <span id="donateTypeLine1" class="block">Support</span>
-                <span id="donateTypeLine2" class="block italic">Donate</span>
+                <span id="donateTypeLine1" class="block" data-i18n="donateHeroTitle1">Support</span>
+                <span id="donateTypeLine2" class="block italic" data-i18n="donateHeroTitle2">Donate</span>
               </h1>
             </div>
             <div class="order-3 md:text-left text-[10px] tracking-[0.14em] uppercase leading-[1.8] text-muted">
@@ -794,9 +800,27 @@
             <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-1.5" data-i18n="metaYearLabel">Năm phát hành</div>
             <div id="artMetaYear" class="font-display text-[22px] text-ink tabular-nums leading-tight"></div>
           </div>
-          <div class="p-5 md:p-7">
-            <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-1.5" data-i18n="metaScoreLabel">Đánh giá</div>
-            <div id="artMetaScore" class="font-display text-[26px] text-ink tabular-nums leading-none"></div>
+          <div class="p-5 md:p-7 flex flex-col justify-center">
+            <div class="text-[9px] tracking-[0.14em] uppercase text-dim mb-2" data-i18n="metaMusicLabel">Nhạc nền</div>
+            <button
+              id="artMusicBtn"
+              type="button"
+              class="group inline-flex items-center gap-2.5 h-9 px-3.5 rounded-full border hairline hover:border-lineStrong bg-surface/40 hover:bg-surface/80 text-[12px] text-ink transition-all w-fit"
+              aria-pressed="false"
+            >
+              <svg id="artMusicIconPlay" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="shrink-0" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
+              <svg id="artMusicIconPause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="hidden shrink-0" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+              <span id="artMusicLabel" class="tracking-[0.03em] whitespace-nowrap" data-i18n="musicPlayBtn">Nghe nhạc</span>
+              <span id="artMusicEq" class="music-eq hidden" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+            </button>
+            <audio id="artMusicAudio" loop preload="none"></audio>
           </div>
         </section>
 
@@ -893,7 +917,7 @@
           <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-4" data-i18n="footerIndexHeading">Mục lục</div>
           <ul class="space-y-2.5 text-muted">
             <li><a href="#/games" class="hover:text-ink transition-colors" data-open-games data-i18n="mobileArticles">Games</a></li>
-            <li></li>
+            <li><span class="cursor-default hover:text-ink transition-colors" data-i18n="footerJournal">Nhật ký</span></li>
             <li><a href="#/story" class="hover:text-ink transition-colors" data-open-story data-i18n="navAbout">Câu chuyện</a></li>
             <li><a href="#lien-he" class="hover:text-ink transition-colors" data-i18n="ctaBtn">Gửi gợi ý game</a></li>
           </ul>
@@ -902,7 +926,6 @@
         <div class="p-6 md:p-10">
           <div class="text-[10px] tracking-[0.14em] uppercase text-dim mb-4" data-i18n="footerMoreHeading">Góc khác</div>
           <ul class="space-y-2.5 text-muted">
-            <li><button type="button" data-quick-filter="Nền tảng" class="hover:text-ink transition-colors" data-i18n="footerShelfIndie">Nền tảng Steam</button></li>
             <li><button type="button" data-quick-filter="Phân tích" class="hover:text-ink transition-colors" data-i18n="footerShelfAnalysis">Phân tích MOBA</button></li>
             <li><button type="button" data-quick-filter="Khám phá" class="hover:text-ink transition-colors" data-i18n="footerShelfEssay">Thế giới mở</button></li>
             <li><button type="button" id="footerBookmarksBtn" class="hover:text-ink transition-colors" data-i18n="footerShelfSaved">Bài viết đã lưu</button></li>
@@ -1017,6 +1040,67 @@
   <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 transition-all duration-300">
     <div id="toastText" class="bg-ink text-canvas px-5 py-2.5 rounded-full text-[12px] font-medium tracking-[0.02em] shadow-2xl whitespace-nowrap"></div>
   </div>
+
+    <!-- Floating Sticky Draggable Music Controller (placed BEFORE scripts so every listener binds!) -->
+  <aside id="floatingMusicBar" class="floating-music-bar hidden" aria-label="Trình phát nhạc nền">
+    <button id="musicResizeHandle" type="button" class="music-resize-handle" aria-label="Kéo để thay đổi kích thước khung" title="Kéo góc để thu nhỏ / phóng to">
+      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+        <line x1="2" y1="7" x2="7" y2="2"></line>
+        <line x1="2" y1="10.5" x2="10.5" y2="2"></line>
+      </svg>
+    </button>
+    <div id="floatMusicDragHandle" class="music-drag-handle flex items-center justify-between gap-2 mb-2.5 select-none" title="Kéo để di chuyển">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="floatMusicEq" class="music-eq" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span id="floatMusicTitle" class="text-[11.5px] font-medium text-ink truncate">Nhạc nền</span>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="musicMinimizeBtn" type="button" aria-label="Thu nhỏ hoặc mở rộng trình phát nhạc" title="Thu nhỏ" class="h-6 w-6 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-white/10 transition-colors">
+          <svg id="musicMinIcon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <svg id="musicExpIcon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <button id="musicCloseBtn" type="button" aria-label="Đóng trình phát nhạc" title="Ẩn trình phát" class="h-6 w-6 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-white/10 transition-colors">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="musicSeekWrap" class="mb-2.5">
+      <input id="musicSeekBar" type="range" min="0" max="100" value="0" step="0.1" class="music-seek" aria-label="Thanh thời gian nhạc" />
+      <div class="flex items-center justify-between text-[10px] text-muted tabular-nums mt-1">
+        <span id="musicTimeCur">00:00</span>
+        <span id="musicTimeDur">00:00</span>
+      </div>
+    </div>
+
+    <div id="musicControlsRow" class="flex items-center justify-center gap-2">
+      <button id="musicRewindBtn" type="button" class="music-ctrl-btn" aria-label="Tua ngược 5 giây" title="-5s">
+        <span>−5s</span>
+      </button>
+      <button id="musicFloatToggleBtn" type="button" class="music-ctrl-btn music-ctrl-primary" aria-label="Tạm dừng hoặc phát tiếp">
+        <svg id="floatMusicPlayIcon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="hidden" aria-hidden="true">
+          <polygon points="6,4 20,12 6,20"></polygon>
+        </svg>
+        <svg id="floatMusicPauseIcon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      </button>
+      <button id="musicForwardBtn" type="button" class="music-ctrl-btn" aria-label="Tua tới 5 giây" title="+5s">
+        <span>+5s</span>
+      </button>
+    </div>
+  </aside>
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>

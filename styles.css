@@ -898,3 +898,192 @@ html, body {
     padding-bottom: 0 !important;
   }
 }
+
+/* Subtle editorial music equalizer inside article metadata bar */
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  margin-left: 2px;
+}
+.music-eq.hidden {
+  display: none;
+}
+.music-eq i {
+  display: block;
+  width: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+.music-eq i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.music-eq i:nth-child(2) { height: 10px; animation-delay: 0.2s; }
+.music-eq i:nth-child(3) { height: 6px; animation-delay: 0.4s; }
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.6; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+#artMusicBtn.is-playing {
+  background: #EDEBE6;
+  color: #0A0A09;
+  border-color: #EDEBE6;
+}
+
+/* ==================== FLOATING RIGHT-SIDE MUSIC CONTROLLER ==================== */
+.floating-music-bar {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 5.25rem;
+  z-index: 46;
+  width: 244px;
+  padding: 0.85rem 0.95rem 0.9rem;
+  background: rgba(14, 14, 13, 0.94);
+  border: 1px solid rgba(237, 235, 230, 0.2);
+  border-radius: 14px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.floating-music-bar.hidden {
+  display: none;
+}
+.music-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #EDEBE6 var(--seek-pct, 0%), rgba(237, 235, 230, 0.2) var(--seek-pct, 0%));
+  outline: none;
+  cursor: pointer;
+}
+.music-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #EDEBE6;
+  border: 2px solid #0A0A09;
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+.music-seek::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+.music-seek::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #EDEBE6;
+  border: 2px solid #0A0A09;
+  cursor: grab;
+}
+.music-ctrl-btn {
+  height: 30px;
+  min-width: 44px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 235, 230, 0.2);
+  background: rgba(237, 235, 230, 0.04);
+  color: #EDEBE6;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  cursor: pointer;
+}
+.music-ctrl-btn:hover {
+  background: rgba(237, 235, 230, 0.12);
+  border-color: rgba(237, 235, 230, 0.4);
+}
+.music-ctrl-primary {
+  min-width: 34px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: #EDEBE6;
+  color: #0A0A09;
+  border-color: #EDEBE6;
+}
+.music-ctrl-primary:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+@media (max-width: 768px) {
+  .floating-music-bar {
+    right: 0.875rem;
+    left: 0.875rem;
+    bottom: 4.5rem;
+    width: auto;
+    max-width: 360px;
+    margin-left: auto;
+  }
+}
+
+/* Draggable handle + minimized compact pill state */
+.music-drag-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.music-drag-handle:active {
+  cursor: grabbing;
+}
+.floating-music-bar {
+  z-index: 48;
+}
+.floating-music-bar.is-minimized {
+  width: auto;
+  min-width: 196px;
+  max-width: 240px;
+  padding: 0.5rem 0.65rem 0.5rem 0.75rem;
+  border-radius: 999px;
+}
+.floating-music-bar.is-minimized #floatMusicDragHandle {
+  margin-bottom: 0;
+}
+.floating-music-bar.is-minimized #musicSeekWrap,
+.floating-music-bar.is-minimized #musicControlsRow {
+  display: none;
+}
+
+/* Top-left diagonal corner resize handle for floating music player */
+.floating-music-bar {
+  min-width: 190px;
+  max-width: 400px;
+}
+.music-resize-handle {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(237, 235, 230, 0.35);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: nwse-resize;
+  touch-action: none;
+  z-index: 2;
+  transition: color 0.15s ease;
+}
+.music-resize-handle:hover,
+.music-resize-handle:active {
+  color: rgba(237, 235, 230, 0.9);
+}
+.floating-music-bar .music-drag-handle {
+  padding-left: 0.75rem;
+}
+.floating-music-bar.is-minimized .music-resize-handle {
+  display: none;
+}
+.floating-music-bar.is-minimized .music-drag-handle {
+  padding-left: 0;
+}
