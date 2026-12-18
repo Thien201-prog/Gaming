@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thienalone.io.vn/sitemap.xml
