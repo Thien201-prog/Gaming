@@ -180,12 +180,13 @@ function renderArticles() {
         data-article-id="${art.id}"
         class="article-card reveal ${colClass} p-4 md:p-5 border-b hairline md:odd:border-r flex flex-col group bg-canvas hover:bg-surface/50 transition-colors"
       >
-        <div class="overflow-hidden bg-surface w-full h-[250px] sm:h-[300px] md:h-[340px] lg:h-[400px]">
+        <div class="gif-hover-wrap overflow-hidden bg-surface w-full h-[250px] sm:h-[300px] md:h-[340px] lg:h-[400px]">
           <img
             src="${art.image}"
             alt="${loc.title}"
             class="w-full h-full ${fitClass} block"
           />
+          ${art.hoverVideo ? `<video src="${art.hoverVideo}" muted loop playsinline preload="metadata" aria-hidden="true" class="gif-hover-layer ${fitClass} block"></video>` : (art.hoverGif ? `<img src="${art.hoverGif}" alt="" aria-hidden="true" class="gif-hover-layer ${fitClass} block" />` : '')}
         </div>
 
         <div class="flex items-baseline justify-between gap-4 mt-3">
@@ -213,6 +214,7 @@ function renderArticles() {
     card.addEventListener('click', () => openArticle(card.getAttribute('data-article-id')));
   });
   if (typeof observeReveals === 'function') observeReveals();
+  requestAnimationFrame(() => { observeTouchFocus(); bindHoverVideos(); });
 }
 
 
@@ -386,7 +388,7 @@ function renderArticlePage(id, scrollTop = true) {
   document.getElementById('nextEssayCard').onclick = () => openArticle(nextArt.id);
 
   syncModalButtons();
-  requestAnimationFrame(() => observeTouchFocus());
+  requestAnimationFrame(() => { observeTouchFocus(); bindHoverVideos(); });
 
   // Re-trigger CTA typewriter smoothly when viewing a new article page
   ctaTypedOnce = false;
@@ -397,9 +399,8 @@ function renderArticlePage(id, scrollTop = true) {
 
 function renderGamesPage() {
   const grid = document.getElementById('gamesPageGrid');
-  const ledger = document.getElementById('gamesLedgerList');
   const countEl = document.getElementById('gamesCountMeta');
-  if (!grid || !ledger) return;
+  if (!grid) return;
 
   const list = activeGamesFilter === 'all'
     ? ARTICLES
@@ -427,8 +428,9 @@ function renderGamesPage() {
           data-game-id="${art.id}"
           class="article-card flex flex-col group cursor-pointer"
         >
-          <div class="overflow-hidden bg-surface w-full aspect-[16/10] border hairline">
+          <div class="gif-hover-wrap overflow-hidden bg-surface w-full aspect-[16/10] border hairline">
             <img src="${art.image}" alt="${loc.title}" class="w-full h-full ${fitClass} block" />
+            ${art.hoverVideo ? `<video src="${art.hoverVideo}" muted loop playsinline preload="metadata" aria-hidden="true" class="gif-hover-layer ${fitClass} block"></video>` : (art.hoverGif ? `<img src="${art.hoverGif}" alt="" aria-hidden="true" class="gif-hover-layer ${fitClass} block" />` : '')}
           </div>
           <div class="flex items-center justify-between gap-2 mt-3 text-[10px] tracking-[0.14em] uppercase text-dim tabular-nums">
             <span>${art.index} · ${art.year}</span>
@@ -450,26 +452,8 @@ function renderGamesPage() {
     });
   });
 
-  // Ledger mirrors active filter cleanly (easy to scan when dozens of games exist)
-  ledger.innerHTML = list.map(art => {
-    const loc = art[currentLang];
-    const modeTag = (art.mode || 'online') === 'offline' ? 'Offline' : 'Online';
-    return `
-      <button type="button" data-ledger-id="${art.id}" class="w-full py-3 flex items-center justify-between text-left text-ink/90 hover:text-ink group transition-colors gap-3">
-        <span class="group-hover:italic font-sans truncate">${loc.title}</span>
-        <span class="text-[10px] tracking-[0.12em] uppercase text-dim tabular-nums shrink-0">${modeTag} · ${art.year}</span>
-      </button>
-    `;
-  }).join('');
 
-  ledger.querySelectorAll('[data-ledger-id]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      returnToGames = true;
-      openArticle(btn.getAttribute('data-ledger-id'));
-    });
-  });
-
-  requestAnimationFrame(() => observeTouchFocus());
+  requestAnimationFrame(() => { observeTouchFocus(); bindHoverVideos(); });
 }
 
 function renderStoryDetail(id, scrollTop = true) {
@@ -567,7 +551,7 @@ function openStoryPage() {
     );
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  requestAnimationFrame(() => observeTouchFocus());
+  requestAnimationFrame(() => { observeTouchFocus(); bindHoverVideos(); });
 }
 
 function closeStoryPage() {
@@ -1065,6 +1049,8 @@ function applySingleSpotlight(selector, focalRatio = 0.48) {
     // Skip hidden/off-screen elements
     if (rect.width === 0 || rect.height === 0 || rect.bottom < 80 || rect.top > vh - 80) {
       el.classList.remove('in-focus');
+      const vid = el.querySelector('video.gif-hover-layer');
+      if (vid) vid.pause();
       return;
     }
     const center = rect.top + rect.height / 2;
@@ -1076,10 +1062,13 @@ function applySingleSpotlight(selector, focalRatio = 0.48) {
   });
 
   nodes.forEach(el => {
+    const vid = el.querySelector('video.gif-hover-layer');
     if (el === best && bestDist < vh * 0.42) {
       el.classList.add('in-focus');
+      if (vid) vid.play().catch(() => {});
     } else {
       el.classList.remove('in-focus');
+      if (vid) vid.pause();
     }
   });
 }
@@ -1635,3 +1624,22 @@ if (musicMinimizeBtn) {
   grip.addEventListener('pointerup', stopResize);
   grip.addEventListener('pointercancel', stopResize);
 })();
+
+// Hover-to-play silent looping HD video (crisp replacement for heavy GIF)
+function bindHoverVideos(scope) {
+  (scope || document).querySelectorAll('.article-card').forEach(card => {
+    const vid = card.querySelector('video.gif-hover-layer');
+    if (!vid || card.dataset.vidBound) return;
+    card.dataset.vidBound = '1';
+    vid.addEventListener('error', () => {
+      vid.style.display = 'none';
+    });
+    card.addEventListener('mouseenter', () => {
+      vid.play().catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => {
+      vid.pause();
+    });
+  });
+}
+
