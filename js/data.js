@@ -58,7 +58,11 @@ const I18N = {
     filterReview: 'Đánh giá',
     filterIndie: 'Nền tảng',
     filterEssay: 'Khám phá',
-    searchPlaceholder: 'Tìm theo tên game hoặc từ khóa (vd: Liên Quân, LOL, Genshin, Steam)...',
+    filterOnline: 'Online',
+    filterOffline: 'Offline',
+    gamesEmptyTitle: 'Chưa có game ở mục này',
+    gamesEmptyDesc: 'Tôi sẽ bổ sung thêm khi cập nhật thư viện mới.',
+    searchPlaceholder: 'Tìm theo tên game hoặc từ khóa (vd: Liên Quân, LOL, Genshin)...',
     searchClear: 'Xóa',
     emptyTitle: 'Không tìm thấy bài viết phù hợp',
     emptyDesc: 'Hãy thử từ khóa khác hoặc quay lại danh sách đầy đủ.',
@@ -271,7 +275,11 @@ const I18N = {
     filterReview: 'Reviews',
     filterIndie: 'Platform',
     filterEssay: 'Explore',
-    searchPlaceholder: 'Search by game or keyword (e.g., Arena of Valor, LOL, Genshin, Steam)...',
+    filterOnline: 'Online',
+    filterOffline: 'Offline',
+    gamesEmptyTitle: 'No games in this section yet',
+    gamesEmptyDesc: 'More titles will be added as the library grows.',
+    searchPlaceholder: 'Search by game or keyword (e.g., Arena of Valor, LOL, Genshin)...',
     searchClear: 'Clear',
     emptyTitle: 'No matching essays found',
     emptyDesc: 'Try another keyword or return to the full archive.',
@@ -574,6 +582,7 @@ const ARTICLES = [
   {
     id: 'art-1',
     index: '01',
+    mode: 'online',
     categoryKey: 'Đánh giá',
     game: 'Liên Quân Mobile (AoV)',
     platform: 'iOS · Android',
@@ -671,6 +680,7 @@ const ARTICLES = [
   {
     id: 'art-2',
     index: '02',
+    mode: 'online',
     categoryKey: 'Phân tích',
     game: 'League of Legends',
     platform: 'PC · Mac',
@@ -789,6 +799,7 @@ const ARTICLES = [
   {
     id: 'art-3',
     index: '03',
+    mode: 'online',
     categoryKey: 'Khám phá',
     game: 'Genshin Impact',
     platform: 'PC · Mobile · PS5',
@@ -875,6 +886,7 @@ const ARTICLES = [
   {
     id: 'art-pubg',
     index: '04',
+    mode: 'online',
     categoryKey: 'Đánh giá',
     game: 'PUBG Mobile',
     platform: 'iOS · Android',
@@ -937,6 +949,7 @@ const ARTICLES = [
   {
     id: 'art-wwm',
     index: '05',
+    mode: 'online',
     hideOnHome: true,
     categoryKey: 'Khám phá',
     game: 'Where Winds Meet',
@@ -996,65 +1009,403 @@ const ARTICLES = [
       paragraphs: []
     }
   },
+  ,
   {
-    id: 'art-4',
+    id: 'art-elden',
     index: '06',
+    mode: 'offline',
     hideOnHome: true,
-    categoryKey: 'Nền tảng',
-    game: 'Steam',
-    platform: 'PC · Steam Deck',
-    year: '2003',
-    score: '9.5',
-    image: 'assets/article-04.jpg',
-    spanClass: 'md:col-span-7',
-    aspectClass: 'aspect-[16/10]',
-    likes: 147,
+    categoryKey: 'Khám phá',
+    game: 'Elden Ring',
+    platform: 'PC · PS5 · Xbox',
+    year: '2022',
+    score: '9.8',
+    image: 'assets/cover-elden-ring.jpg',
+    spanClass: 'md:col-span-6',
+    aspectClass: 'aspect-[4/5]',
+    likes: 0,
     vi: {
-      title: 'Steam',
-      subtitle: 'Hơn cả một cửa hàng game PC: nơi lưu giữ thư viện tuổi trẻ, những tựa indie độc đáo và các mùa giảm giá.',
-      date: 'Tháng 09, 2026',
-      readTime: '6 phút đọc',
-      leadHtml: 'Mỗi khi mở Steam lên, cảm giác giống như bước vào một thư viện cá nhân có ánh đèn ấm áp. Từ những bom tấn đồ họa đồ sộ cho tới các tựa game indie chỉ do vài người tự làm, tất cả đều nằm gọn trong một danh sách quen thuộc.',
+      title: 'ELDEN RING',
+      subtitle: 'Thế giới mở khắc nghiệt nhưng tráng lệ của FromSoftware — nơi mỗi chân trời đều giấu một câu chuyện.',
+      date: '19 Tháng 12, 2026',
+      readTime: '3 phút đọc',
+      leadHtml: 'Bản ghi chép cá nhân cho ELDEN RING đang được hoàn thiện. Tôi sẽ bổ sung ảnh chụp màn hình và cảm nhận chi tiết sau.',
       highlights: [
-        { value: '2003', label: 'Năm ra mắt' },
-        { value: 'PC · Deck', label: 'Nền tảng hỗ trợ' },
-        { value: 'Workshop', label: 'Cộng đồng sáng tạo' }
+        { value: 'FromSoftware', label: 'Nhà phát triển' },
+        { value: 'Offline · Solo', label: 'Chế độ chơi' },
+        { value: '2022', label: 'Năm ra mắt' }
       ],
       sections: [
         {
           no: '01',
-          heading: 'Thư viện cá nhân',
-          paragraphs: [
-            'Điều tôi thích nhất ở Steam là hệ thống đánh giá cộng đồng thẳng thắn, Steam Workshop cho phép sáng tạo không giới hạn và tính năng lưu trữ đám mây giúp chuyển đổi giữa PC với máy cầm tay liền mạch.',
-            'Đây là nơi tôi luôn ghé qua mỗi khi muốn tìm một trải nghiệm mới lạ ngoài các tựa game cạnh tranh hằng ngày.'
-          ]
+          heading: 'Vùng đất Giao Điểm',
+          paragraphs: ['Ghi chép hành trình, build nhân vật và những trận boss đáng nhớ sẽ được cập nhật sớm tại đây.']
         }
       ],
-      quote: '“Có thể thư viện Steam luôn có vài trò mua lúc giảm giá chưa kịp mở, nhưng chỉ riêng việc giữ chúng ở đó đã thấy rất vui rồi.”',
+      quote: '“Hãy đứng dậy đi, hỡi Kẻ Bị Ruồng Bỏ.”',
       paragraphs: []
     },
     en: {
-      title: 'Steam',
-      subtitle: 'More than a PC storefront: a living archive of favorite worlds, inventive indies, and seasonal sales.',
-      date: 'September 2026',
-      readTime: '6 min read',
-      leadHtml: 'Opening Steam feels like walking into a warm, familiar personal library. From sprawling blockbusters to quiet indie games crafted by small teams, everything sits cleanly side by side.',
+      title: 'ELDEN RING',
+      subtitle: 'FromSoftware’s unforgiving yet breathtaking open world — where every horizon hides a story.',
+      date: 'December 19, 2026',
+      readTime: '3 min read',
+      leadHtml: 'Personal notes and screenshots for ELDEN RING are being added soon.',
       highlights: [
-        { value: '2003', label: 'Year launched' },
-        { value: 'PC · Deck', label: 'Supported platforms' },
-        { value: 'Workshop', label: 'Creative community' }
+        { value: 'FromSoftware', label: 'Developer' },
+        { value: 'Offline · Solo', label: 'Mode' },
+        { value: '2022', label: 'Release year' }
       ],
       sections: [
         {
           no: '01',
-          heading: 'A living archive',
-          paragraphs: [
-            'What keeps me loyal to Steam is honest community reviews, endless creativity through Steam Workshop, and seamless cloud saves across PC and handheld devices.',
-            'It remains the first place I visit whenever I want something fresh outside my daily competitive games.'
-          ]
+          heading: 'The Lands Between',
+          paragraphs: ['Journey logs, builds, and memorable boss encounters will be updated here soon.']
         }
       ],
-      quote: '“There may always be a few sale picks waiting untouched in the library, yet simply keeping them there already brings joy.”',
+      quote: '“Arise now, ye Tarnished.”',
+      paragraphs: []
+    }
+  },
+  {
+    id: 'art-cyberpunk',
+    index: '07',
+    mode: 'offline',
+    hideOnHome: true,
+    categoryKey: 'Khám phá',
+    game: 'Cyberpunk 2077',
+    platform: 'PC · PS5 · Xbox',
+    year: '2020',
+    score: '9.4',
+    image: 'assets/cover-cyberpunk.jpg',
+    spanClass: 'md:col-span-6',
+    aspectClass: 'aspect-[4/3]',
+    likes: 0,
+    vi: {
+      title: 'Cyberpunk 2077',
+      subtitle: 'Ánh đèn neon rực rỡ giữa một Night City đầy mê hoặc và cô độc.',
+      date: '19 Tháng 12, 2026',
+      readTime: '3 phút đọc',
+      leadHtml: 'Bản ghi chép cá nhân cho Cyberpunk 2077 đang được hoàn thiện. Tôi sẽ bổ sung ảnh chụp màn hình và cảm nhận chi tiết sau.',
+      highlights: [
+        { value: 'CD PROJEKT RED', label: 'Nhà phát triển' },
+        { value: 'Offline · Solo', label: 'Chế độ chơi' },
+        { value: '2020', label: 'Năm ra mắt' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Đêm ở Night City',
+          paragraphs: ['Những khoảnh khắc, nhiệm vụ và bản nhạc khó quên sẽ được bổ sung sớm tại đây.']
+        }
+      ],
+      quote: '“Ở Night City, ai cũng muốn để lại một cái tên.”',
+      paragraphs: []
+    },
+    en: {
+      title: 'Cyberpunk 2077',
+      subtitle: 'Neon lights cutting through the seductive, lonely sprawl of Night City.',
+      date: 'December 19, 2026',
+      readTime: '3 min read',
+      leadHtml: 'Personal notes and screenshots for Cyberpunk 2077 are being added soon.',
+      highlights: [
+        { value: 'CD PROJEKT RED', label: 'Developer' },
+        { value: 'Offline · Solo', label: 'Mode' },
+        { value: '2020', label: 'Release year' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Nights in Night City',
+          paragraphs: ['Favorite quests, screenshots, and soundtrack memories will be added here soon.']
+        }
+      ],
+      quote: '“In Night City, everyone wants to leave a name behind.”',
+      paragraphs: []
+    }
+  },
+  {
+    id: 'art-liesofp',
+    index: '08',
+    mode: 'offline',
+    hideOnHome: true,
+    categoryKey: 'Đánh giá',
+    game: 'Lies of P',
+    platform: 'PC · PS5 · Xbox',
+    year: '2023',
+    score: '9.1',
+    image: 'assets/cover-lies-of-p.jpg',
+    spanClass: 'md:col-span-6',
+    aspectClass: 'aspect-square',
+    likes: 0,
+    vi: {
+      title: 'Lies of P',
+      subtitle: 'Câu chuyện Pinocchio phiên bản u ám, tinh xảo và giàu cảm xúc giữa thành phố Krat.',
+      date: '19 Tháng 12, 2026',
+      readTime: '3 phút đọc',
+      leadHtml: 'Bản ghi chép cá nhân cho Lies of P đang được hoàn thiện. Tôi sẽ bổ sung ảnh chụp màn hình và cảm nhận chi tiết sau.',
+      highlights: [
+        { value: 'NEOWIZ · Round8', label: 'Nhà phát triển' },
+        { value: 'Offline · Solo', label: 'Chế độ chơi' },
+        { value: '2023', label: 'Năm ra mắt' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Những nhịp kiếm giữa Krat',
+          paragraphs: ['Ghi chép về những pha parry và các bản nhạc đĩa than sẽ được cập nhật sớm tại đây.']
+        }
+      ],
+      quote: '“Đôi khi, nói dối lại là cách gần nhất để trở thành con người.”',
+      paragraphs: []
+    },
+    en: {
+      title: 'Lies of P',
+      subtitle: 'A dark, finely crafted reimagining of Pinocchio set across the fallen city of Krat.',
+      date: 'December 19, 2026',
+      readTime: '3 min read',
+      leadHtml: 'Personal notes and screenshots for Lies of P are being added soon.',
+      highlights: [
+        { value: 'NEOWIZ · Round8', label: 'Developer' },
+        { value: 'Offline · Solo', label: 'Mode' },
+        { value: '2023', label: 'Release year' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Blade rhythms in Krat',
+          paragraphs: ['Parry memories, bosses, and favorite vinyl tracks will be added here soon.']
+        }
+      ],
+      quote: '“Sometimes, lying is the closest step to becoming human.”',
+      paragraphs: []
+    }
+  },
+  {
+    id: 'art-silksong',
+    index: '09',
+    mode: 'offline',
+    hideOnHome: true,
+    categoryKey: 'Khám phá',
+    game: 'Hollow Knight: Silksong',
+    platform: 'PC · Switch · PS5',
+    year: '2025',
+    score: '9.5',
+    image: 'assets/cover-silksong.jpg',
+    spanClass: 'md:col-span-6',
+    aspectClass: 'aspect-[16/10]',
+    likes: 0,
+    vi: {
+      title: 'Hollow Knight: Silksong',
+      subtitle: 'Hành trình của Hornet giữa vương quốc tơ và khúc ca — sắc bén, uyển chuyển và đầy bí ẩn.',
+      date: '19 Tháng 12, 2026',
+      readTime: '3 phút đọc',
+      leadHtml: 'Bản ghi chép cá nhân cho Hollow Knight: Silksong đang được hoàn thiện. Tôi sẽ bổ sung ảnh chụp màn hình và cảm nhận chi tiết sau.',
+      highlights: [
+        { value: 'Team Cherry', label: 'Nhà phát triển' },
+        { value: 'Offline · Solo', label: 'Chế độ chơi' },
+        { value: '2025', label: 'Năm ra mắt' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Đường kim sợi tơ',
+          paragraphs: ['Những cảm nhận về nhịp độ di chuyển, bản đồ và âm nhạc của Christopher Larkin sẽ được cập nhật sớm.']
+        }
+      ],
+      quote: '“Hành trình càng dài, khoảnh khắc đặt chân vào vương quốc mới càng xứng đáng.”',
+      paragraphs: []
+    },
+    en: {
+      title: 'Hollow Knight: Silksong',
+      subtitle: 'Hornet’s ascent through a haunted kingdom ruled by silk and song.',
+      date: 'December 19, 2026',
+      readTime: '3 min read',
+      leadHtml: 'Personal notes and screenshots for Hollow Knight: Silksong are being added soon.',
+      highlights: [
+        { value: 'Team Cherry', label: 'Developer' },
+        { value: 'Offline · Solo', label: 'Mode' },
+        { value: '2025', label: 'Release year' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Needle and thread',
+          paragraphs: ['Thoughts on Hornet’s movement, world design, and soundtrack will be added here soon.']
+        }
+      ],
+      quote: '“The longer the wait, the sweeter the first step into a new kingdom.”',
+      paragraphs: []
+    }
+  },
+  {
+    id: 'art-ds3',
+    index: '10',
+    mode: 'offline',
+    hideOnHome: true,
+    categoryKey: 'Phân tích',
+    game: 'Dark Souls III',
+    platform: 'PC · PS4 · Xbox',
+    year: '2016',
+    score: '9.6',
+    image: 'assets/cover-ds3.jpg',
+    spanClass: 'md:col-span-6',
+    aspectClass: 'aspect-[5/4]',
+    likes: 0,
+    vi: {
+      title: 'Dark Souls III',
+      subtitle: 'Khúc tráng ca cuối cùng của ngọn lửa tàn — trầm mặc, gai góc và khó quên.',
+      date: '19 Tháng 12, 2026',
+      readTime: '3 phút đọc',
+      leadHtml: 'Bản ghi chép cá nhân cho Dark Souls III đang được hoàn thiện. Tôi sẽ bổ sung ảnh chụp màn hình và cảm nhận chi tiết sau.',
+      highlights: [
+        { value: 'FromSoftware', label: 'Nhà phát triển' },
+        { value: 'Offline · Solo', label: 'Chế độ chơi' },
+        { value: '2016', label: 'Năm ra mắt' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Ngọn lửa tàn cuối cùng',
+          paragraphs: ['Những trận đấu boss kinh điển và khoảnh khắc dừng chân trước đống lửa trại sẽ được cập nhật sớm.']
+        }
+      ],
+      quote: '“Ngay cả khi tàn tro nguội lạnh, người ta vẫn tiếp tục bước đi.”',
+      paragraphs: []
+    },
+    en: {
+      title: 'Dark Souls III',
+      subtitle: 'A melancholic final elegy for the fading First Flame.',
+      date: 'December 19, 2026',
+      readTime: '3 min read',
+      leadHtml: 'Personal notes and screenshots for Dark Souls III are being added soon.',
+      highlights: [
+        { value: 'FromSoftware', label: 'Developer' },
+        { value: 'Offline · Solo', label: 'Mode' },
+        { value: '2016', label: 'Release year' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'The fading ember',
+          paragraphs: ['Reflections on boss fights and quiet moments by the bonfire will be added here soon.']
+        }
+      ],
+      quote: '“Even as the embers fade, the journey continues.”',
+      paragraphs: []
+    }
+  },
+  {
+    id: 'art-wukong',
+    index: '11',
+    mode: 'offline',
+    hideOnHome: true,
+    categoryKey: 'Đánh giá',
+    game: 'Black Myth: Wukong',
+    platform: 'PC · PS5',
+    year: '2024',
+    score: '9.3',
+    image: 'assets/cover-wukong.jpg',
+    spanClass: 'md:col-span-6',
+    aspectClass: 'aspect-[3/4]',
+    likes: 0,
+    vi: {
+      title: 'Black Myth: Wukong',
+      subtitle: 'Tây Du Ký tái hiện đầy mê hoặc bằng ngôn ngữ hành động, ánh sáng và thần thoại.',
+      date: '19 Tháng 12, 2026',
+      readTime: '3 phút đọc',
+      leadHtml: 'Bản ghi chép cá nhân cho Black Myth: Wukong đang được hoàn thiện. Tôi sẽ bổ sung ảnh chụp màn hình và cảm nhận chi tiết sau.',
+      highlights: [
+        { value: 'Game Science', label: 'Nhà phát triển' },
+        { value: 'Offline · Solo', label: 'Chế độ chơi' },
+        { value: '2024', label: 'Năm ra mắt' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Dấu chân Thiên Mệnh Nhân',
+          paragraphs: ['Những chương truyện, đoạn phim cuối chương và trận chiến yêu vương sẽ được bổ sung sớm.']
+        }
+      ],
+      quote: '“Đường thỉnh kinh có thể cũ, nhưng bước chân đi tìm chính mình thì luôn mới.”',
+      paragraphs: []
+    },
+    en: {
+      title: 'Black Myth: Wukong',
+      subtitle: 'Journey to the West reimagined through action, light, and mythic storytelling.',
+      date: 'December 19, 2026',
+      readTime: '3 min read',
+      leadHtml: 'Personal notes and screenshots for Black Myth: Wukong are being added soon.',
+      highlights: [
+        { value: 'Game Science', label: 'Developer' },
+        { value: 'Offline · Solo', label: 'Mode' },
+        { value: '2024', label: 'Release year' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Path of the Destined One',
+          paragraphs: ['Chapter impressions, art highlights, and boss battles will be added here soon.']
+        }
+      ],
+      quote: '“The legend may be ancient, yet the walk to find oneself is always new.”',
+      paragraphs: []
+    }
+  },
+  {
+    id: 'art-hogwarts',
+    index: '12',
+    mode: 'offline',
+    hideOnHome: true,
+    categoryKey: 'Khám phá',
+    game: 'Hogwarts Legacy',
+    platform: 'PC · PS5 · Switch',
+    year: '2023',
+    score: '8.9',
+    image: 'assets/cover-hogwarts.jpg',
+    spanClass: 'md:col-span-6',
+    aspectClass: 'aspect-[4/5]',
+    likes: 0,
+    vi: {
+      title: 'Hogwarts Legacy',
+      subtitle: 'Cảm giác được tự mình cầm đũa phép và rảo bước qua hành lang lâu đài phép thuật.',
+      date: '19 Tháng 12, 2026',
+      readTime: '3 phút đọc',
+      leadHtml: 'Bản ghi chép cá nhân cho Hogwarts Legacy đang được hoàn thiện. Tôi sẽ bổ sung ảnh chụp màn hình và cảm nhận chi tiết sau.',
+      highlights: [
+        { value: 'Avalanche Software', label: 'Nhà phát triển' },
+        { value: 'Offline · Solo', label: 'Chế độ chơi' },
+        { value: '2023', label: 'Năm ra mắt' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Bức thư nhập học tuổi thơ',
+          paragraphs: ['Kỷ niệm khám phá lâu đài Hogwarts, Hogsmeade và những chuyến bay chổi sẽ được cập nhật sớm.']
+        }
+      ],
+      quote: '“Có những thế giới ta chờ đợi từ thời thơ ấu chỉ để một lần được bước vào.”',
+      paragraphs: []
+    },
+    en: {
+      title: 'Hogwarts Legacy',
+      subtitle: 'Stepping through castle corridors with a wand of your own at last.',
+      date: 'December 19, 2026',
+      readTime: '3 min read',
+      leadHtml: 'Personal notes and screenshots for Hogwarts Legacy are being added soon.',
+      highlights: [
+        { value: 'Avalanche Software', label: 'Developer' },
+        { value: 'Offline · Solo', label: 'Mode' },
+        { value: '2023', label: 'Release year' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'The letter we waited for',
+          paragraphs: ['Castle explorations, Hogsmeade walks, and broom flights will be updated here soon.']
+        }
+      ],
+      quote: '“Some worlds we wait for since childhood just to walk through them once.”',
       paragraphs: []
     }
   }

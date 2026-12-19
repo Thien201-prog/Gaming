@@ -404,17 +404,15 @@
             </button>
             <div class="flex items-center gap-5 md:gap-7 overflow-x-auto overflow-y-hidden no-scrollbar">
               <button type="button" data-games-filter="all" class="filter-tab games-filter-tab active text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterAll">Tất cả</button>
-              <button type="button" data-games-filter="Đánh giá" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterReview">Đánh giá</button>
-              <button type="button" data-games-filter="Phân tích" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterAnalysis">Phân tích</button>
-              <button type="button" data-games-filter="Khám phá" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterEssay">Khám phá</button>
-              <button type="button" data-games-filter="Nền tảng" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterIndie">Nền tảng</button>
+              <button type="button" data-games-filter="online" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterOnline">Online</button>
+              <button type="button" data-games-filter="offline" class="filter-tab games-filter-tab text-[11px] tracking-[0.06em] uppercase text-muted hover:text-ink py-1 whitespace-nowrap" data-i18n="filterOffline">Offline</button>
             </div>
           </div>
         </section>
 
-        <!-- Scalable Asymmetric Gallery Grid (alternates 7+5 / 5+7 for unlimited games) -->
-        <section class="border-b hairline">
-          <div id="gamesPageGrid" class="grid grid-cols-1 md:grid-cols-12"></div>
+        <!-- Clean Balanced Editorial Grid (calm visual hierarchy on both desktop & mobile) -->
+        <section class="border-b hairline px-5 py-8 sm:px-6 md:px-10 md:py-12">
+          <div id="gamesPageGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12"></div>
         </section>
 
         <!-- 2-Column Editorial Index Ledger (Genres & Full Games List) -->

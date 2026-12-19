@@ -403,51 +403,45 @@ function renderGamesPage() {
 
   const list = activeGamesFilter === 'all'
     ? ARTICLES
-    : ARTICLES.filter(a => a.categoryKey === activeGamesFilter);
+    : ARTICLES.filter(a => (a.mode || 'online') === activeGamesFilter);
 
   if (countEl) {
     const padded = String(list.length).padStart(2, '0');
     countEl.textContent = `${padded} ${t('gamesCountSuffix')}`;
   }
 
-  // Scalable asymmetric pairing: Row 1 (7+5), Row 2 (5+7), repeats for unlimited games
-  grid.innerHTML = list.map((art, i) => {
-    const pairIdx = Math.floor(i / 2);
-    const posInPair = i % 2;
-    let spanClass = 'md:col-span-6';
-    if (list.length % 2 === 0 || i < list.length - 1) {
-      if (pairIdx % 2 === 0) {
-        spanClass = posInPair === 0 ? 'md:col-span-7' : 'md:col-span-5';
-      } else {
-        spanClass = posInPair === 0 ? 'md:col-span-5' : 'md:col-span-7';
-      }
-    } else {
-      spanClass = 'md:col-span-12';
-    }
-    const loc = art[currentLang];
-    const catLabel = CATEGORY_MAP[art.categoryKey][currentLang];
-    const fitClass = art.fitMode === 'contain' ? 'object-contain object-center' : 'object-cover object-top';
-    return `
-      <article
-        data-game-id="${art.id}"
-        class="article-card ${spanClass} p-4 md:p-5 border-b hairline md:odd:border-r flex flex-col group bg-canvas hover:bg-surface/50 transition-colors"
-      >
-        <div class="overflow-hidden bg-surface w-full h-[250px] sm:h-[300px] md:h-[340px] lg:h-[400px]">
-          <img src="${art.image}" alt="${loc.title}" class="w-full h-full ${fitClass} block" />
-        </div>
-        <div class="flex items-baseline justify-between gap-4 mt-3">
-          <div class="min-w-0 flex items-baseline gap-2.5">
-            <span class="text-[10px] tracking-[0.12em] text-dim tabular-nums shrink-0">${art.index}</span>
-            <h3 class="font-display font-normal text-[23px] sm:text-[26px] leading-[1.15] text-ink truncate sm:whitespace-normal">${loc.title}</h3>
-          </div>
-          <div class="flex items-center gap-2 text-[11px] text-muted shrink-0 pb-0.5">
-            <span class="hidden sm:inline">${catLabel}</span>
-            <span class="card-arrow text-ink">→</span>
-          </div>
-        </div>
-      </article>
+  if (!list.length) {
+    grid.className = 'py-14 text-center';
+    grid.innerHTML = `
+      <p class="font-display italic text-[24px] text-ink/90">${t('gamesEmptyTitle')}</p>
+      <p class="text-[12px] text-muted mt-2">${t('gamesEmptyDesc')}</p>
     `;
-  }).join('');
+  } else {
+    grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12';
+    grid.innerHTML = list.map((art) => {
+      const loc = art[currentLang];
+      const modeTag = (art.mode || 'online') === 'offline' ? 'OFFLINE' : 'ONLINE';
+      const fitClass = art.fitMode === 'contain' ? 'object-contain object-center' : 'object-cover object-center';
+      return `
+        <article
+          data-game-id="${art.id}"
+          class="article-card flex flex-col group cursor-pointer"
+        >
+          <div class="overflow-hidden bg-surface w-full aspect-[16/10] border hairline">
+            <img src="${art.image}" alt="${loc.title}" class="w-full h-full ${fitClass} block" />
+          </div>
+          <div class="flex items-center justify-between gap-2 mt-3 text-[10px] tracking-[0.14em] uppercase text-dim tabular-nums">
+            <span>${art.index} · ${art.year}</span>
+            <span>${modeTag}</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-3 mt-1.5 pb-3 border-b hairline">
+            <h3 class="font-display font-normal text-[22px] sm:text-[21px] md:text-[22px] leading-[1.2] text-ink min-w-0">${loc.title}</h3>
+            <span class="card-arrow text-[13px] text-ink shrink-0">→</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
 
   grid.querySelectorAll('[data-game-id]').forEach(card => {
     card.addEventListener('click', () => {
@@ -456,13 +450,14 @@ function renderGamesPage() {
     });
   });
 
-  // Ledger lists all games cleanly (easy to scan when 20+ games exist)
-  ledger.innerHTML = ARTICLES.map(art => {
+  // Ledger mirrors active filter cleanly (easy to scan when dozens of games exist)
+  ledger.innerHTML = list.map(art => {
     const loc = art[currentLang];
+    const modeTag = (art.mode || 'online') === 'offline' ? 'Offline' : 'Online';
     return `
-      <button type="button" data-ledger-id="${art.id}" class="w-full py-3.5 flex items-center justify-between text-left text-ink/90 hover:text-ink group transition-colors">
-        <span class="group-hover:italic font-sans">${loc.title}</span>
-        <span class="text-[10px] tracking-[0.12em] text-dim tabular-nums">${art.year}</span>
+      <button type="button" data-ledger-id="${art.id}" class="w-full py-3 flex items-center justify-between text-left text-ink/90 hover:text-ink group transition-colors gap-3">
+        <span class="group-hover:italic font-sans truncate">${loc.title}</span>
+        <span class="text-[10px] tracking-[0.12em] uppercase text-dim tabular-nums shrink-0">${modeTag} · ${art.year}</span>
       </button>
     `;
   }).join('');
