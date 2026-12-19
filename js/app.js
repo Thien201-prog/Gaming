@@ -359,12 +359,15 @@ function renderArticlePage(id, scrollTop = true) {
   const figFit = art.gallery
     ? 'object-cover object-center'
     : (art.fitMode === 'contain' ? 'object-contain object-center' : 'object-cover object-top');
+  const figAspect = art.galleryAspect || 'aspect-square';
   document.getElementById('artGalleryGrid').innerHTML = galleryItems.map((item) => {
     const cap = currentLang === 'en' ? (item.captionEn || item.caption) : (item.captionVi || item.caption);
+    const itemFit = item.fit === 'contain' ? 'object-contain object-center' : figFit;
+    const bgStyle = item.bg ? ` style="background:${item.bg}"` : '';
     return `
       <figure class="fig-card group">
-        <div class="overflow-hidden bg-surface aspect-square mb-3 border hairline">
-          <img src="${item.src}" alt="${cap}" class="w-full h-full ${figFit} block" />
+        <div class="overflow-hidden bg-surface ${figAspect} mb-3 border hairline"${bgStyle}>
+          <img src="${item.src}" alt="${cap}" class="w-full h-full ${itemFit} block" />
         </div>
         <figcaption class="text-[9px] tracking-[0.14em] uppercase text-dim tabular-nums">${cap}</figcaption>
       </figure>

@@ -677,6 +677,30 @@ const ARTICLES = [
     year: '2009',
     score: '9.4',
     image: 'assets/article-02.jpg',
+    heroImage: 'assets/art2-hero.jpg',
+    heroFit: 'contain',
+    galleryAspect: 'aspect-[3/2]',
+    gallery: [
+      {
+        src: 'assets/art2-fig1.jpg',
+        fit: 'cover',
+        bg: '#040d14',
+        captionVi: 'FIG. 1 — 1.955 TRANG PHỤC SỞ HỮU',
+        captionEn: 'FIG. 1 — 1,955 SKINS OWNED'
+      },
+      {
+        src: 'assets/art2-fig2.jpg',
+        fit: 'cover',
+        captionVi: 'FIG. 2 — ĐTCL ĐẠI CAO THỦ · 224 ĐNG',
+        captionEn: 'FIG. 2 — TFT GRANDMASTER · 224 LP'
+      },
+      {
+        src: 'assets/art2-fig3.jpg',
+        fit: 'cover',
+        captionVi: 'FIG. 3 — LINH THÚ · YASUO HÀNG HIỆU',
+        captionEn: 'FIG. 3 — LITTLE LEGENDS · PRESTIGE YASUO'
+      }
+    ],
     musicUrl: 'assets/lol.mp3',
     spanClass: 'md:col-span-5',
     aspectClass: 'aspect-[4/3]',
@@ -849,8 +873,71 @@ const ARTICLES = [
     }
   },
   {
-    id: 'art-wwm',
+    id: 'art-pubg',
     index: '04',
+    categoryKey: 'Đánh giá',
+    game: 'PUBG Mobile',
+    platform: 'iOS · Android',
+    year: '2018',
+    score: '9.0',
+    image: 'assets/article-pubg.jpg',
+    musicUrl: 'assets/pubg.mp3',
+    spanClass: 'md:col-span-7',
+    aspectClass: 'aspect-[16/10]',
+    likes: 0,
+    vi: {
+      title: 'PUBG Mobile',
+      subtitle: 'Những pha nhảy dù đầu trận, vòng bo nghẹt thở và những trận chạy bo cùng bạn bè.',
+      date: '19 Tháng 12, 2026',
+      readTime: '4 phút đọc',
+      leadHtml: 'Bài viết và những kỷ niệm cá nhân về PUBG Mobile đang được tôi hoàn thiện và cập nhật thêm. Nếu bạn muốn đọc trước, hãy ghé lại sau khi tôi bổ sung ảnh thành tích và câu chuyện riêng nhé.',
+      highlights: [
+        { value: 'Đang cập nhật', label: 'Thời điểm bắt đầu' },
+        { value: 'iOS · Android', label: 'Nền tảng' },
+        { value: '2018', label: 'Năm ra mắt' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Những vòng bo khó quên',
+          paragraphs: [
+            'Sức hút lớn nhất của PUBG Mobile nằm ở nhịp độ chuyển mình liên tục: từ khoảnh khắc nhảy dù yên ả đầu trận đến những giây phút bo thu nghẹt thở cuối game.',
+            'Tôi sẽ sớm bổ sung thêm các mốc thành tích, ảnh chụp màn hình và câu chuyện gắn liền với PUBG Mobile trong thời gian tới.'
+          ]
+        }
+      ],
+      quote: '“Điều khiến mỗi trận đấu sinh tồn trở nên đáng nhớ đôi khi không phải chiếc chảo cuối cùng, mà là tiếng cười khi cả đội cùng chạy bo.”',
+      paragraphs: []
+    },
+    en: {
+      title: 'PUBG Mobile',
+      subtitle: 'Opening parachute drops, tense final circles, and late-night matches with friends.',
+      date: 'December 19, 2026',
+      readTime: '4 min read',
+      leadHtml: 'My personal reflections and stories for PUBG Mobile are currently being drafted and will be updated soon with screenshots and milestones.',
+      highlights: [
+        { value: 'Coming soon', label: 'Started' },
+        { value: 'iOS · Android', label: 'Platform' },
+        { value: '2018', label: 'Release year' }
+      ],
+      sections: [
+        {
+          no: '01',
+          heading: 'Unforgettable final circles',
+          paragraphs: [
+            'What keeps PUBG Mobile compelling is its shifting tempo — from quiet early-game drops to frantic final-zone rotations.',
+            'I will continue adding personal milestones, screenshots, and stories as I update this entry.'
+          ]
+        }
+      ],
+      quote: '“Sometimes what makes a battle royale match unforgettable is not the final victory screen, but laughing with your squad while outrunning the blue zone.”',
+      paragraphs: []
+    }
+  },
+  {
+    id: 'art-wwm',
+    index: '05',
+    hideOnHome: true,
     categoryKey: 'Khám phá',
     game: 'Where Winds Meet',
     platform: 'PC · PS5',
@@ -911,7 +998,7 @@ const ARTICLES = [
   },
   {
     id: 'art-4',
-    index: '05',
+    index: '06',
     hideOnHome: true,
     categoryKey: 'Nền tảng',
     game: 'Steam',
