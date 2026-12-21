@@ -691,6 +691,7 @@ const ARTICLES = [
     year: '2009',
     score: '9.4',
     image: 'assets/article-02.jpg',
+    hoverVideo: 'assets/lol.mp4',
     heroImage: 'assets/art2-hero.jpg',
     heroFit: 'contain',
     galleryAspect: 'aspect-[3/2]',
